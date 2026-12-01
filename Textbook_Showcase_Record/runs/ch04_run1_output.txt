@@ -1,0 +1,27 @@
+Chapter 4 instruments - shell cancellation
+
+
+== V0 helper validation (known answers) ==
+[PASS] V0    integrate sin over [0, pi] = 2                                                 value 2.000000000000e+00 expected 2.000000000000e+00 err 3.331e-16 (tol 1e-13)
+[PASS] V0    integrate x^7 over [0, 1] = 1/8                                                value 1.250000000000e-01 expected 1.250000000000e-01 err 2.220e-15 (tol 1e-14)
+[PASS] V0    integrate exp over [-1, 1] = e - 1/e                                           value 2.350402387288e+00 expected 2.350402387288e+00 err 5.668e-16 (tol 1e-13)
+[PASS] V0    root of cos x - x = 0.739085133215161                                          value 7.390851332152e-01 expected 7.390851332152e-01 err 2.253e-15 (tol 1e-13)
+[PASS] V0    root of x^2 - 2 on [1, 2] = sqrt 2                                             value 1.414213562373e+00 expected 1.414213562373e+00 err 2.983e-15 (tol 1e-13)
+[PASS] V0    compensated sum 1 + 10^6 x 1e-16 = 1 + 1e-10                                   value 1.000000000100e+00 expected 1.000000000100e+00 err 0.000e+00 (tol 1e-15)
+
+INSTRUMENT VALIDATION (known answers)
+    ball R= 1  points = 7  (known 7)
+    ball R= 2  points = 33  (known 33)
+    ball R= 3  points = 123  (known 123)
+    ball R= 4  points = 257  (known 257)
+    ball R= 5  points = 515  (known 515)
+    ball R=10  points = 4169  (known 4169)
+[PASS] V1    lattice-point counts in balls
+    sum |p|^-6  = 8.401908  (known 8.40192)
+    sum |p|^-12 = 6.202149  (known 6.20215)
+[PASS] V2    simple-cubic lattice sums
+    theta route: Z(6) = 6.202149044803  Z(3) = 8.401923975
+[FAIL] V3    theta representation Z(6) vs direct sum |p|^-12 (ball R = 64)                  value 6.202149044803e+00 expected 6.202149045046e+00 err 3.917e-11 (tol 1e-12)
+[PASS] V3    theta representation Z(3) vs direct sum |p|^-6 (ball R = 64; tail 1.9e-6)      value 8.401923974827e+00 expected 8.401907993706e+00 err 1.902e-06 (tol 5e-06)
+
+Instrument validation not met; no T-result is quoted.

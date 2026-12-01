@@ -1,0 +1,35 @@
+{
+ "csv": "figures/data/ch01_fig2.csv",
+ "out": "figures/ch01_fig2.svg",
+ "kind": "line",
+ "x": "j",
+ "series": [
+  {
+   "y": "d_over_a",
+   "label": "|P_k - P_(k+j)| / a"
+  }
+ ],
+ "xlabel": "index separation j along the helix",
+ "ylabel": "chord length / edge a",
+ "marks": [
+  {
+   "x": 3,
+   "y": 1.0,
+   "text": "j = 1, 2, 3: exactly a",
+   "offset": [
+    -62,
+    24
+   ]
+  },
+  {
+   "x": 4,
+   "y": 1.632993161855452,
+   "text": "j = 4: √(8/3) a = 1.632993 a",
+   "offset": [
+    12,
+    8
+   ]
+  }
+ ],
+ "legend": "lower right"
+}

@@ -1,0 +1,32 @@
+@@BEFORE ## 13.2 Recurrence and oscillator rate
+![Impression 13.1: a solid form dividing a budget between movement and persistence](../figures/ch13_imp1.svg)
+
+*Impression 13.1. Artist's impression: schematic, not to scale, not data. A solid form whose budget is divided between movement (the long white arrow) and persistence (the ring arrow). At $\beta=0.8$ the ring share is $\chi=0.6$; the arrivals push from the left.*
+
+![Figure 13.1: flowchart from the movement budget to directional resistance and the radiative endpoint](../figures/ch13_fig1.svg)
+
+*Figure 13.1. Flowchart of the chapter. Boxes name the premise (blue), the equations (amber), the results (red) and the executed checks of the output of record (green).*
+
+@@AFTER $$\mathbf F=\dot{\mathbf p}=m_0\gamma\mathbf a
+![Figure 13.2: the parallel and perpendicular resistance factors against speed](../figures/ch13_fig2.svg)
+
+*Figure 13.2. The resistance factors of (13.16), $\gamma^3$ along the movement and $\gamma$ across it, against $\beta$ on a logarithmic axis (96 points, $\beta=0,\dots,0.95$). At $\beta=0.8$ the factors are $4.629630$ and $1.666667$.*
+
+| $\beta$ | $\chi$ | $\gamma$ | $F_\parallel/(m_0a_\parallel)=\gamma^3$ | $F_\perp/(m_0a_\perp)=\gamma$ | $a_\parallel/a_{\rm budget,\parallel}=\chi^3$ | $a_\perp/a_{\rm budget,\perp}=\chi$ |
+|---|---|---|---|---|---|---|
+| 0.2 | 0.979796 | 1.020621 | 1.063147 | 1.020621 | 0.940604 | 0.979796 |
+| 0.6 | 0.800000 | 1.250000 | 1.953125 | 1.250000 | 0.512000 | 0.800000 |
+| 0.8 | 0.600000 | 1.666667 | 4.629630 | 1.666667 | 0.216000 | 0.600000 |
+| 0.9 | 0.435890 | 2.294157 | 12.074512 | 2.294157 | 0.082819 | 0.435890 |
+
+Table 13.1. Comparison of the directional resistance and the response to the budget at four speeds, from (13.16) and (13.17). The response along the movement is reduced by $\chi^3$ and across it by $\chi$; at $\beta=0.8$ these are the $0.216$ and $0.6$ of Section 13.5.
+
+@@AFTER \tag{13.14}
+![Figure 13.3: kinetic energy over the rest energy, exact and Newtonian, against speed](../figures/ch13_fig3.svg)
+
+*Figure 13.3. The kinetic energy $K/E_0=\gamma-1$ of (13.14), the leading term $\beta^2/2$ and the two-term series $\beta^2/2+3\beta^4/8$, against $\beta$ (96 points). At $\beta=0.6$ the exact value is $0.25$.*
+
+@@AFTER \tag{13.9}
+![Figure 13.4: round trip along the movement, outward at c minus v and back at c plus v](../figures/ch13_fig4.svg)
+
+*Figure 13.4. Diagram of the round-trip closure (13.7)–(13.9): outward in $t_+=L/(c-v)$ and back in $t_-=L/(c+v)$, so that $T_{\rm round}=2L\gamma^2/c$ and the extent is $L=L_0/\gamma$.*

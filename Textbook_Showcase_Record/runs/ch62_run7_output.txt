@@ -1,0 +1,52 @@
+
+== V1 known answers ==
+[PASS] V1   the table parser returns two rows with the labels read
+[PASS] V1   W C_x W^T = [[5, 1], [1, 10]] x 1e-6
+[PASS] V1   Phi(-0.6) = 0.27425 from erfc
+[PASS] V1   least squares returns (2, -3)
+
+== T1 the reader's input ledgers ==
+       chapters scanned: 64 ; with a parsable ledger: 64 ; without: []
+       rows extracted: 161 ; rows without a recognised label token: 4
+       label tokens: {'DERIVED': 36, 'COMPUTED': 41, 'CALIBRATED': 9, 'OBSERVED': 15, 'CONSTRUCTION': 24, 'MEASURED-INPUT': 18, 'PENDING': 1, 'SYNTHETIC': 9, 'stored': 1, 'unit bridge': 3}
+       no token: ch05 | Tables 5.4 and 5.5 | stated definitions
+       no token: ch06 | roles of Table 6.4 | the engine's own labels, quoted
+       no token: ch07 | assignment electron $(1,1)$, proton $(2,3)$, neutr | posited
+       no token: ch07 | the lock $v_T^2:v_P^2=p:q$ | posited
+       rows per chapter: {'ch01': 7, 'ch02': 4, 'ch03': 9, 'ch04': 9, 'ch05': 4, 'ch06': 6, 'ch07': 6, 'ch08': 4, 'ch09': 4, 'ch10': 2, 'ch11': 12, 'ch12': 10, 'ch13': 9, 'ch14': 0, 'ch15': 7, 'ch16': 7, 'ch17': 0, 'ch18': 0, 'ch19': 0, 'ch20': 0, 'ch21': 0, 'ch22': 0, 'ch23': 0, 'ch24': 0, 'ch25': 0, 'ch26': 0, 'ch27': 0, 'ch28': 0, 'ch29': 0, 'ch30': 0, 'ch31': 0, 'ch32': 0, 'ch33': 0, 'ch34': 0, 'ch35': 0, 'ch36': 0, 'ch37': 0, 'ch38': 0, 'ch39': 0, 'ch40': 0, 'ch41': 0, 'ch42': 0, 'ch43': 0, 'ch44': 0, 'ch45': 0, 'ch46': 0, 'ch47': 5, 'ch48': 5, 'ch49': 4, 'ch50': 3, 'ch51': 3, 'ch52': 3, 'ch53': 2, 'ch54': 4, 'ch55': 4, 'ch56': 4, 'ch57': 3, 'ch58': 3, 'ch59': 3, 'ch60': 2, 'ch61': 3, 'ch62': 4, 'ch63': 3, 'ch64': 3}
+RECORDED REJECTIONS (run 2 criteria kept; findings on the manuscript):
+[PASS] T1   at least 55 chapters have a parsable input ledger
+[PASS] T1   at least 150 provenance-labelled rows are extracted
+       fraction of rows with a recognised label token: 0.9752
+[PASS] T1   at least 70 per cent of rows carry a recognised provenance token
+[PASS] T1   PARAMETER_LEDGER.csv is written with one line per row
+
+== T2 covariance of ratios that share a measurement ==
+[PASS] T2   C_y is [[5, 1], [1, 10]] x 1e-6
+       correlation of the two ratios: 0.1414
+[PASS] T2   the correlation is 0.1414
+       variance of y1 - y2: with covariance 1.300e-05; ignoring it 1.500e-05; overstatement 0.1538
+[PASS] T2   the variance of y1 - y2 is 13e-6 with the covariance and 15e-6 without (overstated by 15.4 per cent)
+       Monte Carlo: var y1 4.982e-06, var y2 9.974e-06, cov 1.008e-06, var(y1-y2) 1.294e-05
+[PASS] T2   the Monte Carlo reproduces var y1, var y2 and var(y1 - y2) within 2 per cent
+[PASS] T2   the Monte Carlo covariance is within 5 per cent of 1e-6
+
+== T3 a response that reaches a boundary ==
+       Gaussian mass below zero for m = 0.3, sigma = 0.5: 0.27425
+[PASS] T3   Phi(-0.6) = 0.2743 (1e-3)
+       Monte Carlo mass below zero: 0.27350 ; mean of the admissible draws: 0.52843
+[PASS] T3   the Monte Carlo mass below zero is within 0.005 of 0.2743
+       truncated mean (analytic) 0.52957
+[PASS] T3   the mean of the admissible distribution lies in [0.52, 0.54]
+       f = x^2: actual sd 0.01732; first-order sd 0.01000; ratio 1.732; Monte Carlo sd 0.01726
+[PASS] T3   the first-order standard deviation understates the actual by a factor in [1.6, 1.9]
+[PASS] T3   the Monte Carlo standard deviation agrees with the exact value within 2 per cent
+
+== T4 calibration is not prediction ==
+       degree 5 on 8 points: training RMSE 0.01487, withheld RMSE 0.08676 ; degree 2: withheld RMSE 0.02262
+[PASS] T4   the degree-5 training RMSE is below half its withheld RMSE
+[PASS] T4   the degree-2 withheld RMSE is below the degree-5 withheld RMSE
+       all-data fits: degree 5 RMSE 0.01545; degree 2 RMSE 0.02561
+[PASS] T4   the all-data degree-5 fit has a smaller training RMSE than the degree-2 fit
+
+ALL CRITERIA MET: 0 failure(s)

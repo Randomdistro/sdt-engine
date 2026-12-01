@@ -1,0 +1,43 @@
+{
+ "csv": "figures/data/ch12_fig2.csv",
+ "out": "figures/ch12_fig2.svg",
+ "kind": "line",
+ "x": "theta_deg",
+ "series": [
+  {
+   "y": "beta_0p2",
+   "label": "v/c = 0.2"
+  },
+  {
+   "y": "beta_0p5",
+   "label": "v/c = 0.5"
+  },
+  {
+   "y": "beta_0p9",
+   "label": "v/c = 0.9"
+  }
+ ],
+ "xlabel": "angle theta between the arrival direction and the velocity (degrees)",
+ "ylabel": "arrival weight, (1 + (v/c) cos theta)",
+ "marks": [
+  {
+   "x": 0,
+   "y": 1.9,
+   "text": "head-on: 1 + v/c",
+   "offset": [
+    12,
+    -6
+   ]
+  },
+  {
+   "x": 180,
+   "y": 0.1,
+   "text": "from behind: 1 - v/c",
+   "offset": [
+    -215,
+    2
+   ]
+  }
+ ],
+ "legend": "upper right"
+}

@@ -1,0 +1,119 @@
+== Instrument validation ==
+[PASS] V1    oint dOmega = 4 pi                                                             value 1.256637061436e+01 expected 1.256637061436e+01 err 1.456e-14 (tol 1e-12)
+[PASS] V1    oint n_x n_x = 4 pi / 3                                                        value 4.188790204786e+00 expected 4.188790204786e+00 err 8.906e-15 (tol 1e-12)
+[PASS] V1    oint n_z n_z = 4 pi / 3                                                        value 4.188790204786e+00 expected 4.188790204786e+00 err 6.149e-15 (tol 1e-12)
+[PASS] V1    oint n_x^2 n_y^2 = 4 pi / 15                                                   value 8.377580409573e-01 expected 8.377580409573e-01 err 3.313e-15 (tol 1e-12)
+[PASS] V1    oint n_z^4 = 4 pi / 5                                                          value 2.513274122872e+00 expected 2.513274122872e+00 err 3.675e-14 (tol 1e-12)
+[PASS] V2    oint n_i, oint n_i n_j n_k (worst absolute)                                    value 3.291570033030e-16 expected 0.000000000000e+00 err 3.292e-16 (tol 1e-12)
+[PASS] V3    hemisphere int mu dOmega = pi                                                  value 3.141592653590e+00 expected 3.141592653590e+00 err 3.817e-15 (tol 1e-12)
+[PASS] V3    hemisphere int mu^2 dOmega = 2 pi / 3                                          value 2.094395102393e+00 expected 2.094395102393e+00 err 2.099e-14 (tol 1e-12)
+
+== T1, T2: plane tractions for isotropic incident content, U = 1, q = U/(4 pi) ==
+[PASS] T1    absorbing plane, normal traction / U                                           value 1.666666666667e-01 expected 1.666666666667e-01 err 2.581e-14 (tol 1e-12)
+[PASS] T1    absorbing plane, tangential part (absolute)                                    value 4.733878131434e-18 expected 0.000000000000e+00 err 4.734e-18 (tol 1e-14)
+[PASS] T2    specular plane, normal traction / U                                            value 3.333333333333e-01 expected 3.333333333333e-01 err 2.581e-14 (tol 1e-12)
+[PASS] T2    specular traction vs tr(Pi)/3                                                  value 3.333333333333e-01 expected 3.333333333333e-01 err 3.497e-15 (tol 1e-12)
+
+== T3: displaced observer, second moment of the exact ray length (kappa = eps = ell = 1) ==
+       s/R=0.01  (Pi_par - Pi_perp) R/s^2 = 0.066668572  vs 1/15 = 0.066666667  rel 2.857e-05  (3 (s/R)^2 = 3.000e-04)
+[PASS] T3    relative deviation of the scaled anisotropy from 1/15 at most 3 (s/R)^2
+[PASS] T3    trace of Pi equals closed-form Phi(s)                                          value 9.999666660000e-01 expected 9.999666660000e-01 err 7.772e-16 (tol 1e-10)
+[PASS] T3    scalar content from the same quadrature equals Phi(s)                          value 9.999666660000e-01 expected 9.999666660000e-01 err 5.551e-16 (tol 1e-10)
+       Pi_par = 0.333326667  Pi_perp = 0.333320000  isotropic share Phi/3 = 0.333322222  anisotropy/Phi = 6.667e-06 (s^2/15R^2 = 6.667e-06)
+       s/R=0.05  (Pi_par - Pi_perp) R/s^2 = 0.066714345  vs 1/15 = 0.066666667  rel 7.152e-04  (3 (s/R)^2 = 7.500e-03)
+[PASS] T3    relative deviation of the scaled anisotropy from 1/15 at most 3 (s/R)^2
+[PASS] T3    trace of Pi equals closed-form Phi(s)                                          value 9.991662495529e-01 expected 9.991662495530e-01 err 3.333e-16 (tol 1e-10)
+[PASS] T3    scalar content from the same quadrature equals Phi(s)                          value 9.991662495530e-01 expected 9.991662495530e-01 err 2.222e-16 (tol 1e-10)
+       Pi_par = 0.333166607  Pi_perp = 0.332999821  isotropic share Phi/3 = 0.333055417  anisotropy/Phi = 1.669e-04 (s^2/15R^2 = 1.667e-04)
+       s/R=0.10  (Pi_par - Pi_perp) R/s^2 = 0.066858101  vs 1/15 = 0.066666667  rel 2.872e-03  (3 (s/R)^2 = 3.000e-02)
+[PASS] T3    relative deviation of the scaled anisotropy from 1/15 at most 3 (s/R)^2
+[PASS] T3    trace of Pi equals closed-form Phi(s)                                          value 9.966599712688e-01 expected 9.966599712688e-01 err 1.114e-16 (tol 1e-10)
+[PASS] T3    scalar content from the same quadrature equals Phi(s)                          value 9.966599712688e-01 expected 9.966599712688e-01 err 0.000e+00 (tol 1e-10)
+       Pi_par = 0.332665711  Pi_perp = 0.331997130  isotropic share Phi/3 = 0.332219990  anisotropy/Phi = 6.708e-04 (s^2/15R^2 = 6.667e-04)
+
+== T4: sphere of radius a in a parallel beam (beam momentum flux 1), surface integration ==
+[PASS] T4    absorbing sphere force / (sigma q_b)                                           value 1.000000000000e+00 expected 1.000000000000e+00 err 3.775e-15 (tol 1e-10)
+[PASS] T4    specular sphere force / (sigma q_b)                                            value 1.000000000000e+00 expected 1.000000000000e+00 err 1.876e-14 (tol 1e-10)
+[PASS] T4    specular sphere transverse part (absolute, / sigma)                            value 1.777847313885e-17 expected 0.000000000000e+00 err 1.778e-17 (tol 1e-12)
+[PASS] T4    Lambertian sphere, albedo rho: force / (sigma q_b) vs 1 + 4 rho / 9            value 1.111111111111e+00 expected 1.111111111111e+00 err 5.995e-15 (tol 1e-10)
+[PASS] T4    Lambertian sphere, albedo rho: force / (sigma q_b) vs 1 + 4 rho / 9            value 1.222222222222e+00 expected 1.222222222222e+00 err 7.994e-15 (tol 1e-10)
+[PASS] T4    Lambertian sphere, albedo rho: force / (sigma q_b) vs 1 + 4 rho / 9            value 1.444444444444e+00 expected 1.444444444444e+00 err 1.045e-14 (tol 1e-10)
+       Lambertian recoil coefficient per unit albedo = 0.444444444444 (4/9 = 0.444444444444); flat-plate value 2/3 = 0.666666666667
+
+== T5: shadow of a sphere of radius R1 at distance r ==
+[PASS] T5    projected cap int mu dOmega vs pi R1^2/r^2                                     value 3.141592653590e+00 expected 3.141592653590e+00 err 3.817e-15 (tol 1e-12)
+[PASS] T5    unweighted cap vs 2 pi (1 - sqrt(1 - R1^2/r^2))                                value 6.283185307179e+00 expected 6.283185307180e+00 err 1.456e-14 (tol 1e-12)
+       r/R1 =    1.0  unweighted / projected = 2.000000000
+[PASS] T5    projected cap int mu dOmega vs pi R1^2/r^2                                     value 1.396263401595e+00 expected 1.396263401595e+00 err 3.435e-14 (tol 1e-12)
+[PASS] T5    unweighted cap vs 2 pi (1 - sqrt(1 - R1^2/r^2))                                value 1.599975486486e+00 expected 1.599975486486e+00 err 1.749e-14 (tol 1e-12)
+       r/R1 =    1.5  unweighted / projected = 1.145898034
+[PASS] T5    projected cap int mu dOmega vs pi R1^2/r^2                                     value 7.853981633974e-01 expected 7.853981633974e-01 err 2.516e-14 (tol 1e-12)
+[PASS] T5    unweighted cap vs 2 pi (1 - sqrt(1 - R1^2/r^2))                                value 8.417872144769e-01 expected 8.417872144769e-01 err 5.012e-15 (tol 1e-12)
+       r/R1 =    2.0  unweighted / projected = 1.071796770
+[PASS] T5    projected cap int mu dOmega vs pi R1^2/r^2                                     value 1.256637061436e-01 expected 1.256637061436e-01 err 1.060e-14 (tol 1e-12)
+[PASS] T5    unweighted cap vs 2 pi (1 - sqrt(1 - R1^2/r^2))                                value 1.269461224026e-01 expected 1.269461224026e-01 err 4.591e-15 (tol 1e-12)
+       r/R1 =    5.0  unweighted / projected = 1.010205144
+[PASS] T5    projected cap int mu dOmega vs pi R1^2/r^2                                     value 3.141592653590e-02 expected 3.141592653590e-02 err 3.865e-14 (tol 1e-12)
+[PASS] T5    unweighted cap vs 2 pi (1 - sqrt(1 - R1^2/r^2))                                value 3.149486152300e-02 expected 3.149486152300e-02 err 7.491e-15 (tol 1e-12)
+       r/R1 =   10.0  unweighted / projected = 1.002512579
+[PASS] T5    projected cap int mu dOmega vs pi R1^2/r^2                                     value 3.141592653589e-04 expected 3.141592653590e-04 err 2.283e-13 (tol 1e-12)
+[PASS] T5    unweighted cap vs 2 pi (1 - sqrt(1 - R1^2/r^2))                                value 3.141671197333e-04 expected 3.141671197333e-04 err 2.606e-14 (tol 1e-12)
+       r/R1 =  100.0  unweighted / projected = 1.000025001
+
+== T6: engine agreement (sdt::laws::law_III) ==
+[PASS] T6    solid_angle_occluded(R, r) vs pi R^2/r^2                                       value 3.141592653590e+00 expected 3.141592653590e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T6    solid_angle_cap(R, r) vs 2 pi (1 - sqrt(1 - x))                                value 6.283185307180e+00 expected 6.283185307180e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T6    cap_over_projected(R, r) vs 2(1 - sqrt(1 - x))/x                               value 2.000000000000e+00 expected 2.000000000000e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T6    solid_angle_occluded(R, r) vs pi R^2/r^2                                       value 1.396263401595e+00 expected 1.396263401595e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T6    solid_angle_cap(R, r) vs 2 pi (1 - sqrt(1 - x))                                value 1.599975486486e+00 expected 1.599975486486e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T6    cap_over_projected(R, r) vs 2(1 - sqrt(1 - x))/x                               value 1.145898033750e+00 expected 1.145898033750e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T6    solid_angle_occluded(R, r) vs pi R^2/r^2                                       value 7.853981633974e-01 expected 7.853981633974e-01 err 0.000e+00 (tol 1e-12)
+[PASS] T6    solid_angle_cap(R, r) vs 2 pi (1 - sqrt(1 - x))                                value 8.417872144769e-01 expected 8.417872144769e-01 err 0.000e+00 (tol 1e-12)
+[PASS] T6    cap_over_projected(R, r) vs 2(1 - sqrt(1 - x))/x                               value 1.071796769724e+00 expected 1.071796769724e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T6    solid_angle_occluded(R, r) vs pi R^2/r^2                                       value 1.256637061436e-01 expected 1.256637061436e-01 err 0.000e+00 (tol 1e-12)
+[PASS] T6    solid_angle_cap(R, r) vs 2 pi (1 - sqrt(1 - x))                                value 1.269461224026e-01 expected 1.269461224026e-01 err 0.000e+00 (tol 1e-12)
+[PASS] T6    cap_over_projected(R, r) vs 2(1 - sqrt(1 - x))/x                               value 1.010205144336e+00 expected 1.010205144336e+00 err 2.198e-16 (tol 1e-12)
+[PASS] T6    solid_angle_occluded(R, r) vs pi R^2/r^2                                       value 3.141592653590e-02 expected 3.141592653590e-02 err 0.000e+00 (tol 1e-12)
+[PASS] T6    solid_angle_cap(R, r) vs 2 pi (1 - sqrt(1 - x))                                value 3.149486152300e-02 expected 3.149486152300e-02 err 0.000e+00 (tol 1e-12)
+[PASS] T6    cap_over_projected(R, r) vs 2(1 - sqrt(1 - x))/x                               value 1.002512578676e+00 expected 1.002512578676e+00 err 2.215e-16 (tol 1e-12)
+[PASS] T6    solid_angle_occluded(R, r) vs pi R^2/r^2                                       value 3.141592653590e-04 expected 3.141592653590e-04 err 0.000e+00 (tol 1e-12)
+[PASS] T6    solid_angle_cap(R, r) vs 2 pi (1 - sqrt(1 - x))                                value 3.141671197333e-04 expected 3.141671197333e-04 err 0.000e+00 (tol 1e-12)
+[PASS] T6    cap_over_projected(R, r) vs 2(1 - sqrt(1 - x))/x                               value 1.000025001250e+00 expected 1.000025001250e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T6    F_occlusion / P_eff vs (pi/4) R1^2 R2^2 / r^2                                  value 3.606420138050e+00 expected 3.606420138050e+00 err 2.463e-16 (tol 1e-12)
+
+== E1: exact stress at a displaced target (kappa = eps = ell = R = 1) ==
+[PASS] E1    Pi_par closed form vs quadrature                                               value 3.326657110966e-01 expected 3.326657110966e-01 err 4.672e-15 (tol 1e-12)
+[PASS] E1    Pi_perp closed form vs quadrature                                              value 3.319971300861e-01 expected 3.319971300861e-01 err 2.341e-15 (tol 1e-12)
+[PASS] E1    Pi_par + 2 Pi_perp = Phi(s) closed form                                        value 9.966599712688e-01 expected 9.966599712688e-01 err 0.000e+00 (tol 1e-12)
+       s/R = 0.1: Pi_par = 0.332665711  Pi_perp = 0.331997130  Phi = 0.996659971  (Pi_par - Pi_perp)/Phi = 0.000671  (s^2/15R^2 = 0.000667)
+[PASS] E1    Pi_par closed form vs quadrature                                               value 3.160152938121e-01 expected 3.160152938121e-01 err 7.026e-16 (tol 1e-12)
+[PASS] E1    Pi_perp closed form vs quadrature                                              value 2.979821572192e-01 expected 2.979821572192e-01 err 3.726e-16 (tol 1e-12)
+[PASS] E1    Pi_par + 2 Pi_perp = Phi(s) closed form                                        value 9.119796082505e-01 expected 9.119796082505e-01 err 0.000e+00 (tol 1e-12)
+       s/R = 0.5: Pi_par = 0.316015294  Pi_perp = 0.297982157  Phi = 0.911979608  (Pi_par - Pi_perp)/Phi = 0.019774  (s^2/15R^2 = 0.016667)
+[PASS] E1    Pi_par closed form vs quadrature                                               value 2.702079692089e-01 expected 2.702079692089e-01 err 8.218e-16 (tol 1e-12)
+[PASS] E1    Pi_perp closed form vs quadrature                                              value 1.925964884569e-01 expected 1.925964884569e-01 err 1.441e-16 (tol 1e-12)
+[PASS] E1    Pi_par + 2 Pi_perp = Phi(s) closed form                                        value 6.554009461227e-01 expected 6.554009461227e-01 err 0.000e+00 (tol 1e-12)
+       s/R = 0.9: Pi_par = 0.270207969  Pi_perp = 0.192596488  Phi = 0.655400946  (Pi_par - Pi_perp)/Phi = 0.118418  (s^2/15R^2 = 0.054000)
+[PASS] E1    edge: Pi_par -> 1/4 at s = 1 - 1e-6                                            value 2.500002499967e-01 expected 2.500000000000e-01 err 1.000e-06 (tol 1e-06)
+[FAIL] E1    edge: Pi_perp -> 1/8                                                           value 1.250035021677e-01 expected 1.250000000000e-01 err 2.802e-05 (tol 1e-05)
+[FAIL] E1    edge: Phi -> 1/2                                                               value 5.000072543322e-01 expected 5.000000000000e-01 err 1.451e-05 (tol 1e-06)
+[FAIL] E1    edge: (Pi_par - Pi_perp)/Phi -> 1/4                                            value 2.499898686389e-01 expected 2.500000000000e-01 err 4.053e-05 (tol 1e-05)
+
+== E2: displacement cascade of the two exclusion volumes ==
+[PASS] E2    electron: shell volumes k = 0..5 equal V (worst relative)                      value 2.664535259100e-15 expected 0.000000000000e+00 err 2.665e-15 (tol 1e-12)
+[PASS] E2    electron: t(R_excl) = V/(4 pi R^2) = R/3                                       value 9.591938360169e-22 expected 9.591938360169e-22 err 1.961e-16 (tol 1e-14)
+       electron: V = 9.980942e-62 m^3 ; R_excl = 2.877582e-21 m ; t(R_excl) = 9.5919e-22 m ; r_* = 2.2168e-14 m ; shells to r_* = 4.572e+20 ; first shell (2^(1/3)-1) R = 7.4794e-22 m
+[PASS] E2    electron r_* vs 2.2168e-14 m                                                   value 2.216796784691e-14 expected 2.216800000000e-14 err 1.450e-06 (tol 1e-04)
+[PASS] E2    electron shells to r_* vs 4.57e20                                              value 4.571879199531e+20 expected 4.570000000000e+20 err 4.112e-04 (tol 5e-03)
+[PASS] E2    proton: shell volumes k = 0..5 equal V (worst relative)                        value 2.886579864025e-15 expected 0.000000000000e+00 err 2.887e-15 (tol 1e-12)
+[PASS] E2    proton: t(R_excl) = V/(4 pi R^2) = R/3                                         value 1.174562079630e-20 expected 1.174562079630e-20 err 2.562e-16 (tol 1e-14)
+       proton: V = 1.832653e-58 m^3 ; R_excl = 3.523686e-20 m ; t(R_excl) = 1.1746e-20 m ; r_* = 9.4991e-13 m ; shells to r_* = 1.959e+22 ; first shell (2^(1/3)-1) R = 9.1588e-21 m
+[PASS] E2    proton r_* vs 9.4991e-13 m                                                     value 9.499052271491e-13 expected 9.499100000000e-13 err 5.025e-06 (tol 1e-04)
+[PASS] E2    proton shells to r_* vs 1.96e22                                                value 1.959066333693e+22 expected 1.960000000000e+22 err 4.764e-04 (tol 5e-03)
+[PASS] E2    r_*(proton)/r_*(electron) = sqrt(m_p/m_e)                                      value 4.285035208049e+01 expected 4.285035208049e+01 err 0.000e+00 (tol 1e-12)
+       sqrt(m_p/m_e) = 42.850352
+
+== E3: series of the cap-to-projection ratio ==
+[FAIL] E3    G(x) = 2(1 - sqrt(1-x))/x vs 1 + x/4 + x^2/8 + 5x^3/64 at r/R1 = 10            value 1.002512578676e+00 expected 1.002512578125e+00 err 5.496e-10 (tol 1e-10)
+
+CRITERIA NOT MET: 4 of 81 checks

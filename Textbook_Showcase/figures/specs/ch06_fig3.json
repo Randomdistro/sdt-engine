@@ -1,0 +1,81 @@
+{
+ "out": "figures/ch06_fig3.svg",
+ "title": "Figure 6.3 - Three chains of measurement and their unit bridges",
+ "nodes": [
+  {
+   "id": "m",
+   "text": "MECHANICAL\nlengths: a₀, AU, R☉, stored ℓ_P\nmass seat {ħ, m_e, m_p}",
+   "rank": 0,
+   "col": 0,
+   "kind": "premise"
+  },
+  {
+   "id": "s",
+   "text": "SPECTRAL\nλ = c/ν, E = hν\nhydrogen ladder: one relay speed",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "t",
+   "text": "THERMAL\nT_CMB = 2.7255 K, a measured boundary state\nu = a_rad T⁴",
+   "rank": 0,
+   "col": 2,
+   "kind": "premise"
+  },
+  {
+   "id": "bm",
+   "text": "bridge: kilogram from the exact h\nwith the metre and the second",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "bs",
+   "text": "bridge: electron-volt from e\nc as a unit bridge",
+   "rank": 1,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "bt",
+   "text": "bridge: kelvin to energy\nthrough k_B",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "ns",
+   "text": "measured namespace: one edition of the constants\nredundancies agree to 1e−11 (Table 6.2)",
+   "rank": 2,
+   "col": 1,
+   "kind": "result"
+  }
+ ],
+ "edges": [
+  {
+   "from": "m",
+   "to": "bm"
+  },
+  {
+   "from": "s",
+   "to": "bs"
+  },
+  {
+   "from": "t",
+   "to": "bt"
+  },
+  {
+   "from": "bm",
+   "to": "ns"
+  },
+  {
+   "from": "bs",
+   "to": "ns"
+  },
+  {
+   "from": "bt",
+   "to": "ns"
+  }
+ ]
+}

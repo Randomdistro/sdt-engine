@@ -1,0 +1,118 @@
+{
+ "out": "figures/ch02_fig1.svg",
+ "title": "Figure 2.1 - From a place on the sphere to the symmetric direction sets",
+ "nodes": [
+  {
+   "id": "loc",
+   "text": "a place = radius + direction\n(sphere_frame.hpp)",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "sep",
+   "text": "(2.1)–(2.3) separation\nhaversine, chord, five-part",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "tri",
+   "text": "(2.4) triangles, solid angle\nL'Huilier, Van Oosterom–Strackee",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "cond",
+   "text": "Table 2.1 error laws\nT1, T2: engine within 50u/ε",
+   "rank": 2,
+   "col": 0,
+   "kind": "check"
+  },
+  {
+   "id": "cap",
+   "text": "(2.5)–(2.6) finite-source cap\nE3, Table 2.3",
+   "rank": 2,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "dod",
+   "text": "Proposition 2.1: dodecardinal set\ncensus 4, 2, 4, 1",
+   "rank": 3,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "cov",
+   "text": "(2.7) twelve caps cover 0.803848\nof the sphere of directions",
+   "rank": 4,
+   "col": 0,
+   "kind": "result"
+  },
+  {
+   "id": "eul",
+   "text": "Proposition 2.2: equal cells π/3\nEuler counts V = 14, 20",
+   "rank": 4,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "axis",
+   "text": "(2.8)–(2.11) axis, azimuth,\ncircular branch r ≥ Om",
+   "rank": 5,
+   "col": 0.5,
+   "kind": "equation"
+  },
+  {
+   "id": "chk",
+   "text": "77 checks, all met\nV, T, E series",
+   "rank": 5,
+   "col": 1.8,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "loc",
+   "to": "sep"
+  },
+  {
+   "from": "loc",
+   "to": "tri"
+  },
+  {
+   "from": "sep",
+   "to": "cond"
+  },
+  {
+   "from": "tri",
+   "to": "cap"
+  },
+  {
+   "from": "cond",
+   "to": "dod"
+  },
+  {
+   "from": "cap",
+   "to": "dod"
+  },
+  {
+   "from": "dod",
+   "to": "cov"
+  },
+  {
+   "from": "dod",
+   "to": "eul"
+  },
+  {
+   "from": "cov",
+   "to": "axis"
+  },
+  {
+   "from": "eul",
+   "to": "chk"
+  }
+ ]
+}

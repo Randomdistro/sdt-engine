@@ -1,0 +1,31 @@
+@@BEFORE ## 12.2 Premises and state variables
+![Impression 12.1: a solid form moving to the right in the arrival, meeting more head-on than from behind](../figures/ch12_imp1.svg)
+
+*Impression 12.1. Artist's impression: schematic, not to scale, not data. A solid form with a movement to the right (the white arrow). At rest the arrival is the same from every direction; the movement weights the arrivals toward the front, so the front arrows are heavier than those from behind.*
+
+![Figure 12.1: flowchart from a moving form in the arrival to resistance and the convergence floor](../figures/ch12_fig1.svg)
+
+*Figure 12.1. Flowchart of the chapter. Boxes name the premise (blue), the equations (amber), the results (red) and the executed checks of the output of record (green).*
+
+@@AFTER The instrument evaluates (12.1) by axisymmetric quadrature
+![Figure 12.2: the arrival weight of a moving form against the angle to the velocity for three speeds](../figures/ch12_fig2.svg)
+
+*Figure 12.2. The arrival weight $1+(v/c)\cos\theta$ of (12.1a) against the angle $\theta$ between the arrival direction and the velocity, for $v/c=0.2$, $0.5$ and $0.9$ (61 points each). The weight is $1+v/c$ head-on and $1-v/c$ from behind; its first moment gives $\vec p=m\vec v$ with the coefficient $1/3$ of (12.2).*
+
+@@AFTER Consequently, $V_{\rm eng}/V=6/7$
+![Figure 12.3: the engaged volume and the full sphere against the radius, with the lock fraction](../figures/ch12_fig3.svg)
+
+*Figure 12.3. The full-sphere volume fraction $(r/b)^3$, the engaged volume fraction $(6/7)(r/b)^{7/2}$ of (12.5) and the lock fraction $\sqrt{r/b}$ against the radius over the c-boundary radius (101 points). The engaged volume reaches $6/7$ of the sphere at the boundary, leaving the wake $1/7$; at $b=2.5$ the executed volumes are $56.099869$ and $9.349978$.*
+
+![Figure 12.4: a c-boundary shaded by its lock fraction, with the engaged and wake volumes](../figures/ch12_fig4.svg)
+
+*Figure 12.4. Diagram of (12.5) and (12.6). The shading marks the lock fraction $f_{\rm lock}(r)=\sqrt{r/b}$ at each radius, from zero at the centre to one at the boundary. The shading shows the weighting and does not divide the sphere into regions.*
+
+@@AFTER \tag{12.4}
+| quantity | electron | proton | proton / electron |
+|---|---|---|---|
+| exclusion volume $V_{\rm disp}$ | $9.980942\times10^{-62}$ m$^3$ | $1.832653\times10^{-58}$ m$^3$ | $1836.152673$ |
+| exclusion radius $R_{\rm excl}$ | $2.877582\times10^{-21}$ m | $3.523686\times10^{-20}$ m | $12.2453$ |
+| momentum over $mv$ at $v=0.01c$ | $1$ to $6.7\times10^{-15}$ | $1$ to $6.7\times10^{-15}$ | $1$ |
+
+Table 12.1. Comparison of the electron and proton exclusion volumes of Table 1.4 under (12.3) and (12.4). The volume ratio is $m_p/m_e$ (CONSTRUCTION: the volumes are derived from the measured masses); the radius ratio is its cube root, $1836.152673^{1/3}=12.2453$; and the momentum ratio $p/(mv)$ of (12.1) is unity to $6.7\times10^{-15}$ for both.

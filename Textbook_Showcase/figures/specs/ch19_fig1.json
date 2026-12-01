@@ -1,0 +1,74 @@
+{
+ "out": "figures/ch19_fig1.svg",
+ "title": "Figure 19.1 - From the conversion ledger to the contact graph of a converting neutron",
+ "nodes": [
+  {
+   "id": "l",
+   "text": "(19.1) conversion ledger\nenergy and momentum",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "q",
+   "text": "(19.2)–(19.3) Q and the endpoint\nQ = 0.782333555 MeV",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "s",
+   "text": "(19.4) endpoint shift with channel mass\n< 1e-7 of Q",
+   "rank": 2,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "g",
+   "text": "(19.5) contact graph, degree ≤ 3\nTable 19.1 fixtures",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "c",
+   "text": "engine capacity 3 min(Z,N)\nvs exact for Z,N ≤ 2",
+   "rank": 2,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "k",
+   "text": "checks T1–T4, V1–V2",
+   "rank": 3,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "l",
+   "to": "q"
+  },
+  {
+   "from": "l",
+   "to": "g"
+  },
+  {
+   "from": "q",
+   "to": "s"
+  },
+  {
+   "from": "g",
+   "to": "c"
+  },
+  {
+   "from": "s",
+   "to": "k"
+  },
+  {
+   "from": "c",
+   "to": "k"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "out": "figures/ch17_fig1.svg",
+ "title": "Figure 17.1 - From the hydrogen route to radial response and the three radii",
+ "nodes": [
+  {
+   "id": "r",
+   "text": "(17.1) v_H² a₀ = c² r_e\nroute, boundary, ladder",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "l",
+   "text": "(17.2)–(17.3) circulation ladder\nv, r, T for Z, n",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "e",
+   "text": "(17.4)–(17.5) equilibrium route\nκ² = (3−p) ω²",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "k",
+   "text": "(17.6) engine pair-kernel response\nδd = (u/ω) sin ωt",
+   "rank": 2,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "t",
+   "text": "Table 17.1 three radii\na₀ : r_e : R_int",
+   "rank": 2,
+   "col": 0,
+   "kind": "result"
+  },
+  {
+   "id": "c",
+   "text": "checks T1–T6 and V0–V1",
+   "rank": 3,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "r",
+   "to": "l"
+  },
+  {
+   "from": "r",
+   "to": "e"
+  },
+  {
+   "from": "e",
+   "to": "k"
+  },
+  {
+   "from": "l",
+   "to": "t"
+  },
+  {
+   "from": "t",
+   "to": "c"
+  },
+  {
+   "from": "k",
+   "to": "c"
+  }
+ ]
+}

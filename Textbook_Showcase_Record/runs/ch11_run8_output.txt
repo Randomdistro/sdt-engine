@@ -1,0 +1,154 @@
+
+== V0 helper validation (known answers) ==
+[PASS] V0    integrate sin over [0, pi] = 2                                                 value 2.000000000000e+00 expected 2.000000000000e+00 err 3.331e-16 (tol 1e-13)
+[PASS] V0    integrate x^7 over [0, 1] = 1/8                                                value 1.250000000000e-01 expected 1.250000000000e-01 err 2.220e-15 (tol 1e-14)
+[PASS] V0    integrate exp over [-1, 1] = e - 1/e                                           value 2.350402387288e+00 expected 2.350402387288e+00 err 5.668e-16 (tol 1e-13)
+[PASS] V0    root of cos x - x = 0.739085133215161                                          value 7.390851332152e-01 expected 7.390851332152e-01 err 2.253e-15 (tol 1e-13)
+[PASS] V0    root of x^2 - 2 on [1, 2] = sqrt 2                                             value 1.414213562373e+00 expected 1.414213562373e+00 err 2.983e-15 (tol 1e-13)
+[PASS] V0    compensated sum 1 + 10^6 x 1e-16 = 1 + 1e-10                                   value 1.000000000100e+00 expected 1.000000000100e+00 err 0.000e+00 (tol 1e-15)
+
+== V1 geometry factor ==
+[PASS] V1    q pi^2 R1^2 R2^2 / r^2 = (pi/4) U R1^2 R2^2 / r^2                              value 2.885136110440e+00 expected 2.885136110440e+00 err 0.000e+00 (tol 1e-15)
+
+== V2 slope estimator ==
+[PASS] V2    log-slope of 1/r^2 between r and 10r is -2                                     value -2.000000000000e+00 expected -2.000000000000e+00 err 2.220e-16 (tol 1e-13)
+
+== V3 dimension algebra on known answers ==
+[PASS] V3    force = mass x acceleration has exponents (1, 1, -2)
+[PASS] V3    energy = force x length has exponents (1, 2, -2) and equals m c^2
+[PASS] V3    pressure = force / area has exponents (1, -1, -2) and equals energy / volume
+[PASS] V3    action = energy x time has exponents (1, 2, -1)
+[PASS] V3    G m1 m2 / r^2 is a force when G has exponents (-1, 3, -2)
+
+== T1 three forms of P_eff ==
+[PASS] T1    engine P_eff vs m_p^2 m_e^2 c^5 / (4 pi alpha hbar^3)                          value 5.227251568861e+31 expected 5.227251568807e+31 err 1.036e-11 (tol 1e-09)
+[PASS] T1    engine P_eff vs m_e c^2 / V_int                                                value 5.227251568861e+31 expected 5.227251568834e+31 err 5.178e-12 (tol 1e-09)
+[PASS] T1    closed form vs m_e c^2 / V_int                                                 value 5.227251568807e+31 expected 5.227251568834e+31 err 5.178e-12 (tol 1e-09)
+[PASS] T1    P_eff_from_volume / P_eff - 1 inside the engine's 1e-8 bound                   value -5.177858142247e-12 expected 0.000000000000e+00 err 5.178e-12 (tol 1e-08)
+       R_lock = 4 hbar/(m_p c) = 8.412356e-16 m ; r_e = 2.817940e-15 m ; R_int = sqrt(R_lock r_e) = 1.539660e-15 m
+       V_int = (pi/4) R_lock^2 r_e = 1.566235e-45 m^3 ; P_eff = 5.227252e+31 Pa
+
+== T2 Coulomb form ==
+[PASS] T2    F_Coulomb(r) r^2 = alpha hbar c at four separations (worst relative)           value 0.000000000000e+00 expected 0.000000000000e+00 err 0.000e+00 (tol 1e-14)
+[PASS] T2    F_Coulomb = (pi/4) P_eff R_int^4 / r^2 with R_int formed locally (worst relative) value 0.000000000000e+00 expected 0.000000000000e+00 err 0.000e+00 (tol 1e-14)
+[PASS] T2    alpha hbar c vs k_e e^2 of the stored CODATA constants                         value 2.307077550768e-28 expected 2.307077550786e-28 err 7.773e-12 (tol 1e-09)
+       F_Coulomb(a_0) = 8.238723504e-08 N
+
+== T3 inverse-square over six decades ==
+[PASS] T3    log-slope of F_occlusion between r and 10 r, worst deviation from -2 (6 decades, 2 radius pairs) value 4.440892098501e-16 expected 0.000000000000e+00 err 4.441e-16 (tol 1e-12)
+
+== T4 count scaling ==
+[PASS] T4    F_nuc-e(Z, a_0) / F_nuc-e(1, a_0) = Z, worst relative over Z = 1..20           value 4.440892098501e-16 expected 0.000000000000e+00 err 4.441e-16 (tol 1e-14)
+[PASS] T4    F_nuc-e(1, a_0) = F_Coulomb(a_0)                                               value 8.238723503795e-08 expected 8.238723503795e-08 err 0.000e+00 (tol 1e-14)
+       F_nuc-e(Z, a_0): Z=1 8.238724e-08 N, Z=2 1.647745e-07 N, Z=6 4.943234e-07 N, Z=20 1.647745e-06 N
+
+== T5 hydrogen balance (CONSTRUCTION) ==
+[PASS] T5    F_Coulomb(a_0) vs m_e (alpha c)^2 / a_0                                        value 8.238723503795e-08 expected 8.238723503752e-08 err 5.178e-12 (tol 1e-09)
+       8.238723504e-08 N against 8.238723504e-08 N
+
+== T6 measured boundary radius against the lock boundary ==
+[PASS] T6    F_occlusion(R_p, r_e, a_0) / F_Coulomb(a_0) = (R_p / R_lock)^2                 value 1.000390796212e+00 expected 1.000390796212e+00 err 4.439e-16 (tol 1e-12)
+       (R_p/R_lock)^2 - 1 = 3.9080e-04 (R_p measured 8.414000e-16 m, R_lock 8.412356e-16 m)
+       R_p/R_lock - 1 = 1.9538e-04
+
+== T7 transfer function ==
+[PASS] T7    f_transfer vs V_disp,e / (3 V_int)                                             value 2.124180155875e-17 expected 2.124180155864e-17 err 5.178e-12 (tol 1e-09)
+
+== Pressure ladder (reported values) ==
+       u_CMB   = 4.174801e-14 Pa (energy density a_rad T^4)
+       P_rad   = u/3 = 1.391600e-14 Pa
+       P_conv  = N u = 2.460833e+48 Pa
+       P_cf    = P_conv/3 = 8.202775e+47 Pa
+       P_eff   = 5.227252e+31 Pa ; f = P_eff/P_conv = 2.124180e-17
+
+== E1 ladder relations ==
+[PASS] E1    P_conv / u_CMB = N = R_CMB / l_P                                               value 5.894490658962e+61 expected 5.894490658962e+61 err 0.000e+00 (tol 1e-12)
+[PASS] E1    P_cf,e = rho_eff,e c^2 equals P_conv / 3                                       value 8.202775008517e+47 expected 8.202775008517e+47 err 1.978e-16 (tol 1e-12)
+[PASS] E1    V_disp,e P_conv = 3 m_e c^2                                                    value 2.456131736391e-13 expected 2.456131736391e-13 err 0.000e+00 (tol 1e-12)
+       N = 5.894491e+61 ; epsilon = 1.762647e-118 J ; Phi = 1.038991e-56 J
+
+== E2 surface ladder (Table 11.2) ==
+[PASS] E2    (r/l_P)^2 for spation l_P against the table entry                              value 1.000000000000e+00 expected 1.000000000000e+00 err 0.000e+00 (tol 2e-03)
+       spation l_P                            r = 1.616255e-35 m ; (r/l_P)^2 = 1.000000e+00
+[PASS] E2    (r/l_P)^2 for electron exclusion surface R_excl,e against the table entry      value 3.169817309474e+28 expected 3.170000000000e+28 err 5.763e-05 (tol 2e-03)
+       electron exclusion surface R_excl,e    r = 2.877577e-21 m ; (r/l_P)^2 = 3.169817e+28
+[PASS] E2    (r/l_P)^2 for proton exclusion surface R_excl,p against the table entry        value 4.753061410656e+30 expected 4.753000000000e+30 err 1.292e-05 (tol 2e-03)
+       proton exclusion surface R_excl,p      r = 3.523681e-20 m ; (r/l_P)^2 = 4.753061e+30
+[PASS] E2    (r/l_P)^2 for proton boundary R_p against the table entry                      value 2.710099602707e+39 expected 2.710000000000e+39 err 3.675e-05 (tol 2e-03)
+       proton boundary R_p                    r = 8.414000e-16 m ; (r/l_P)^2 = 2.710100e+39
+[PASS] E2    (r/l_P)^2 for interaction radius R_int against the table entry                 value 9.074646000113e+39 expected 9.075000000000e+39 err 3.901e-05 (tol 2e-03)
+       interaction radius R_int               r = 1.539660e-15 m ; (r/l_P)^2 = 9.074646e+39
+[PASS] E2    (r/l_P)^2 for hydrogen c-boundary r_e against the table entry                  value 3.039791663025e+40 expected 3.040000000000e+40 err 6.853e-05 (tol 2e-03)
+       hydrogen c-boundary r_e                r = 2.817940e-15 m ; (r/l_P)^2 = 3.039792e+40
+[PASS] E2    (r/l_P)^2 for hydrogen route a_0 against the table entry                       value 1.071969681800e+49 expected 1.072000000000e+49 err 2.828e-05 (tol 2e-03)
+       hydrogen route a_0                     r = 5.291772e-11 m ; (r/l_P)^2 = 1.071970e+49
+[PASS] E2    R_excl,e = 2.877577e-21 m                                                      value 2.877577292529e-21 expected 2.877577000000e-21 err 1.017e-07 (tol 5e-07)
+[PASS] E2    R_excl,p = 3.523681e-20 m                                                      value 3.523681076855e-20 expected 3.523681000000e-20 err 2.181e-08 (tol 5e-07)
+[PASS] E2    R_int = 1.539660e-15 m                                                         value 1.539659647299e-15 expected 1.539660000000e-15 err 2.291e-07 (tol 5e-07)
+[PASS] E2    R_excl,e against (9 m_e c^2 / (4 pi P_conv))^(1/3)                             value 2.877577292529e-21 expected 2.877577292529e-21 err 0.000e+00 (tol 1e-12)
+[PASS] E2    R_excl,p / R_excl,e = (m_p / m_e)^(1/3)                                        value 1.224530470825e+01 expected 1.224530470825e+01 err 1.451e-16 (tol 1e-12)
+[PASS] E2    the seven rungs increase strictly from l_P to a_0
+
+== E3 hierarchy of the forces as a conversion of surfaces ==
+[PASS] E3    H_lock = R_lock r_e / (4 l_P^2) against pi R_int^2 / (4 pi l_P^2)              value 2.268661500028e+39 expected 2.268661500028e+39 err 1.332e-16 (tol 1e-12)
+[PASS] E3    H_lock against alpha hbar^2 / (m_p m_e c^2 l_P^2)                              value 2.268661500028e+39 expected 2.268661500040e+39 err 5.178e-12 (tol 1e-09)
+[PASS] E3    H_lock = 2.268662e39                                                           value 2.268661500028e+39 expected 2.268662000000e+39 err 2.204e-07 (tol 5e-07)
+[PASS] E3    H with the measured R_p = 2.269105e39                                          value 2.269104748887e+39 expected 2.269105000000e+39 err 1.107e-07 (tol 5e-07)
+[PASS] E3    H_lock against F_Coulomb(a_0) / (G m_p m_e / a_0^2), G = 6.67430e-11           value 2.268661500028e+39 expected 2.268661431475e+39 err 3.022e-08 (tol 2e-06)
+[PASS] E3    F_grav = (pi/4) P_eff R_int^2 (2 l_P)^2 / r^2 equals F_Coulomb / H (worst, 3 separations) value 1.110223024625e-16 expected 0.000000000000e+00 err 1.110e-16 (tol 1e-09)
+[PASS] E3    F_grav equals l_P^2 c^3 m_p m_e / (hbar r^2) (worst, 3 separations)            value 5.177858142247e-12 expected 0.000000000000e+00 err 5.178e-12 (tol 1e-09)
+[PASS] E3    G_equiv = l_P^2 c^3 / hbar against 6.67430e-11                                 value 6.674299798285e-11 expected 6.674300000000e-11 err 3.022e-08 (tol 2e-06)
+       H_lock = 2.268662e+39 ; H(R_p) = 2.269105e+39 ; measured ratio = 2.268661e+39
+       H_lock / measured ratio - 1 = 3.022e-08 ; G_equiv = 6.674300e-11 m^3 kg^-1 s^-2
+       F_grav(a_0) = F_Coulomb(a_0)/H_lock = 3.631535e-47 N
+
+== E4 the gravitational constant as an output of the surface structure ==
+[PASS] E4    G_out(R_lock) = c^2 varpi_b / m_p against l_P^2 c^3 / hbar                     value 6.674299798285e-11 expected 6.674299798285e-11 err 1.936e-16 (tol 1e-09)
+[PASS] E4    G_out(R_p) / G_out(R_lock) = R_lock / R_p                                      value 9.998046591462e-01 expected 9.998046591462e-01 err 1.110e-16 (tol 1e-12)
+       varpi_b = r_e/H : R_lock 1.242116e-54 m ; R_p 1.241873e-54 m
+       G_out : R_lock 6.674300e-11 ; R_p 6.672996e-11 ; CODATA 2022 6.67430e-11 (relative differences -3.022e-08 and -1.954e-04)
+
+== E5 domain of the finite-body law at the Bohr radius ==
+[PASS] E5    a_0 > R_lock + r_e (the two boundaries do not overlap at the Bohr radius)
+       a_0 / (R_lock + r_e) = 14461.6497
+
+== E6 two counts ==
+[PASS] E6    F(Z1, Z2, a_0) = Z1 Z2 alpha hbar c / a_0^2, worst relative over Z1, Z2 = 1..12 value 4.440892098501e-16 expected 0.000000000000e+00 err 4.441e-16 (tol 1e-12)
+[PASS] E6    F_nuc-e(Z, a_0) = F(Z, 1, a_0), worst relative over Z = 1..12                  value 4.440892098501e-16 expected 0.000000000000e+00 err 4.441e-16 (tol 1e-12)
+
+== E7 count law as Om scaling ==
+[PASS] E7    F_nuc-e(Z, r) / m_e = c^2 (Z r_e) / r^2, worst relative (Z = 1..20, 3 radii)   value 5.178302231457e-12 expected 0.000000000000e+00 err 5.178e-12 (tol 1e-09)
+[PASS] E7    speed sqrt(c^2 Z r_e / (a_0/Z)) = Z alpha c at r = a_0/Z, worst relative       value 2.220446049250e-16 expected 0.000000000000e+00 err 2.220e-16 (tol 1e-12)
+[PASS] E7    F_nuc-e(Z, a_0/Z) = m_e (Z alpha c)^2 / (a_0/Z), worst relative                value 5.178302231457e-12 expected 0.000000000000e+00 err 5.178e-12 (tol 1e-09)
+
+== E8 dimensions ==
+[PASS] E8    alpha hbar c / (R^2 r^2) is a pressure
+[PASS] E8    m_p^2 m_e^2 c^5 / hbar^3 is a pressure
+[PASS] E8    m_e c^2 / V_int is a pressure
+[PASS] E8    m_p^2 c^3 / (hbar a_0^2) is a pressure
+[PASS] E8    P_eff R^4 / r^2 is a force
+[PASS] E8    alpha hbar c / r^2 is a force
+[PASS] E8    H = R_lock r_e / (4 l_P^2) is dimensionless
+[PASS] E8    l_P^2 c^3 / hbar carries the dimension of G
+[PASS] E8    f = P_eff / P_conv is dimensionless
+
+== E9 closed forms and sensitivities of P_eff ==
+[PASS] E9    P_eff against m_p^2 c^3 / (4 pi alpha^3 hbar a_0^2)                            value 5.227251568861e+31 expected 5.227251568861e+31 err 3.446e-16 (tol 1e-09)
+[PASS] E9    d ln P_eff / d ln m_p = +2 (central difference)                                value 1.999999999937e+00 expected 2.000000000000e+00 err 6.306e-11 (tol 1e-07)
+[PASS] E9    d ln P_eff / d ln c = +3 (central difference)                                  value 2.999999999976e+00 expected 3.000000000000e+00 err 2.354e-11 (tol 1e-07)
+[PASS] E9    d ln P_eff / d ln alpha = -3 (central difference)                              value -2.999999999976e+00 expected -3.000000000000e+00 err 2.354e-11 (tol 1e-07)
+[PASS] E9    d ln P_eff / d ln hbar = -1 (central difference)                               value -9.999999999685e-01 expected -1.000000000000e+00 err 3.153e-11 (tol 1e-07)
+[PASS] E9    d ln P_eff / d ln a_0 = -2 (central difference)                                value -2.000000000008e+00 expected -2.000000000000e+00 err 7.994e-12 (tol 1e-07)
+
+== G1 figure data: pressure ladder ==
+[PASS] G1    ladder order P_rad < u_CMB < P_eff < P_cf < P_conv
+[PASS] G1    u_CMB / P_rad = 3                                                              value 3.000000000000e+00 expected 3.000000000000e+00 err 0.000e+00 (tol 1e-14)
+       figure data: Textbook_Showcase/figures/data/ch11_fig2.csv (5 rows)
+
+== G2 figure data: Coulomb and gravity-class force against separation ==
+[PASS] G2    F_Coulomb / F_grav = H at all 31 separations (worst relative)                  value 2.220446049250e-16 expected 0.000000000000e+00 err 2.220e-16 (tol 1e-12)
+[PASS] G2    log-slope between consecutive points is -2 (worst deviation)                   value 8.881784197001e-16 expected 0.000000000000e+00 err 8.882e-16 (tol 1e-12)
+       domain edge r0 = R_lock + r_e = 3.659176e-15 m; F_Coulomb(r0) = 1.723041e+01 N
+       figure data: Textbook_Showcase/figures/data/ch11_fig4.csv (31 rows)
+
+ALL CRITERIA MET (77 checks)

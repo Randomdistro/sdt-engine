@@ -1,0 +1,107 @@
+{
+ "out": "figures/ch05_fig1.svg",
+ "title": "Figure 5.1 - From the operators of the Ruleset to the laws of the engine",
+ "nodes": [
+  {
+   "id": "rule",
+   "text": "Ruleset: six operators, nine axioms,\nseventeen theorems",
+   "rank": 0,
+   "col": 0,
+   "kind": "premise"
+  },
+  {
+   "id": "eng",
+   "text": "Engine: six laws, eighteen theorems\nbanners at lines 242 ... 2377",
+   "rank": 0,
+   "col": 2,
+   "kind": "premise"
+  },
+  {
+   "id": "map",
+   "text": "Table 5.3: operators against laws\nmany-to-many map",
+   "rank": 1,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "mom",
+   "text": "(5.1)–(5.3) isotropic moments\nProposition 5.1, closed form (5.2)",
+   "rank": 2,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "six",
+   "text": "Table 5.2 principal relation\nof each law",
+   "rank": 2,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "vi",
+   "text": "Law VI budget v_T² + v_P² = c²\nmodes (p,q)",
+   "rank": 3,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "num",
+   "text": "Table 5.4 theorem numbering\nin the three texts",
+   "rank": 3,
+   "col": 0,
+   "kind": "check"
+  },
+  {
+   "id": "lab",
+   "text": "Table 5.5 evidence labels\none label per number, downgrade trace",
+   "rank": 4,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "chk",
+   "text": "26 checks, all met",
+   "rank": 5,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "rule",
+   "to": "map"
+  },
+  {
+   "from": "eng",
+   "to": "map"
+  },
+  {
+   "from": "map",
+   "to": "mom"
+  },
+  {
+   "from": "map",
+   "to": "six"
+  },
+  {
+   "from": "six",
+   "to": "vi"
+  },
+  {
+   "from": "mom",
+   "to": "num"
+  },
+  {
+   "from": "vi",
+   "to": "lab"
+  },
+  {
+   "from": "num",
+   "to": "lab"
+  },
+  {
+   "from": "lab",
+   "to": "chk"
+  }
+ ]
+}

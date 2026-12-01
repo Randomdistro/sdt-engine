@@ -1,0 +1,33 @@
+{
+ "csv": "figures/data/ch02_fig2.csv",
+ "out": "figures/ch02_fig2.svg",
+ "kind": "line",
+ "x": "eps",
+ "logx": true,
+ "logy": true,
+ "series": [
+  {
+   "y": "arccos",
+   "label": "arccos of C"
+  },
+  {
+   "y": "haversine",
+   "label": "haversine"
+  },
+  {
+   "y": "engine",
+   "label": "engine angular_distance"
+  },
+  {
+   "y": "budget",
+   "label": "registered budget 50u/eps"
+  }
+ ],
+ "xlabel": "distance from the antipode, eps = pi - psi (rad)",
+ "ylabel": "relative error in eps",
+ "ylim": [
+  1e-15,
+  10
+ ],
+ "legend": "upper right"
+}

@@ -78,8 +78,8 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <limits>
 #include <numbers>
-
 namespace sdt::laws {
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -159,8 +159,8 @@ namespace measured {
     inline constexpr double t_P         = l_P / c;                      // [s]      Planck time
     inline constexpr double l_P3        = l_P * l_P * l_P;              // [m^3]    Planck volume
 
-    // Radiation constant
-    inline constexpr double a_rad       = 7.565'7e-16;                  // [J/m³/K⁴] Stefan radiation constant
+    // Radiation constant: 8 pi^5 k_B^4 / (15 h^3 c^3), exact from the SI constants (was typed to 5 digits, 7.5657e-16: 4.4e-6 low)
+    inline constexpr double a_rad       = (8.0 * std::numbers::pi * std::numbers::pi * std::numbers::pi * std::numbers::pi * std::numbers::pi / 15.0) * k_B * (k_B / (h * c)) * (k_B / (h * c)) * (k_B / (h * c));   // [J/m³/K⁴]
 
     // CMB (FIRAS/COBE/Planck)
     inline constexpr double T_CMB       = 2.7255;                       // [K]      Present CMB temperature — MEASURED (FIRAS)
@@ -235,7 +235,7 @@ namespace measured {
         ((m_p + 2.0 * m_n - m_t) * c * c) / MeV_to_J;
     inline constexpr double B_helion    =
         ((2.0 * m_p + m_n - m_He3) * c * c) / MeV_to_J;
-    inline constexpr double B_alpha     = 28.296;
+    inline constexpr double B_alpha     = ((2.0 * m_p + 2.0 * m_n - 6.644'657'3450e-27) * c * c) / MeV_to_J;   // alpha mass 6.6446573450e-27 kg (CODATA 2022): 28.29561085 MeV (was typed 28.296)
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -1087,11 +1087,11 @@ namespace bridge {
     }
 
     /// Gravitational acceleration at radius r inside body of radius R
-    /// g(r) = v_surf² R frac(r) / r²  where frac = M_enc(r)/M_total
+    /// g(r) = v_surf² R frac(r) / r²  where frac = M_enc(r)/M_total; R > 0, r >= 0, frac >= 0 (NaN outside); none at the centre
     [[nodiscard]] inline auto g_interior(
         double v_surface, double R, double r, double frac_enclosed
     ) noexcept -> double {
-        if (r < 1.0) return 0.0;
+        if (!(R > 0.0 && r >= 0.0 && frac_enclosed >= 0.0)) return std::numeric_limits<double>::quiet_NaN(); if (r == 0.0 || frac_enclosed == 0.0) return 0.0;
         return v_surface * v_surface * R * frac_enclosed / (r * r);
     }
 
@@ -2137,9 +2137,9 @@ namespace nuclear {
     inline constexpr int contact_slots = 3;
 
     /// Largest contact count of any bipartite p–n graph on Z protons and N neutrons whose
-    /// units each hold at most contact_slots contacts.
+    /// units each hold at most contact_slots contacts, one contact a pair: min(3 min(Z, N), Z N).
     [[nodiscard]] constexpr auto contact_capacity(int Z, int N) noexcept -> int {
-        return contact_slots * (Z < N ? Z : N);
+        return (Z <= 0 || N <= 0) ? 0 : (Z * N < contact_slots * (Z < N ? Z : N) ? Z * N : contact_slots * (Z < N ? Z : N));
     }
 
     /// Free slots left on a rigid module once its internal contacts are made: free_n_slots are
@@ -2856,6 +2856,7 @@ namespace depth_closure {
     /// gravitational redshift (318 vs 633 m/s) and contradicted relation (4).
     /// (1 − z) reproduces it: 636.3 m/s against 633 measured.
     [[nodiscard]] constexpr auto clock_rate(double z) noexcept -> double {
+        if (!(z >= 0.0 && z <= 1.0)) return std::numeric_limits<double>::quiet_NaN();   // outside the domain: NaN, as law_V::gamma
         return 1.0 - z;
     }
 
@@ -2867,6 +2868,7 @@ namespace depth_closure {
         return c_inf * (1.0 - z) * (1.0 - z);
     }
     [[nodiscard]] inline auto depth_from_c_far(double c_far_val, double c_inf) noexcept -> double {
+        if (!(c_inf > 0.0 && c_far_val >= 0.0 && c_far_val <= c_inf)) return std::numeric_limits<double>::quiet_NaN();
         return 1.0 - std::sqrt(c_far_val / c_inf);
     }
 
@@ -2876,7 +2878,9 @@ namespace depth_closure {
     }
 
     /// (4) Gravitational redshift as a depth differential: z_spec = z_emit − z_obs
+    /// Domain: 0 <= z <= 1 at both ends (NaN outside).
     [[nodiscard]] constexpr auto z_spectral(double z_emit, double z_obs) noexcept -> double {
+        if (!(z_emit >= 0.0 && z_emit <= 1.0 && z_obs >= 0.0 && z_obs <= 1.0)) return std::numeric_limits<double>::quiet_NaN();
         return z_emit - z_obs;
     }
 

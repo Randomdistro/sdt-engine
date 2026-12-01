@@ -1,0 +1,74 @@
+{
+ "out": "figures/ch18_fig1.svg",
+ "title": "Figure 18.1 - From void pricing to the lock length and the interaction volume",
+ "nodes": [
+  {
+   "id": "v",
+   "text": "(18.1) void ratios\nρ_t, ρ_o from coordinates",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "p",
+   "text": "(18.2) price qρ³\nlower price selects q = 4",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "m",
+   "text": "(18.3)–(18.4) directional moments\nM2 = 1/3, M4 ∈ [1/9, 7/27]",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "l",
+   "text": "(18.5)–(18.6) lock length\nR_p,lock = 4ħ/(m_p c)",
+   "rank": 2,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "w",
+   "text": "(18.7)–(18.9) wake closure\nV_int, P_eff",
+   "rank": 3,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "c",
+   "text": "checks T1–T5",
+   "rank": 4,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "v",
+   "to": "p"
+  },
+  {
+   "from": "v",
+   "to": "m"
+  },
+  {
+   "from": "p",
+   "to": "l"
+  },
+  {
+   "from": "l",
+   "to": "w"
+  },
+  {
+   "from": "m",
+   "to": "w"
+  },
+  {
+   "from": "w",
+   "to": "c"
+  }
+ ]
+}

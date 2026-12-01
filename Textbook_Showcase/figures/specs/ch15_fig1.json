@@ -1,0 +1,85 @@
+{
+ "out": "figures/ch15_fig1.svg",
+ "title": "Figure 15.1 - From a regional balance to the invariants of a body and the flux of an emitter",
+ "nodes": [
+  {
+   "id": "b",
+   "text": "(15.1) balance for a region\nΔQ = F_in − F_out + S",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "l",
+   "text": "(15.2)–(15.3) regional ledger\nrecoil = Σ 2s(R − L)",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "p",
+   "text": "(15.4)–(15.6) pair kernel\nP, L, E closed; weights ϖ",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "s",
+   "text": "Table 15.1 step order\nVerlet 2, RK4 ≈ 4",
+   "rank": 2,
+   "col": 2,
+   "kind": "check"
+  },
+  {
+   "id": "f",
+   "text": "15.4 finite-body contact boundary",
+   "rank": 2,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "e",
+   "text": "(15.7) emitter momentum flux\nε/3 in units of L/c",
+   "rank": 3,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "k",
+   "text": "22 checks, all met",
+   "rank": 4,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "b",
+   "to": "l"
+  },
+  {
+   "from": "b",
+   "to": "p"
+  },
+  {
+   "from": "l",
+   "to": "f"
+  },
+  {
+   "from": "p",
+   "to": "s"
+  },
+  {
+   "from": "f",
+   "to": "e"
+  },
+  {
+   "from": "s",
+   "to": "e"
+  },
+  {
+   "from": "e",
+   "to": "k"
+  }
+ ]
+}

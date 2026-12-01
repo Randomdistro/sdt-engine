@@ -1,0 +1,39 @@
+{
+ "csv": "figures/data/ch09_fig4.csv",
+ "out": "figures/ch09_fig4.svg",
+ "kind": "line",
+ "x": "albedo",
+ "series": [
+  {
+   "y": "plate_over_absorbing",
+   "label": "plate normal traction: 1 + rho"
+  },
+  {
+   "y": "sphere_over_absorbing",
+   "label": "sphere force: 1 + 4 rho / 9"
+  }
+ ],
+ "xlabel": "albedo rho of a diffusely re-emitting surface",
+ "ylabel": "response relative to the absorbing surface",
+ "marks": [
+  {
+   "x": 1.0,
+   "y": 1.4444444444444444,
+   "text": "rho = 1: 1.444444 (executed T4)",
+   "offset": [
+    -150,
+    -46
+   ]
+  },
+  {
+   "x": 1.0,
+   "y": 2.0,
+   "text": "rho = 1: 2 (the specular plate)",
+   "offset": [
+    -170,
+    -4
+   ]
+  }
+ ],
+ "legend": "upper left"
+}
