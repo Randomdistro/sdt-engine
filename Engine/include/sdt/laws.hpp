@@ -1563,8 +1563,8 @@ namespace atomic {
     }
 
     // ─── APS14 — Multi-electron dodecardinal resistance closure ─────────
-    // T5–T7 / FLM15: the polar dyad remains fixed; added n=2 p lanes occupy
-    // the six-ring in three 120-degree lanes followed by their antipodes.
+    // T5-T7 / FLM15: 1s and 2s pairs sit at the poles; the six 2p electrons at
+    // 60-degree azimuths, filled as three 120-degree lanes, then their antipodes.
     // Pair prices are exact geometry:
     //   s dyad       8/7 = V_lock/(pi b^3)
     //   1s–2s/p      7/8 = unlike-n relative phase (one shared n^3 period)
