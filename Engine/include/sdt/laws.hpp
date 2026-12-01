@@ -1646,7 +1646,7 @@ namespace atomic {
                     {0.0, 0.0, index == 0 ? 1.0 : -1.0}
                 };
             }
-            static constexpr int ring_order[6] = {0, 2, 4, 3, 5, 1};
+            static constexpr int azimuth_order[6] = {0, 2, 4, 3, 5, 1};
             const int outer_count = std::max(0, electrons - 2);
             for (int index = 0; index < outer_count; ++index) {
                 if (index < 2) {
@@ -1656,9 +1656,9 @@ namespace atomic {
                         {0.0, 0.0, index == 0 ? 1.0 : -1.0}
                     };
                 } else {
-                    const int ring_index = ring_order[index - 2];
+                    const int azimuth_index = azimuth_order[index - 2];
                     const double angle = std::numbers::pi / 6.0
-                        + static_cast<double>(ring_index)
+                        + static_cast<double>(azimuth_index)
                         * std::numbers::pi / 3.0;
                     seats[inner_count + index] = {
                         2,
