@@ -1,0 +1,96 @@
+{
+ "out": "figures/ch07_fig1.svg",
+ "title": "Figure 7.1 - From a closed route to the stability and reconnection of a winding",
+ "nodes": [
+  {
+   "id": "cl",
+   "text": "(7.1) closure of a route\n∮ k ds = 2π n",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "win",
+   "text": "(7.2) Alexander polynomial\nTable 7.1  (T1, T2, V2)",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "bud",
+   "text": "(7.3)–(7.4) mode speeds\nProposition 7.1, 144 modes",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "cls",
+   "text": "34 coprime pairs: Δ ≠ 1, palindromic,\nodd |Δ(−1)|  (T3)",
+   "rank": 2,
+   "col": 0,
+   "kind": "check"
+  },
+  {
+   "id": "stab",
+   "text": "(7.5) smoothing rates\nω² = ϖ² (p²m² + q²n²)  (T6, E3)",
+   "rank": 2,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "rec",
+   "text": "(7.6)–(7.7) reconnection\nConway skein, recurrence",
+   "rank": 3,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "res",
+   "text": "trefoil one crossing change from the unknot\ncinquefoil 1 + 3z² + z⁴",
+   "rank": 4,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "chk",
+   "text": "36 checks, all met",
+   "rank": 5,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "cl",
+   "to": "win"
+  },
+  {
+   "from": "cl",
+   "to": "bud"
+  },
+  {
+   "from": "win",
+   "to": "cls"
+  },
+  {
+   "from": "bud",
+   "to": "stab"
+  },
+  {
+   "from": "cls",
+   "to": "rec"
+  },
+  {
+   "from": "stab",
+   "to": "rec"
+  },
+  {
+   "from": "rec",
+   "to": "res"
+  },
+  {
+   "from": "res",
+   "to": "chk"
+  }
+ ]
+}

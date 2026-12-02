@@ -1,0 +1,33 @@
+@@BEFORE ## 9.2 Premises
+![Impression 9.1: two solid plates in the same isotropic arrival, the specular plate receiving twice the push of the absorbing one](../figures/ch09_imp1.svg)
+
+*Impression 9.1. Artist's impression: schematic, not to scale, not data. The same isotropic arrival on two solid plates. The arrivals reach each plate from every direction of the hemisphere above it; the plate that reverses the normal part of each arrival receives twice the push of the plate that absorbs it.*
+
+![Figure 9.1: flowchart from the arrival of content to the force that a shadow removes](../figures/ch09_fig1.svg)
+
+*Figure 9.1. Flowchart of the chapter. Boxes name the premise (blue), the equations (amber), the results (red) and the executed checks of the output of record (green).*
+
+@@AFTER Table 9.1. Stress at a displaced target
+![Figure 9.2: anisotropy of the stress at a displaced target against the displacement, exact and leading term](../figures/ch09_fig2.svg)
+
+*Figure 9.2. The anisotropy $(\Pi_\parallel-\Pi_\perp)/\Phi$ of the stress at a target displaced by $s$ from the centre of the domain, from the closed forms (9.7) (97 points, $s/R=0.02,\dots,0.98$), with the leading term $s^2/15R^2$. The marked values are those of Table 9.1; the exact curve rises to $\tfrac14$ at the edge of the domain, where the leading term has reached only $1/15$.*
+
+@@AFTER *Proposition 9.3.* A sphere's total force
+![Figure 9.3: a sphere in a parallel beam, with the lit hemisphere and a surface element of normal m](../figures/ch09_fig3.svg)
+
+*Figure 9.3. Diagram of the sphere in a beam. The beam of momentum flux $q_b$ lights the hemisphere $\mu=\hat m\cdot\hat z>0$; an element with outward normal $\hat m$ presents the area $\mu\,dA$ to the beam. The forces on an absorbing, a specular and a diffusely re-emitting sphere are those of Proposition 9.3.*
+
+@@AFTER Executed (test T4): absorbing
+![Figure 9.4: plate and sphere responses against the albedo, relative to the absorbing surface](../figures/ch09_fig4.svg)
+
+*Figure 9.4. The normal traction of a plate, $1+\rho$ in units of the absorbing value, and the force on a sphere, $1+4\rho/9$ in units of the absorbing value, against the albedo $\rho$ of a diffusely re-emitting surface (21 points). At $\rho=1$ the plate reaches the specular value $2$ and the sphere $1.444444$, the executed value of test T4.*
+
+| response | plate normal traction (units of $U$) | sphere force (units of $q_b\sigma$) |
+|---|---|---|
+| absorbing | $1/6=0.166667$ | $1$ |
+| diffuse, $\rho=0.25$ | $0.208333$ | $1.111111$ |
+| diffuse, $\rho=0.5$ | $0.250000$ | $1.222222$ |
+| diffuse, $\rho=1$ | $0.333333$ | $1.444444$ |
+| specular | $1/3=0.333333$ | $1$, transverse part $1.8\times10^{-17}$ |
+
+Table 9.2. Comparison of the response of a plate and of a sphere to the same arrival (executed, tests T1, T2 and T4). The specular plate carries twice the absorbing traction, while the specular sphere carries the same force as the absorbing sphere.

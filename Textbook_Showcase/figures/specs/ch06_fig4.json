@@ -1,0 +1,27 @@
+{
+ "csv": "figures/data/ch06_fig4.csv",
+ "out": "figures/ch06_fig4.svg",
+ "kind": "line",
+ "x": "x",
+ "series": [
+  {
+   "y": "n3_frequency",
+   "label": "n = 3, per unit frequency (peak x = 2.821439)"
+  },
+  {
+   "y": "n4_log_interval",
+   "label": "n = 4, per logarithmic interval (3.920690)"
+  },
+  {
+   "y": "n5_wavelength",
+   "label": "n = 5, per unit wavelength (4.965114)"
+  }
+ ],
+ "xlabel": "x = h nu / (k_B T)  or  h c / (lambda k_B T)",
+ "ylabel": "x^n / (e^x - 1), scaled to its maximum",
+ "ylim": [
+  0,
+  1.5
+ ],
+ "legend": "upper right"
+}

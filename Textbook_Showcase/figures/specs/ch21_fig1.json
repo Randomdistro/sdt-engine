@@ -1,0 +1,63 @@
+{
+ "out": "figures/ch21_fig1.svg",
+ "title": "Figure 21.1 - From the contact graph to the capacity, the module ledger and the geometry",
+ "nodes": [
+  {
+   "id": "g",
+   "text": "unlike-pair rule, degree cap 3\nbipartite contact graph",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "c",
+   "text": "(21.1)–(21.3) exact capacity\nmin(3Z, 3N, ZN)",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "m",
+   "text": "(21.4) module contacts N + 2\nTable 21.1 slack",
+   "rank": 2,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "e",
+   "text": "Table 21.2 geometry\nbent n–p–n, shells",
+   "rank": 1,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "k",
+   "text": "checks T1–T4, V1–V2",
+   "rank": 3,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "g",
+   "to": "c"
+  },
+  {
+   "from": "g",
+   "to": "e"
+  },
+  {
+   "from": "c",
+   "to": "m"
+  },
+  {
+   "from": "m",
+   "to": "k"
+  },
+  {
+   "from": "e",
+   "to": "k"
+  }
+ ]
+}

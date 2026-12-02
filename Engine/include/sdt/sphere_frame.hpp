@@ -134,14 +134,22 @@ struct Relative {
 }
 
 // Advance a place along a direction by `distance`: the forward partner of relative_locus.
+// The triangle is solved in its cancellation-free form, as relative_locus does: with delta the angle between the place's
+// direction and the reverse of the step (pi - psi, taken from the conditioned separation, exact near a step through the
+// centre), r^2 = (ro - d)^2 + 4 ro d sin^2(delta / 2) and the turn chi = atan2(d sin delta, (ro - d) + 2 d sin^2(delta / 2)).
+// (The law-of-cosines form ro^2 + d^2 + 2 ro d cos psi lost every digit of a step that passes within 1e-8 of the centre.)
+// A negative distance is a step along the reverse direction.
 [[nodiscard]] inline Locus step_locus(const Locus& from, const Locus& along, double distance) noexcept {
+    const Locus way = distance < 0.0 ? antipode(along) : along;
+    const double d = std::fabs(distance);
     const double ro = from.radius();
-    const double psi = separation(from, along);
-    const double r = std::sqrt(ro * ro + distance * distance + 2.0 * ro * distance * std::cos(psi));
-    if (r <= 1e-12) return Locus{0.5e-12, along.theta(), along.phi()};
-    const double chi = std::atan2(distance * std::sin(psi), ro + distance * std::cos(psi));
-    const Locus d = offset_direction(from, chi, bearing(from, along));
-    return Locus{r, d.theta(), d.phi()};
+    const double delta = separation(from, antipode(way));
+    const double half = std::sin(0.5 * delta);
+    const double r = std::sqrt((ro - d) * (ro - d) + 4.0 * ro * d * half * half);
+    if (r <= 1e-12) return Locus{0.5e-12, way.theta(), way.phi()};
+    const double chi = std::atan2(d * std::sin(delta), (ro - d) + 2.0 * d * half * half);
+    const Locus dir = offset_direction(from, chi, bearing(from, way));
+    return Locus{r, dir.theta(), dir.phi()};
 }
 
 // ---- vectors: a locus whose radius is a magnitude --------------------------------------------------------------------------

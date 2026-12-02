@@ -205,9 +205,15 @@ namespace bao {
     return T_CMB * (1.0 + z);
 }
 
-/// Wien peak wavelength [m] at given temperature [K]
+/// Wien displacement: x the root of (5 − x) e^x = 5, and b = h c / (k_B x) = 2.897771955e-3 m K exact from the SI
+/// constants (was typed 2.898e-3: 7.9e-5 high).
+inline constexpr double wien_x_lambda = 4.9651142317442763037;
+inline constexpr double wien_b = (sdt::laws::measured::h * sdt::laws::measured::c) / (sdt::laws::measured::k_B * wien_x_lambda);
+
+/// Wien peak wavelength [m] at given temperature [K]; T > 0 (NaN otherwise)
 [[nodiscard]] constexpr auto wien_peak(double T_K) noexcept -> double {
-    return 2.898e-3 / T_K;
+    if (!(T_K > 0.0)) return std::numeric_limits<double>::quiet_NaN();
+    return wien_b / T_K;
 }
 
 /// Redshift at which space reaches a given temperature

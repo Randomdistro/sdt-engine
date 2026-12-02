@@ -1,0 +1,129 @@
+
+== V1 known answers ==
+[PASS] V1   the table parser returns two rows with the labels read
+[PASS] V1   W C_x W^T = [[5, 1], [1, 10]] x 1e-6
+[PASS] V1   Phi(-0.6) = 0.27425 from erfc
+[PASS] V1   least squares returns (2, -3)
+
+== T1 the manuscript's input ledgers ==
+       chapters scanned: 46 ; with a parsable ledger: 46 ; without: []
+       rows extracted: 282 ; rows without a recognised label token: 81
+       label tokens: {'DERIVED': 56, 'COMPUTED': 55, 'CALIBRATED': 9, 'OBSERVED': 10, 'CONSTRUCTION': 38, 'MEASURED-INPUT': 23, 'PENDING': 1, 'stored': 4, 'unit bridge': 5}
+       no token: ch05 | Tables 5.4 and 5.5 | stated definitions
+       no token: ch06 | roles of Table 6.4 | the engine's own labels, quoted
+       no token: ch07 | assignment electron $(1,1)$, proton $(2,3)$, neutr | posited
+       no token: ch07 | the lock $v_T^2:v_P^2=p:q$ | posited
+       no token: ch14 | State | $R_i,L_i\ge0$ on a one-dimensional integer lattice
+       no token: ch14 | Update | Exact two-stream rule (14.1), one recurrence count
+       no token: ch14 | Parameter | $s\in[0,1]$, SYNTHETIC; no measurement assigned
+       no token: ch14 | Conservation | Sum of both streams invariant under every update
+       no token: ch14 | Positivity | Nonnegative coefficients preserve nonnegative stat
+       no token: ch14 | Causal support | At most one cell per count; after $m$ counts, $
+       no token: ch14 | Known answers | $s=0$ ballistic stream; $s=1$ two-cell cycle; peri
+       no token: ch14 | Sensitivity | $D=(1-s)/(2s)$; band edge $\sin\kappa_c=s/(1-s)$; 
+       no token: ch14 | Domain | Linear, two-stream, one-dimensional recurrence; co
+       no token: ch15 | Chain length, regional bounds, recurrence count, g | SYNTHETIC
+       no token: ch15 | Body source lengths, separation, velocities and co | SYNTHETIC
+       no token: ch15 | $\varepsilon$ pattern settings | SYNTHETIC
+       no token: ch16 | Ring reversal fraction, initial states, grid sizes | SYNTHETIC
+       no token: ch16 | $T,P,m,b$ transport point | SYNTHETIC
+       no token: ch17 | State | Planar central route $(r,\varphi,\dot r,\dot\varph
+       no token: ch17 | Governing law | $a_r=-Ar^{-p}$; fixed angular momentum for radial 
+       no token: ch17 | Parameter family | $p\in\{-1,1,2,2.9,3,3.5\}$, SYNTHETIC
+       no token: ch17 | Equilibrium | $L^2/r_0^3=Ar_0^{-p}$
+       no token: ch17 | Linear response | $\kappa^2=(3-p)\omega^2$
+       no token: ch17 | Known answers | Isotropic oscillator at $p=-1$; marginal $p=3$; an
+       no token: ch17 | Numerical method | RK4; step-halving order $3.99989$ on the analytic 
+       no token: ch17 | Domain | Central, point-source, planar, fixed-angular-momen
+       no token: ch19 | $m_n,m_p,m_e$ | MeV unit-bridge inputs
+       no token: ch19 | $m_\chi=0.020,0.029,0.060\ {\rm eV}/c^2$ | Sensitivity fixtures, not measurements
+       no token: ch19 | Momentum and angle draws | SYNTHETIC coverage fixtures
+       no token: ch20 | Equations (20.1)–(20.5) | Exact map and validity domains
+       no token: ch20 | Equation (20.7) and overlay values | Exact relabelling
+       no token: ch21 | Unlike-pair rule and degree cap 3 | Declared graph rule
+       no token: ch21 | Equation (21.1) | Exact graph capacity
+       no token: ch21 | Isotope list and named nuclides | Input coordinates
+       no token: ch21 | Geometry coordinates and unit radii | SYNTHETIC normalized embeddings
+       no token: ch22 | Equations (22.1)–(22.2) | Exact tier arithmetic
+       no token: ch22 | Stored closure list | Comparison input
+       no token: ch22 | Euler bound | Necessary shell condition
+       no token: ch22 | Parity set | Exact coordinate classification
+       no token: ch23 | $R_p,R_{\rm He}$ | Radius comparison inputs
+       no token: ch24 | State | Finite weighted, labelled point set in three dimen
+       no token: ch24 | Centre | Weighted centroid
+       no token: ch24 | Observable | Invariants $I_l$ and traceless tensor $Q$
+       no token: ch24 | Orientation law | Uniform rotation average over SO(3)
+       no token: ch24 | Known answers | Two-point tensor, Legendre values, solid symmetry 
+       no token: ch24 | Numerical method | Pair sums and fixed Euler quadrature; no time inte
+       no token: ch24 | Domain | Chosen point sets and weights; no measured labels 
+       no token: ch25 | State | Integer pair $(Z,n)$ and declared nuclear mass
+       no token: ch25 | Governing relations | Equations (25.1), (25.4), (25.6)
+       no token: ch25 | Known answers | $zk^2=1$, $5/27$ wavelength ratio, exact reduced-m
+       no token: ch25 | Numerical method | Closed forms and two route evaluations; no time in
+       no token: ch25 | Domain | Tested $Z=1..5$, $n=1..10$; named isotope mass ent
+       no token: ch26 | State | Circular route radius, speed, action seat and kern
+       no token: ch26 | Closure | $J_n=nJ_1$
+       no token: ch26 | Kernel family | $a_r=-r^{-p}$, normalized $J_1=m=1$, SYNTHETIC
+       no token: ch26 | Radial response | $\kappa^2/\omega^2=3-p$
+       no token: ch26 | Known answers | $p=2,n=3\to r=9$; $p=1,n=4\to r=4$
+       no token: ch26 | Numerical method | Geometric bisection on $[10^{-30},10^{30}]$; direc
+       no token: ch26 | Domain | Central circular route; exponents tested as listed
+       no token: ch27 | State | $(Z,n,l)$ plus nuclear input for finite-size and h
+       no token: ch27 | Leading parameter | $\beta=Z\alpha/n$
+       no token: ch27 | Fine scale | Equation (27.2)
+       no token: ch27 | Comparison form | Equation (27.3), used as a comparison formula
+       no token: ch27 | Hyperfine order | $\alpha^2m_e/m_p$
+       no token: ch27 | Finite-size order | $(R_p/a_0)^2$
+       no token: ch27 | Numerical method | Closed-form arithmetic; no measured splitting load
+       no token: ch27 | Domain | Registered $Z,n,l$ sweep and hydrogen order estima
+       no token: ch28 | $\Gamma$, profile widths and detector response | SYNTHETIC broadening fixtures
+       no token: ch28 | $e=0.51$, $a=1$, $\mu=1$ and orbit state | SYNTHETIC central-force fixture
+       no token: ch29 | State | Fixed angular seats and one radius per occupied gr
+       no token: ch29 | Variables | One to three log-radii $u_g$
+       no token: ch29 | Objective | Equation (29.1), Rydberg units
+       no token: ch29 | Optimizer | Engine solver plus independent BFGS/Armijo multi-s
+       no token: ch29 | Stationarity | Analytic gradient, checked by Richardson finite di
+       no token: ch29 | Stability | Finite-difference Hessian in log-radii
+       no token: ch29 | Known answer | One electron: $r=1/Z$, $E=-Z^2$ Ry
+       no token: ch29 | Domain | Up to ten electrons; neutral and singly ionized st
+       no token: ch29 | Validation | First ionization values for H through Ne; 10% regi
+       no token: ch32 | Engine material aggregation | Engine source/far-field relations from `materials.
+       no token: ch40 | Compact-object observations | Forward comparison task
+       no token: ch45 | Spectral line shift | Forward comparison task
+       rows per chapter: {'ch01': 7, 'ch02': 4, 'ch03': 9, 'ch04': 9, 'ch05': 4, 'ch06': 6, 'ch07': 6, 'ch08': 4, 'ch09': 4, 'ch10': 2, 'ch11': 12, 'ch12': 10, 'ch13': 9, 'ch14': 9, 'ch15': 7, 'ch16': 7, 'ch17': 9, 'ch18': 6, 'ch19': 7, 'ch20': 5, 'ch21': 6, 'ch22': 6, 'ch23': 7, 'ch24': 7, 'ch25': 6, 'ch26': 7, 'ch27': 8, 'ch28': 6, 'ch29': 9, 'ch30': 6, 'ch31': 4, 'ch32': 4, 'ch33': 6, 'ch34': 4, 'ch35': 5, 'ch36': 5, 'ch37': 6, 'ch38': 5, 'ch39': 5, 'ch40': 5, 'ch41': 4, 'ch42': 4, 'ch43': 4, 'ch44': 6, 'ch45': 6, 'ch46': 5}
+RECORDED REJECTIONS (run 2 criteria kept; findings on the manuscript):
+[PASS] T1   the registered statement (at least 55 chapters have a parsable ledger) is rejected: found 46
+[PASS] T1   the registered statement (at least 300 rows) is rejected: found 282
+       fraction of rows with a recognised label token: 0.7128
+[PASS] T1   the registered statement (at least 90 per cent of rows carry a recognised token) is rejected: found 0.7128
+[PASS] T1   PARAMETER_LEDGER.csv is written with one line per row
+
+== T2 covariance of ratios that share a measurement ==
+[PASS] T2   C_y is [[5, 1], [1, 10]] x 1e-6
+       correlation of the two ratios: 0.1414
+[PASS] T2   the correlation is 0.1414
+       variance of y1 - y2: with covariance 1.300e-05; ignoring it 1.500e-05; overstatement 0.1538
+[PASS] T2   the variance of y1 - y2 is 13e-6 with the covariance and 15e-6 without (overstated by 15.4 per cent)
+       Monte Carlo: var y1 4.982e-06, var y2 9.974e-06, cov 1.008e-06, var(y1-y2) 1.294e-05
+[PASS] T2   the Monte Carlo reproduces var y1, var y2 and var(y1 - y2) within 2 per cent
+[PASS] T2   the Monte Carlo covariance is within 5 per cent of 1e-6
+
+== T3 a response that reaches a boundary ==
+       Gaussian mass below zero for m = 0.3, sigma = 0.5: 0.27425
+[PASS] T3   Phi(-0.6) = 0.2743 (1e-3)
+       Monte Carlo mass below zero: 0.27350 ; mean of the admissible draws: 0.52843
+[PASS] T3   the Monte Carlo mass below zero is within 0.005 of 0.2743
+       truncated mean (analytic) 0.52957
+[PASS] T3   the mean of the admissible distribution lies in [0.52, 0.54]
+       f = x^2: actual sd 0.01732; first-order sd 0.01000; ratio 1.732; Monte Carlo sd 0.01726
+[PASS] T3   the first-order standard deviation understates the actual by a factor in [1.6, 1.9]
+[PASS] T3   the Monte Carlo standard deviation agrees with the exact value within 2 per cent
+
+== T4 calibration is not prediction ==
+       degree 5 on 8 points: training RMSE 0.01487, withheld RMSE 0.08676 ; degree 2: withheld RMSE 0.02262
+[PASS] T4   the degree-5 training RMSE is below half its withheld RMSE
+[PASS] T4   the degree-2 withheld RMSE is below the degree-5 withheld RMSE
+       all-data fits: degree 5 RMSE 0.01545; degree 2 RMSE 0.02561
+[PASS] T4   the all-data degree-5 fit has a smaller training RMSE than the degree-2 fit
+
+ALL CRITERIA MET: 0 failure(s)

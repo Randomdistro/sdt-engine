@@ -1,0 +1,133 @@
+{
+ "out": "figures/ch01_fig1.svg",
+ "title": "Figure 1.1 - From the posited statements to what the contact network forces",
+ "nodes": [
+  {
+   "id": "ax",
+   "text": "Table 1.1: nine statements R1–R6, M1–M3\nposited vs derived",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "g",
+   "text": "(1.1)–(1.4) contact graph\nrelay count ≥ graph distance",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "s",
+   "text": "(1.5)–(1.6) trace and deviator\ninvariants I₁, J₂, J₃",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "tet",
+   "text": "(1.7)–(1.8) five tetrahedra about an edge\nΔ = 7.356103°",
+   "rank": 2,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "ico",
+   "text": "(1.11) twelve about one\ngap g = 0.102924",
+   "rank": 2,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "bc",
+   "text": "(1.9)–(1.10) face-stacked chain\ncos ϑ = −2/3, never closes",
+   "rank": 2,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "dia",
+   "text": "(1.12) corner-sharing network\ndiamond limit φ = π√3/16",
+   "rank": 3,
+   "col": 0.5,
+   "kind": "result"
+  },
+  {
+   "id": "reach",
+   "text": "(1.13)–(1.14) reach per hop\nanisotropy A = 1/r_in",
+   "rank": 3,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "vol",
+   "text": "(1.17)–(1.18) three volumes\nenvelope, exclusion, engaged",
+   "rank": 4,
+   "col": 0.5,
+   "kind": "equation"
+  },
+  {
+   "id": "sel",
+   "text": "isotropy selects the network\nas the average structure",
+   "rank": 4,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "chk",
+   "text": "75 checks, all met\nV0–V4, T1–T8, E1–E5",
+   "rank": 5,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "ax",
+   "to": "g"
+  },
+  {
+   "from": "ax",
+   "to": "s"
+  },
+  {
+   "from": "g",
+   "to": "tet"
+  },
+  {
+   "from": "g",
+   "to": "ico"
+  },
+  {
+   "from": "g",
+   "to": "bc"
+  },
+  {
+   "from": "tet",
+   "to": "dia"
+  },
+  {
+   "from": "ico",
+   "to": "dia"
+  },
+  {
+   "from": "bc",
+   "to": "reach"
+  },
+  {
+   "from": "dia",
+   "to": "vol"
+  },
+  {
+   "from": "reach",
+   "to": "sel"
+  },
+  {
+   "from": "vol",
+   "to": "chk"
+  },
+  {
+   "from": "sel",
+   "to": "chk"
+  }
+ ]
+}

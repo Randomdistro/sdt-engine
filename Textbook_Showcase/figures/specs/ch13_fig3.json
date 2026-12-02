@@ -1,0 +1,27 @@
+{
+ "csv": "figures/data/ch13_fig3.csv",
+ "out": "figures/ch13_fig3.svg",
+ "kind": "line",
+ "x": "beta",
+ "ylim": [
+  0,
+  3.2
+ ],
+ "series": [
+  {
+   "y": "exact",
+   "label": "K / E0 = gamma - 1"
+  },
+  {
+   "y": "newtonian",
+   "label": "beta^2 / 2"
+  },
+  {
+   "y": "two_terms",
+   "label": "beta^2/2 + 3 beta^4/8"
+  }
+ ],
+ "xlabel": "speed over c, beta",
+ "ylabel": "kinetic energy over the rest energy",
+ "legend": "upper left"
+}

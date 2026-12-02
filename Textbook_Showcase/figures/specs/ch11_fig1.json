@@ -1,0 +1,17 @@
+{"out": "figures/ch11_fig1.svg", "title": "Figure 11.1 - One law, two receiving surfaces",
+ "nodes": [
+  {"id": "seeds", "text": "seeds: α, ħ, c, m_p, a₀\nMEASURED-INPUT", "rank": 0, "col": 0, "kind": "premise"},
+  {"id": "lp", "text": "stored ℓ_P (spation pitch)\nCALIBRATED(1)", "rank": 0, "col": 2, "kind": "premise"},
+  {"id": "lock", "text": "R_lock = 4ħ/(m_p c),  r_e = α² a₀\nlock boundary, hydrogen c-boundary", "rank": 1, "col": 0, "kind": "equation"},
+  {"id": "peff", "text": "(11.3) P_eff = 4αħc/(π R_lock² r_e²)\nT1: three forms agree to 1e-11", "rank": 2, "col": 0, "kind": "equation"},
+  {"id": "h", "text": "(11.8) H = R_lock r_e / (4 ℓ_P²)\nE3: 2.268662e39", "rank": 2, "col": 2, "kind": "equation"},
+  {"id": "fc", "text": "(11.5) F_C = αħc / r²\nT2 exact; T5 hydrogen balance", "rank": 3, "col": 0, "kind": "result"},
+  {"id": "fg", "text": "(11.9) F_grav = F_C / H\nE3: ℓ_P² c³ m_p m_e / (ħ r²)", "rank": 3, "col": 2, "kind": "result"},
+  {"id": "z", "text": "(11.6), (11.7) count law, Om_Z = Z r_e\nE6, E7: v = Zαc at r = a₀/Z", "rank": 4, "col": 0, "kind": "check"},
+  {"id": "g", "text": "G = c² ϖ_b / m_p,  ϖ_b = r_e / H\nE4: 6.674300e-11", "rank": 4, "col": 2, "kind": "check"}
+ ],
+ "edges": [
+  {"from": "seeds", "to": "lock"}, {"from": "lock", "to": "peff"}, {"from": "lock", "to": "h"}, {"from": "lp", "to": "h"},
+  {"from": "peff", "to": "fc"}, {"from": "peff", "to": "fg"}, {"from": "h", "to": "fg"},
+  {"from": "fc", "to": "z"}, {"from": "fg", "to": "g"}
+ ]}

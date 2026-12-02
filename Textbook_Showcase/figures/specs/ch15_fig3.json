@@ -1,0 +1,21 @@
+{
+ "csv": "figures/data/ch15_fig3.csv",
+ "out": "figures/ch15_fig3.svg",
+ "kind": "line",
+ "x": "steps_per_period",
+ "logx": true,
+ "logy": true,
+ "series": [
+  {
+   "y": "velocity_verlet",
+   "label": "velocity-Verlet (order 1.999, 2.000)"
+  },
+  {
+   "y": "rk4",
+   "label": "RK4 (order 3.835, 3.921)"
+  }
+ ],
+ "xlabel": "steps per period",
+ "ylabel": "max relative energy deviation",
+ "legend": "lower left"
+}

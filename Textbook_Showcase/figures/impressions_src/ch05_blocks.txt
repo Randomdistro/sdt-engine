@@ -1,0 +1,22 @@
+@@BEFORE ## 5.2 The six operators
+![Impression 5.1: a winding path on a solid torus, with the push arriving from outside](../figures/ch05_imp1.svg)
+
+*Impression 5.1. Artist's impression: schematic, not to scale, not data. A persistent form as a path winding on a solid torus: twice the long way and three times round the tube, the trefoil mode $(2,3)$ of Law VI. The hidden part of the path passes behind the body and shows through the hole; the arrivals push on the form from outside.*
+
+![Figure 5.1: flowchart from the operators of the Ruleset to the laws of the engine](../figures/ch05_fig1.svg)
+
+*Figure 5.1. Flowchart of the chapter. Boxes name the premises (blue), the equations and tables (amber), the results (red) and the executed checks of the output of record (green).*
+
+@@AFTER The result states what the traction share
+![Figure 5.2: monomial moments over the unit sphere, closed form and quadrature](../figures/ch05_fig2.svg)
+
+*Figure 5.2. Two families of monomial moments over the unit sphere, $\langle z^{2n}\rangle=1/(2n+1)$ and $\langle x^{2n}y^{2}\rangle$, for $n=0,\dots,10$ (11 points each): the closed form (5.2) and a quadrature (48-point Gauss–Legendre in $\cos\theta$, 96 points in the azimuth) agree to $10^{-12}$, and the two curves coincide on the scale of the plot. The value $\langle x^2y^2\rangle=1/15$ of (5.3) is the $n=1$ point of the second family.*
+
+@@AFTER (`law_VI::topology::v_toroidal`
+![Figure 5.3: toroidal and poloidal speeds against the share of the winding on the long way](../figures/ch05_fig3.svg)
+
+*Figure 5.3. The toroidal and poloidal speeds of (5.5) against the share $p/(p+q)$ of the winding on the long way (99 points). The two speeds trade off along a quarter circle, and $(v_T^2+v_P^2)/c^2$ is $1$ at every point. The electron mode $(1,1)$ sits at the crossing, $0.707107\,c$ each; the trefoil $(2,3)$ sits at $p/(p+q)=0.4$.*
+
+![Figure 5.4: the budget as a right triangle with legs v_T and v_P, beside the torus it describes](../figures/ch05_fig4.svg)
+
+*Figure 5.4. Diagram of (5.5) for the trefoil mode $(p,q)=(2,3)$. The legs of the right triangle are $v_T=0.632456\,c$ and $v_P=0.774597\,c$ and its hypotenuse is $c$. The torus, in top view, has major radius $R$ and tube radius $a$ with $R/a=\sqrt{q/p}=1.224745$.*

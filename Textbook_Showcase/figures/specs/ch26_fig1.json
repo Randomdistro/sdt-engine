@@ -1,0 +1,63 @@
+{
+ "out": "figures/ch26_fig1.svg",
+ "title": "Figure 26.1 - From closure of the circulation to the ladder, the kernel family and the speed domain",
+ "nodes": [
+  {
+   "id": "c",
+   "text": "(26.1)–(26.3) closure J_n = n J_1\nr ~ n², v ~ 1/n",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "k",
+   "text": "(26.4)–(26.7) central-kernel family\nr_n = n^(2/(3−p)), κ²/ω² = 3 − p",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "t",
+   "text": "(26.8)–(26.9) transition ledger\nRitz combination",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "b",
+   "text": "Table 26.1 radii by kernel\n(26.10) domain Z < 1/α",
+   "rank": 2,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "x",
+   "text": "checks T1–T4, V1",
+   "rank": 3,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "c",
+   "to": "k"
+  },
+  {
+   "from": "c",
+   "to": "t"
+  },
+  {
+   "from": "k",
+   "to": "b"
+  },
+  {
+   "from": "t",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "x"
+  }
+ ]
+}

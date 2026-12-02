@@ -1,0 +1,27 @@
+V1: N=5.894e+61 (True), koppa_per_baryon=1.2419e-54 m (True); V2 slope recovery True
+
+== routes ==
+| route | inputs | implied s (m) | s / stored l_P |
+|---|---|---|---|
+| A closure | Ob = G m_p/c^2 = 1.2421e-54 m (OBSERVED), w = R_p/4 = 2.1035e-16 m | 1.6164e-35 | 1.00010 |
+| B jam self-similarity (Wien) | P_eff, R_CMB | 9.1186e-36 | 0.564 |
+| B jam self-similarity (1 photon/n^3) | P_eff, R_CMB | 1.4929e-35 | 0.924 |
+| C P_conv = N u_CMB = P_eff | P_eff, u_CMB, R_CMB | 7.6092e-19 | 4.708e+16 |
+route C: Ob implied by closure at s_C = 2.753e-21 m vs observed 1.242e-54 m (ratio 2.22e+33)
+route B (Wien): Ob implied = 3.953e-55 m, ratio to observed 0.318
+route B (1 photon/n^3): Ob implied = 1.060e-54 m, ratio to observed 0.853
+
+== sensitivity d ln O / d ln s over s in [1e-36, 1e-30] ==
+| observable | slope min | slope max | constrains s |
+|---|---|---|---|
+| H-alpha drag velocity (m/s) = Om_Sun c / R_Sun | +0.0000 | +0.0000 | no (slope 0) |
+| D_M H / c shape (SN/BOSS, dimensionless) | +0.0000 | +0.0000 | no (slope 0) |
+| BAO hop fraction N_BAO/N_total | -0.0000 | +0.0000 | no (slope 0) |
+| G_out = c^2 s^2 / (w m_p) | +2.0000 | +2.0000 | yes |
+| P_conv = N u_CMB (Pa) | -1.0000 | -1.0000 | yes |
+| koppa_per_baryon s^2/w (m) | +2.0000 | +2.0000 | yes |
+| V_disp_e = 3 m_e c^2 s/(u_CMB R_CMB) (m^3) | +1.0000 | +1.0000 | yes |
+
+BAO: N_BAO = 4.500e+59 hops at s_A, fraction of N = 0.0076 ; at s = 1e-30 the fraction is 0.0076 (unchanged)
+H-alpha: z_g = 2.1225e-06, drag = 636.3 m/s, identical for every s
+Rejection R1: constraining routes within a factor 2 of each other: A vs B(Wien) 0.56, A vs B(1 photon) 0.92, A vs C 4.71e+16

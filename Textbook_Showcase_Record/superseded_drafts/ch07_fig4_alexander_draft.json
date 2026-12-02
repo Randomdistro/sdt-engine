@@ -1,0 +1,47 @@
+{
+ "csv": "figures/data/ch07_fig4.csv",
+ "out": "figures/ch07_fig4.svg",
+ "kind": "line",
+ "x": "t",
+ "series": [
+  {
+   "y": "trefoil_2_3",
+   "label": "(2,3):  t^2 - t + 1"
+  },
+  {
+   "y": "cinquefoil_2_5",
+   "label": "(2,5):  t^4 - t^3 + t^2 - t + 1"
+  },
+  {
+   "y": "knot_3_4",
+   "label": "(3,4):  t^6 - t^5 + t^3 - t + 1"
+  }
+ ],
+ "xlabel": "t",
+ "ylabel": "Alexander polynomial",
+ "marks": [
+  {
+   "x": -1.0,
+   "y": 3.0,
+   "text": "t = -1: 3, 5, 3 (odd)",
+   "offset": [
+    10,
+    20
+   ]
+  },
+  {
+   "x": 1.0,
+   "y": 1.0,
+   "text": "t = 1: 1 for all",
+   "offset": [
+    -120,
+    40
+   ]
+  }
+ ],
+ "ylim": [
+  0,
+  12
+ ],
+ "legend": "upper center"
+}

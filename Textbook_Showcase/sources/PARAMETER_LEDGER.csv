@@ -1,0 +1,162 @@
+chapter,row,quantity,source_or_value,label,label_token,chapter_mentions_covariance
+ch01,1,"tetrahedron dihedral, deficit, kissing gap, helix twist and rise, diamond packing",network geometry,DERIVED (exact); reproduced by a second route,DERIVED,no
+ch01,2,"lattice reach ratios $\sqrt3,\sqrt2,\sqrt3$ and facet counts",relay front,COMPUTED (exact),COMPUTED,no
+ch01,3,$\ell_P$,cell edge,"CALIBRATED(1) as a stored number: the engine stores the CODATA Planck length, whose definition carries $G$ numerically (`laws.hpp:111–119`); the geometric closure of $\ell_P$ is FLM06",CALIBRATED,no
+ch01,4,"$m_p$, $m_e$",rest masses,MEASURED-INPUT (CODATA),MEASURED-INPUT,no
+ch01,5,$R_p$,proton boundary radius,"MEASURED-INPUT (muonic hydrogen, 2019)",MEASURED-INPUT,no
+ch01,6,"$T_{\rm CMB}$, $R_{\rm CMB}$",set $\varepsilon$ and $N$,MEASURED-INPUT (FIRAS; measured Clearing distance),MEASURED-INPUT,no
+ch01,7,"cell counts, $V_{\rm disp}$, $R_{\rm excl}$",volumes of Table 1.4,"COMPUTED, carrying the measured inputs above",COMPUTED,no
+ch02,1,"separation, chord, bearing, (2.1)–(2.3)",geometric primitives,DERIVED (exact),DERIVED,no
+ch02,2,error laws of Table 2.2,conditioning of the three forms,DERIVED (leading order),DERIVED,no
+ch02,3,"Tables 2.1 and 2.3, $2.22\times10^{-16}$ rad, 40-triangle and 200-pair agreements",executed accuracy,COMPUTED,COMPUTED,no
+ch02,4,"cap (2.5)–(2.7), pair-angle censuses, cell areas, Euler counts",direction-set geometry,DERIVED (exact) and COMPUTED,DERIVED,no
+ch03,1,$\ell_P$,cell edge,"CALIBRATED(1) as a stored number: the CODATA Planck length, whose definition carries $G$ numerically (`laws.hpp:111–119`)",CALIBRATED,no
+ch03,2,$c$,unit bridge,MEASURED-INPUT (SI exact),MEASURED-INPUT,no
+ch03,3,"$a_0$, $\alpha$, $r_e$",hydrogen scales,MEASURED-INPUT (CODATA),MEASURED-INPUT,no
+ch03,4,"$R_\odot$, 1 AU",lengths,"MEASURED-INPUT (IAU 2015, IAU 2012)",MEASURED-INPUT,no
+ch03,5,$k_\odot=686.404$,speed ratio of the Sun,"CONSTRUCTION with respect to $c$; contaminating input: the anomalous advance $\delta\phi$ of Mercury, a discrepancy of ephemeris fits whose force model uses $c$, entering through `bridge::k_Sun_from_precession`; $\mathrm{Om}_\odot$ in Tables 3.3 and 3.4 uses the engine's `bridge::koppa_Sun` with $k_\odot=686.3$",CONSTRUCTION,no
+ch03,6,closures (1) and (3) of (3.4),relations of the depth-closure set,CALIBRATED(1): the exponent of $1-z$ is fixed by the measured solar spectral shift and the first-order Shapiro coefficient (GOM22; contaminating input entering at `laws.hpp:2855–2857`),CALIBRATED,no
+ch03,7,"hop counts, recurrence counts",tables,COMPUTED,COMPUTED,no
+ch03,8,"(3.1)–(3.3), (3.5)–(3.9), the series and the fork coefficients",exact identities and closed forms,DERIVED (exact),DERIVED,no
+ch03,9,Table 3.4,order-by-order delay,COMPUTED (engine depth $z=\mathrm{Om}/r$),COMPUTED,no
+ch04,1,$\ell_P$,cell edge,"CALIBRATED (1): stored CODATA Planck length, whose definition carries $G$ numerically (`laws.hpp:111–119`); the kappa–wake closure of $\ell_P$ is FLM06",CALIBRATED,no
+ch04,2,$T_{\rm CMB}$,sets $u_{\rm CMB}$ and so $\varepsilon$,"MEASURED-INPUT (FIRAS), 2.7255 K",MEASURED-INPUT,no
+ch04,3,$a$,radiation constant,"unit bridge, stored as $7.5657\times10^{-16}$ J m$^{-3}$ K$^{-4}$",stored,no
+ch04,4,$R_{\rm CMB}$,sets $N$,"MEASURED-INPUT (measured clearing distance, `measured::R_CMB`); the magnitudes of $N$, $\Phi$ and $P_{\rm conv}$ inherit it (`laws.hpp:282–283`)",MEASURED-INPUT,no
+ch04,5,$\kappa$,"interception constant, $\sigma/\ell^2$",CONSTRUCTION: set to 1 by the engine's definition $\varepsilon = u_{\rm CMB}\ell^3$,CONSTRUCTION,no
+ch04,6,$\delta$,per-pass relay loss,DERIVED bound (4.18) from premise P4 and $N$,DERIVED,no
+ch04,7,"Relations (4.4)–(4.6), (4.11), (4.13)–(4.18)",derived from P1–P6; P7 for Section 4.6,"DERIVED, exact",DERIVED,no
+ch04,8,"$M$, $D$, $Z(s)$, Tables 4.1–4.2",lattice and displaced-observer values,COMPUTED,COMPUTED,no
+ch04,9,numbers of Example 4.1,engine magnitudes,"COMPUTED, carrying the measured inputs above",COMPUTED,no
+ch05,1,"banner ranges, banner and namespace lines, token counts",structure of the engine header and the Ruleset,COMPUTED (text reading),COMPUTED,no
+ch05,2,(5.1)–(5.4) and the executed moment checks,isotropic moments and directional traction,DERIVED (exact); COMPUTED (quadrature),DERIVED,no
+ch05,3,"(5.5), $v_T/c$, $v_P/c$, $R/a$",Law VI winding budget,DERIVED (exact),DERIVED,no
+ch05,4,Tables 5.4 and 5.5,cross-reference and labels,stated definitions,,no
+ch06,1,"dimensions, ranks, null spaces, $\theta$, $N$",Section 6.2,DERIVED (exact rational); values COMPUTED from MEASURED-INPUT,DERIVED,yes
+ch06,2,redundancies of Table 6.2,checks of stored numbers,COMPUTED,COMPUTED,yes
+ch06,3,"$u_{\rm CMB}$, Table 6.3, $n_\gamma$, $\langle E\rangle$","thermal chain, Section 6.4","COMPUTED from MEASURED-INPUT ($T_{\rm CMB}$, constants)",COMPUTED,yes
+ch06,4,"roots $x_3,x_4,x_5$, (6.2)–(6.4)",spectral conventions,DERIVED (exact forms); COMPUTED (roots),DERIVED,yes
+ch06,5,roles of Table 6.4,engine statements and derivelist,"the engine's own labels, quoted",,yes
+ch06,6,stored $\ell_P$,cell edge,CALIBRATED(1) as a stored number (`laws.hpp:111–119`),CALIBRATED,yes
+ch07,1,"Alexander polynomials, genus, crossing numbers, determinants",Table 7.1 and T3,DERIVED (exact),DERIVED,no
+ch07,2,"skein check, Conway recurrence","(7.6), (7.7)",DERIVED (exact),DERIVED,no
+ch07,3,mode speeds (7.3) given the lock,engine formulas,DERIVED given the lock premise,DERIVED,no
+ch07,4,"kinematic reading, $\varpi$, (7.4), (7.5)",Proposition 7.1,DERIVED (exact),DERIVED,no
+ch07,5,"assignment electron $(1,1)$, proton $(2,3)$, neutrino open winding",Law VI,posited,,no
+ch07,6,the lock $v_T^2:v_P^2=p:q$,PPT01,posited,,no
+ch08,1,"Propositions 8.1–8.4, (8.3), (8.5)–(8.8)",exact statements,DERIVED (exact),DERIVED,no
+ch08,2,"Tables 8.1–8.4, 8.6",reference-model and conditioning runs,"COMPUTED (declared parameters $f$, graph sizes)",COMPUTED,no
+ch08,3,"relay fraction $f$, graph sizes, $D$, $T$, initial width",control parameters of the reference model,"CONSTRUCTION (synthetic, declared in the output)",CONSTRUCTION,no
+ch08,4,Table 8.5,accumulated displacement,DERIVED (exact) and COMPUTED,DERIVED,no
+ch09,1,"(9.2)–(9.10), Propositions 9.1–9.3","moments, tractions, sphere force, shadow force",DERIVED (exact) given P7 and P8,DERIVED,no
+ch09,2,"Table 9.1, the series of $G$","stress at a displaced target, cap ratio",DERIVED (exact); COMPUTED (quadrature),DERIVED,no
+ch09,3,"Table 9.3, (9.11), (9.12)",displacement cascade,"COMPUTED from the Law IV volumes, carrying $m_e$, $m_p$, the stored $\ell_P$ (CALIBRATED(1) as a stored number) and $R_{\rm CMB}$",COMPUTED,no
+ch09,4,$U=P_{\rm conv}$,coefficient of the arrival,"COMPUTED, carrying $T_{\rm CMB}$, $R_{\rm CMB}$ and the stored $\ell_P$",COMPUTED,no
+ch10,1,"(10.1)–(10.8), Propositions 10.1–10.2","overlap geometry, exact sphere force, far field, orientation mean",DERIVED (exact),DERIVED,no
+ch10,2,Tables 10.1–10.3 and the executed agreements,quadrature results,COMPUTED,COMPUTED,no
+ch11,1,"Isotropic geometry, projected areas, inverse-square exponent",DERIVED,DERIVED,DERIVED,no
+ch11,2,"$R_{\rm lock}$, $r_e$, $R_{\rm int}$, $V_{\rm int}$",COMPUTED,COMPUTED,COMPUTED,no
+ch11,3,$P_{\rm eff}$ and its three forms,COMPUTED,COMPUTED,COMPUTED,no
+ch11,4,"$a_0$, $m_e$, $m_p$, $c$, $\hbar$, $\alpha$",MEASURED-INPUT,MEASURED-INPUT,MEASURED-INPUT,no
+ch11,5,$\ell_P$,CALIBRATED(1),CALIBRATED(1),CALIBRATED,no
+ch11,6,$R_p$,OBSERVED,OBSERVED,OBSERVED,no
+ch11,7,$R_{\rm CMB}$ and $T$,OBSERVED,OBSERVED,OBSERVED,no
+ch11,8,$G$,OBSERVED,OBSERVED,OBSERVED,no
+ch11,9,$k_e e^2$,unit bridge,unit bridge,unit bridge,no
+ch11,10,$Z$-linear nuclear-electron count,CONSTRUCTION,CONSTRUCTION,CONSTRUCTION,no
+ch11,11,Hydrogen balance at $a_0$,CONSTRUCTION,CONSTRUCTION,CONSTRUCTION,no
+ch11,12,"$H$, $F_{\rm grav}$, $G_{\rm equiv}$",COMPUTED,COMPUTED,COMPUTED,no
+ch12,1,"$\Phi$, $P_{\rm conv}$, $c$, $\ell_P$",MEASURED-INPUT / CALIBRATED(1),MEASURED-INPUT / CALIBRATED(1),CALIBRATED,no
+ch12,2,Isotropic angular moments,DERIVED,DERIVED,DERIVED,no
+ch12,3,$m=\Phi V_{\rm disp}/(3\ell_P^3c^2)$,DERIVED,DERIVED,DERIVED,no
+ch12,4,Electron and proton $V_{\rm disp}$,COMPUTED,COMPUTED,COMPUTED,no
+ch12,5,$f_{\rm lock}=\sqrt{r/b}$,CONSTRUCTION,CONSTRUCTION,CONSTRUCTION,no
+ch12,6,$V_{\rm eng}$ and $V_{\rm wake}$,DERIVED,DERIVED,DERIVED,no
+ch12,7,$R_{\rm CMB}$,OBSERVED,OBSERVED,OBSERVED,no
+ch12,8,$a_{\rm floor}$,COMPUTED,COMPUTED,COMPUTED,no
+ch12,9,Nuclear masses and binding energies,MEASURED-INPUT,MEASURED-INPUT,MEASURED-INPUT,no
+ch12,10,Table 12.2 volume reduction,CONSTRUCTION,CONSTRUCTION,CONSTRUCTION,no
+ch13,1,$v_{\rm circ}^2+v^2=c^2$,CONSTRUCTION,CONSTRUCTION,CONSTRUCTION,no
+ch13,2,$c$,unit bridge,unit bridge,unit bridge,no
+ch13,3,"$E_0$, $m_0$",DERIVED,DERIVED,DERIVED,no
+ch13,4,"$\chi$, $\gamma$, oscillator ratio",DERIVED,DERIVED,DERIVED,no
+ch13,5,"$\mathbf p$, $E$, invariant","DERIVED, conditional","DERIVED, conditional",DERIVED,no
+ch13,6,Directional response,DERIVED,DERIVED,DERIVED,no
+ch13,7,$z_{\rm depth}$ and $c_{\rm far}$,COMPUTED,COMPUTED,COMPUTED,no
+ch13,8,$\mathrm{Om}$,COMPUTED,COMPUTED,COMPUTED,no
+ch13,9,Finite-energy endpoint family,CONSTRUCTION,CONSTRUCTION,CONSTRUCTION,no
+ch15,1,"Chain length, regional bounds, recurrence count, generator seed, $s$",SYNTHETIC,SYNTHETIC,SYNTHETIC,no
+ch15,2,"Body source lengths, separation, velocities and collision radii",SYNTHETIC,SYNTHETIC,SYNTHETIC,no
+ch15,3,$\varepsilon$ pattern settings,SYNTHETIC,SYNTHETIC,SYNTHETIC,no
+ch15,4,Engine pair rule and weighted invariants,DERIVED,DERIVED,DERIVED,no
+ch15,5,"RK4, velocity-Verlet",COMPUTED method,COMPUTED method,COMPUTED,no
+ch15,6,$c$,unit bridge,unit bridge,unit bridge,no
+ch15,7,"Regional flux discrepancies, orbital invariants, recoil and emitted momentum",COMPUTED,COMPUTED,COMPUTED,no
+ch16,1,"Ring reversal fraction, initial states, grid sizes, Gaussian and scheme parameters",SYNTHETIC,SYNTHETIC,SYNTHETIC,no
+ch16,2,"$\gamma$, hop spacings and scaled count",CONSTRUCTION,CONSTRUCTION,CONSTRUCTION,no
+ch16,3,"$T,P,m,b$ transport point",SYNTHETIC,SYNTHETIC,SYNTHETIC,no
+ch16,4,$k_B$,MEASURED-INPUT,MEASURED-INPUT,MEASURED-INPUT,no
+ch16,5,"Chain recurrence, telegraph limit and diffusion coefficient",DERIVED / COMPUTED,DERIVED / COMPUTED,DERIVED,no
+ch16,6,Hard-lock moments and engaged fraction,DERIVED,DERIVED,DERIVED,no
+ch16,7,"$\eta,\kappa,D$, Pr, Sc, Le and scaling ratios",COMPUTED,COMPUTED,COMPUTED,no
+ch47,1,FIRAS temperature and CODATA constants,Measurement chain,MEASURED-INPUT,MEASURED-INPUT,no
+ch47,2,CMB boundary,Stored scale,OBSERVED,OBSERVED,no
+ch47,3,Planck length,Stored scale,CALIBRATED(1),CALIBRATED,no
+ch47,4,Wien constant and converted coordinates,Planck relation,DERIVED / COMPUTED,DERIVED,no
+ch47,5,Wavelength and loading landmarks,Operational definitions,OBSERVED,OBSERVED,no
+ch48,1,CODATA/FIRAS constants,Measurement chain,MEASURED-INPUT,MEASURED-INPUT,yes
+ch48,2,BBN abundance,External abundance input,OBSERVED,OBSERVED,yes
+ch48,3,Stored length scale,Engine value,CALIBRATED(1),CALIBRATED,yes
+ch48,4,Reservoir rates and temperatures,Declared fixtures,CONSTRUCTION,CONSTRUCTION,yes
+ch48,5,Present-equivalent scale,Release model,COMPUTED,COMPUTED,yes
+ch49,1,CODATA masses and constants,Measurement chain,MEASURED-INPUT,MEASURED-INPUT,yes
+ch49,2,Law IV volume map,Engine law,DERIVED,DERIVED,yes
+ch49,3,Numerical response,Companion,COMPUTED,COMPUTED,yes
+ch49,4,Tensor anisotropy,Declared fixture,CONSTRUCTION,CONSTRUCTION,yes
+ch50,1,Aperture geometry and thresholds,Declared construction,CONSTRUCTION,CONSTRUCTION,yes
+ch50,2,Event sequences,Random stream,SYNTHETIC,SYNTHETIC,yes
+ch50,3,Pattern distances and statistics,Companion,COMPUTED,COMPUTED,yes
+ch51,1,Correlation tables and strategies,Declared construction,CONSTRUCTION,CONSTRUCTION,yes
+ch51,2,Trial draws,Fixed random stream,SYNTHETIC,SYNTHETIC,yes
+ch51,3,$S$ and trial planning,Companion,COMPUTED,COMPUTED,yes
+ch52,1,"$\hbar,c,k_B,T_{\rm CMB}$",CODATA/FIRAS,MEASURED-INPUT,MEASURED-INPUT,no
+ch52,2,Mode integrals and pressure ratios,Companion,DERIVED / COMPUTED,DERIVED,no
+ch52,3,Cutoff,Reference-model setting,CONSTRUCTION,CONSTRUCTION,no
+ch53,1,Parameter grid and rate laws,Reference-model fixtures,CONSTRUCTION,CONSTRUCTION,no
+ch53,2,Integrals and predicate counts,Companion,COMPUTED,COMPUTED,no
+ch54,1,Stored CMB boundary and age,Engine records,OBSERVED,OBSERVED,yes
+ch54,2,$c$ and SI constants,Measurement chain,MEASURED-INPUT,MEASURED-INPUT,yes
+ch54,3,Redshift conversions,Companion,COMPUTED,COMPUTED,yes
+ch54,4,Cross-scale relation,Declared mapping,CONSTRUCTION,CONSTRUCTION,yes
+ch55,1,Exact SI constants,Measurement chain,MEASURED-INPUT,MEASURED-INPUT,no
+ch55,2,Stored solar geometry and source-strength fit,Shared input,OBSERVED,OBSERVED,no
+ch55,3,Equation mappings,Derivation,DERIVED,DERIVED,no
+ch55,4,Classification table,Companion,COMPUTED,COMPUTED,no
+ch56,1,Boltzmann constant,CODATA,MEASURED-INPUT,MEASURED-INPUT,no
+ch56,2,$\pi$,Mathematical constant,DERIVED,DERIVED,no
+ch56,3,Material settings and generic outflow,Declared fixtures,CONSTRUCTION,CONSTRUCTION,no
+ch56,4,Transport quantities,Companion,COMPUTED,COMPUTED,no
+ch57,1,Source files and revision,Repository state,OBSERVED,OBSERVED,no
+ch57,2,Citation counts and digests,Companion,COMPUTED,COMPUTED,no
+ch57,3,Constant classifications,Engine entries,OBSERVED,OBSERVED,no
+ch58,1,Floating-point unit roundoff,Representation,COMPUTED,COMPUTED,no
+ch58,2,Geometric fixtures,Declared cases,CONSTRUCTION,CONSTRUCTION,no
+ch58,3,Distance comparisons,Companion,COMPUTED,COMPUTED,no
+ch59,1,Contract and registration text,Source files,OBSERVED,OBSERVED,no
+ch59,2,Test states,Declared cases,CONSTRUCTION,CONSTRUCTION,no
+ch59,3,Hashes and trajectory differences,Companion,COMPUTED,COMPUTED,no
+ch60,1,Geometry and ray fixtures,Declared cases,CONSTRUCTION,CONSTRUCTION,no
+ch60,2,Quadrature estimates and convergence ratios,Companion,COMPUTED,COMPUTED,no
+ch61,1,Phase and drift settings,Declared cases,CONSTRUCTION,CONSTRUCTION,yes
+ch61,2,Blank and signal sequences,Simulated acquisition,SYNTHETIC,SYNTHETIC,yes
+ch61,3,Projected coefficients and statistics,Companion,COMPUTED,COMPUTED,yes
+ch62,1,Covariance fixture,Declared matrix,CONSTRUCTION,CONSTRUCTION,yes
+ch62,2,Gaussian and polynomial fixtures,Registered numerical cases,SYNTHETIC,SYNTHETIC,yes
+ch62,3,Propagated covariance and fit errors,Companion,COMPUTED,COMPUTED,yes
+ch62,4,Edition chapter ledgers,Reader source,OBSERVED,OBSERVED,yes
+ch63,1,Reader sources and companion programs,Edition tree,OBSERVED,OBSERVED,no
+ch63,2,Registered criteria,Showcase record,OBSERVED,OBSERVED,no
+ch63,3,Output hashes and inventory,Direct instrument run,COMPUTED,COMPUTED,no
+ch64,1,Task definitions and dependencies,Edition protocol,CONSTRUCTION,CONSTRUCTION,yes
+ch64,2,Chapter-to-task map,Direct scan of reader chapters,COMPUTED,COMPUTED,yes
+ch64,3,Required measured inputs,Future acquisition or named source,PENDING,PENDING,yes

@@ -1,0 +1,43 @@
+{
+ "csv": "figures/data/ch05_fig3.csv",
+ "out": "figures/ch05_fig3.svg",
+ "kind": "line",
+ "x": "p_over_pq",
+ "series": [
+  {
+   "y": "vT_over_c",
+   "label": "v_T / c"
+  },
+  {
+   "y": "vP_over_c",
+   "label": "v_P / c"
+  },
+  {
+   "y": "budget",
+   "label": "(v_T^2 + v_P^2) / c^2"
+  }
+ ],
+ "xlabel": "share of the winding on the long way, p / (p + q)",
+ "ylabel": "speed over c",
+ "marks": [
+  {
+   "x": 0.5,
+   "y": 0.7071067811865475,
+   "text": "electron (1,1): 0.707107 each",
+   "offset": [
+    12,
+    -26
+   ]
+  },
+  {
+   "x": 0.4,
+   "y": 0.6324555320336759,
+   "text": "trefoil (2,3): v_T = 0.632456",
+   "offset": [
+    -170,
+    -22
+   ]
+  }
+ ],
+ "legend": "lower center"
+}
