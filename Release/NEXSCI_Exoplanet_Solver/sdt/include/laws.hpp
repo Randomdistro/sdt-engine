@@ -10,7 +10,7 @@
  *   Law III: Convergent Boundary Pressure   (Theorems T3-T4)
  *   Law IV:  Inertial Mass                  (Theorems T5-T7)
  *   Law V:   Movement Budget               (Axioms M1-M3, Theorems T10-T17)
- *   Law VI:  Vortex Topology Quantisation   (Theorem T18, W+1 conjecture)
+ *   Law VI:  Vortex Topology Quantisation   (Theorem T18, FLM07 lock closure)
  *
  * Status is carried per quantity. The engine contains a mixture of:
  *   irreducible seed, unit bridges, measured seats/anchors, derived relations,
@@ -20,15 +20,17 @@
  * 9 axioms. 2 lemmas. 18 theorems.
  * One medium. One tick. One budget.
  *
- * Input policy:
+ * Dependency contract:
  *   ℓ_P follows the exact koppa–wake geometric closure; its numerical scale is supplied. c, k_B and e are unit bridges.
- *   {ℏ,m_e,m_p} occupy one mass/action seat. α is hydrogen's koppa rung,
- *   a₀ is an atomic seat, and T_CMB is the FIRAS clock. Other measured values
- *   below are comparison or domain anchors and are labelled at point of use.
+ *   {ℏ,m_e,m_p} occupy one mass/action seat. α is the hydrogen-spectroscopy
+ *   koppa rung recorded by APS05/PPT02, a₀ is an atomic seat, and T_CMB is the
+ *   measured mechanical boundary state of present convergence. Other measured
+ *   values below are comparison or domain anchors labelled at point of use.
+ *   Namespace membership never substitutes for item-level provenance.
  *
  *   Status:
  *     - Dimensionless invariant (no length/time scale)
- *     - Allowed in derivations only where electron/atomic structure enters
+ *     - Scoped to derivations where electron/atomic structure enters
  *
  *   Constraints:
  *     - α MUST NOT introduce macroscopic scales (r, M, distances)
@@ -40,7 +42,7 @@
  *     - α → 0 limit leaves spation-depth (z) and k-field well-defined
  *     - α does not alter ∫z dl, ∇⊥z, or endpoint Δz at macroscopic scales
  *
- *   Permitted uses:
+ *   Provenance-scoped uses:
  *     - Setting electron-scale ratios (e.g., v_P / v_T in W=1 topology)
  *     - Internal atomic/quantum structure relations
  *
@@ -73,26 +75,27 @@
  * @version 6.0 (Six-Law Framework)
  */
 
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <numbers>
 
 namespace sdt::laws {
 
 // ═══════════════════════════════════════════════════════════════════════
-//  FUNDAMENTAL INVARIANTS + VALIDATION ANCHORS
-//  Only the base invariants below are permitted as external scales.
-//  All macroscopic scales (mass, radius, orbital distance, k-values, z-fields)
-//  must close from these invariants through SDT relations only.
+//  ACYCLIC DEPENDENCY LEDGER + VALIDATION ANCHORS
+//  Every quantity below carries its own role: seed, unit bridge, seat,
+//  spectroscopic derivation, measured mechanical boundary, validation anchor,
+//  comparison datum, or derived identity. No list membership confers status.
 //
-//  The listed “validation anchors” are currently retained for empirical
-//  checks. They are not part of the minimal invariant set and should be
-//  derived from the base invariants in a fully closed SDT formulation.
+//  The listed validation anchors are retained for empirical
+//  checks. They are not upstream dependencies of the relations they validate.
 // ═══════════════════════════════════════════════════════════════════════
 
 namespace measured {
-    // Fundamental invariants — the external scale set used by SDT.
+    // Numerical seed, bridges and seats; see each provenance block.
     inline constexpr double c           = 299'792'458.0;                // [m/s]    Speed of light (SI exact)
-    inline constexpr double hbar        = 1.054'571'817e-34;            // [J·s]    Reduced Planck constant
+    inline constexpr double hbar        = 1.054'571'817'646'156e-34;    // [J·s]    Reduced Planck constant = h/2π (SI exact; was truncated at 10 digits, 6.1e-10 low)
     inline constexpr double l_P         = 1.616'255e-35;                // [m]      Planck length
     // provenance_status:     geometric closure — ℓ_P = √(ϟ·ƛ), mass-independent
     // correspondence_status: known-match
@@ -105,8 +108,17 @@ namespace measured {
     //                        FLM06's failed Clearing route is route-specific;
     //                        it establishes no general impossibility of deriving ℓ_P.
     // risk_flag:             load-bearing — feeds N = R_CMB/ℓ_P, P_conv = Φ/ℓ_P³, S_boundary = 4πN²
+    // provenance_disclosure: (2026-10-16 adversarial review) the stored number is the CODATA Planck
+    //                        length, whose definition carries G. Recovering it: ℓ_P²c³/ħ =
+    //                        (2.612280e-70 m² × 2.694400e25 m³/s³) / 1.054572e-34 J·s
+    //                        = 7.03853e-45 / 1.054572e-34 = 6.6743e-11 m³ kg⁻¹ s⁻². G therefore
+    //                        enters this header numerically through ℓ_P, N, P_conv and
+    //                        koppa_per_baryon even though no G symbol exists. Tier of the STORED
+    //                        NUMBER: CALIBRATED(1) (Axiom R1; the FLM06 Clearing derivation failed;
+    //                        the closure relation above is a consistency check). Record:
+    //                        Investigations/FIELD_ADVERSARIAL_REVIEW_2026-10-16.md (H4).
     // Optional empirical anchor for atomic-scale closure:
-    inline constexpr double alpha       = 7.297'352'5693e-3;            // [-]      Fine structure constant
+    inline constexpr double alpha       = 7.297'352'5643e-3;            // [-]      Fine structure constant (CODATA 2022)
 
     // Unit conversion constants (not fundamental scales)
     inline constexpr double h           = 6.626'070'15e-34;             // [J·s]    Planck constant (SI exact)
@@ -114,24 +126,30 @@ namespace measured {
     inline constexpr double e_charge    = 1.602'176'634e-19;            // [C]      Elementary charge (SI exact)
     // EMC02 (INCONCLUSIVE): e is an IRREDUCIBLE Tier-1 input, not derivable. The
     // derivation basis {ℓ_P,c,ℏ,k_B,T_CMB,d=3} has no current dimension [A], so no
-    // algebraic combination yields [C]; the Coulomb route e=√(αℏc/k_e) is a
-    // definitional tautology (class F). e stays a permitted measured observable.
+    // algebraic combination yields [C]; the Coulomb route e=√(αℏc/k_e) is the
+    // bridge definition read backwards (class A, CONSTRUCTION). e is an SI unit bridge.
 
-    // CODATA 2018 measured values
+    // CODATA 2022 measured values (one edition throughout; aligned 2026-10-16 —
+    // α, m_e, a_0, R_inf, Ry_eV and k_e were CODATA 2018 while the masses and
+    // moments were 2022; shifts 6.9e-10 (α), 1.4e-9 (m_e), 6.8e-10 (a_0), 2.7e-13
+    // (R_inf), 6.8e-10 (k_e). Record: Datasets/external_audit_2026-10-16/engine_measured_vs_CODATA2022.csv)
     inline constexpr double alpha_inv   = 1.0 / alpha;                  // [-]      exact reciprocal in-engine
 
     // Validation anchors — currently retained for empirical checks only.
     // In a fully closed SDT derivation, these should follow from the base
     // invariants and SDT topology/relational structure.
-    inline constexpr double a_0         = 5.291'772'109'03e-11;         // [m]      Bohr radius
+    inline constexpr double a_0         = 5.291'772'105'44e-11;         // [m]      Bohr radius (CODATA 2022)
     inline constexpr double r_e         = alpha * alpha * a_0;          // [m]      Hydrogen c-boundary; matches classical electron radius
     inline constexpr double R_p         = 8.414e-16;                    // [m]      Proton boundary radius (muonic H, 2019; "charge radius" is the literature's obfuscation)
-    // NOTE: R_p ≈ 4ℏ/(m_p c) to 0.02% — see W+1 conjecture below
-    inline constexpr double m_e         = 9.109'383'7015e-31;           // [kg]     Electron mass (NIST reference)
-    inline constexpr double m_p         = 1.672'621'923'69e-27;         // [kg]     Proton mass (NIST reference)
-    inline constexpr double m_n         = 1.674'927'498'04e-27;         // [kg]     Neutron mass (NIST reference)
-    inline constexpr double R_inf       = 1.097'373'156'8160e7;         // [m^-1]   Rydberg constant
-    inline constexpr double Ry_eV       = 13.605'693'122'994;           // [eV]     Rydberg energy
+    // NOTE: FLM07 selects q=4 before comparison; qℏ/(m_p c) agrees to 0.02%.
+    inline constexpr double m_e         = 9.109'383'7139e-31;           // [kg]     Electron mass (CODATA 2022)
+    inline constexpr double m_p         = 1.672'621'925'95e-27;         // [kg]     Proton mass (CODATA 2022)
+    inline constexpr double m_n         = 1.674'927'500'56e-27;         // [kg]     Neutron mass (CODATA 2022)
+    inline constexpr double m_d         = 3.343'583'7768e-27;           // [kg]     Deuteron mass (CODATA 2022)
+    inline constexpr double m_t         = 5.007'356'7512e-27;           // [kg]     Triton mass (CODATA 2022)
+    inline constexpr double m_He3       = 5.006'412'7862e-27;           // [kg]     Helion mass (CODATA 2022)
+    inline constexpr double R_inf       = 1.097'373'156'8157e7;         // [m^-1]   Rydberg constant (CODATA 2022)
+    inline constexpr double Ry_eV       = 13.605'693'122'990;           // [eV]     Rydberg energy (CODATA 2022)
 
     // Compton wavelengths derived from the mass/action seat
     inline constexpr double lambda_C_e  = h / (m_e * c);                // [m]      Electron Compton wavelength
@@ -192,24 +210,31 @@ namespace measured {
     inline constexpr double R_He        = 1.6755e-15;                   // [m]      He-4 boundary radius (lit.: "charge radius")
 
     // Coulomb constant (derived from SI)
-    inline constexpr double k_e         = 8.987'551'7923e9;             // [N·m²/C²] Coulomb constant
+    inline constexpr double k_e         = 8.987'551'7862e9;             // [N·m²/C²] Coulomb constant = 1/(4π ε0), ε0 = 8.8541878188e-12 (CODATA 2022)
 
-    // Magnetic moments (in nuclear magnetons, CODATA 2018)
-    inline constexpr double mu_P        = 2.792'847'344'62;             // [μ_N]    Proton
-    inline constexpr double mu_N        = -1.913'042'72;                // [μ_N]    Neutron
-    inline constexpr double mu_D        = 0.857'421;                    // [μ_N]    Deuteron
-    inline constexpr double mu_T        = 2.979;                        // [μ_N]    Triton
-    inline constexpr double mu_He3      = -2.128;                       // [μ_N]    Helion
+    // Magnetic moments (in nuclear magnetons, CODATA 2022)
+    inline constexpr double mu_P        = 2.792'847'344'63;             // [μ_N]    Proton
+    inline constexpr double mu_N        = -1.913'042'76;                // [μ_N]    Neutron
+    inline constexpr double mu_D        = 0.857'438'2335;               // [μ_N]    Deuteron
+    inline constexpr double mu_T        = 2.978'962'4650;               // [μ_N]    Triton
+    inline constexpr double mu_He3      = -2.127'625'3498;              // [μ_N]    Helion
     inline constexpr double mu_alpha    = 0.0;                          // [μ_N]    Alpha (spin-0)
 
-    // Nuclear binding energies (MeV, measured)
+    // Deuteron electric quadrupole moment (OBSERVED spectroscopy anchor;
+    // Pachucki 2020, Eq. 24; not a CODATA constant).
+    inline constexpr double Q_deuteron_fm2 = 0.285'699;                 // [fm²]
+
+    // Nuclear binding energies derived from the measured 2022 nuclear masses.
     // NP05 (EXCLUDED): binding energy is not a displaced-volume difference —
     // the volume-price hypothesis E=P·ΔV failed (spread 45× across reactions;
     // a units slip masked it as P_conv). Successor under test: E_bind = ℏ·Δω,
     // the change in meshed-circulation frequency (CQ41 gear-frequency binding).
-    inline constexpr double B_deuteron  = 2.224;
-    inline constexpr double B_triton    = 8.482;
-    inline constexpr double B_helion    = 7.718;
+    inline constexpr double B_deuteron  =
+        ((m_p + m_n - m_d) * c * c) / MeV_to_J;
+    inline constexpr double B_triton    =
+        ((m_p + 2.0 * m_n - m_t) * c * c) / MeV_to_J;
+    inline constexpr double B_helion    =
+        ((2.0 * m_p + m_n - m_He3) * c * c) / MeV_to_J;
     inline constexpr double B_alpha     = 28.296;
 }
 
@@ -310,6 +335,120 @@ namespace law_II {
 }
 
 // ═══════════════════════════════════════════════════════════════════════
+//  FLM07 CLOSE-PACKED RELAY-LOCK GEOMETRY
+// ═══════════════════════════════════════════════════════════════════════
+
+namespace lock_geometry {
+    inline constexpr double tetrahedral_void_radius_ratio =
+        std::numbers::sqrt3 / std::numbers::sqrt2 - 1.0;
+    inline constexpr double octahedral_void_radius_ratio =
+        std::numbers::sqrt2 - 1.0;
+    inline constexpr double tetrahedral_resistance_price =
+        4.0 * tetrahedral_void_radius_ratio * tetrahedral_void_radius_ratio
+        * tetrahedral_void_radius_ratio;
+    inline constexpr double octahedral_resistance_price =
+        6.0 * octahedral_void_radius_ratio * octahedral_void_radius_ratio
+        * octahedral_void_radius_ratio;
+    inline constexpr int trefoil_lock_coordination =
+        tetrahedral_resistance_price < octahedral_resistance_price ? 4 : 6;
+    static_assert(trefoil_lock_coordination == 4);
+
+    // TD03 / B37: the W+1 tetrahedral channel set is a spherical 2-design.
+    // Rank two is exactly isotropic, M2(n)=1/3, while the first directional
+    // fingerprint is rank four:
+    //   M4(n) = [1 + 4(nx²ny² + nx²nz² + ny²nz²)]/9
+    // for a unit direction n. Hence M4 spans [1/9, 7/27], against the
+    // isotropic continuum value 1/5. This is a standing prediction; no
+    // measurement is presently available and B37 remains outside the tally.
+    namespace rank4 {
+        using Direction = std::array<double, 3>;
+
+        inline constexpr double inverse_sqrt3 =
+            1.0 / std::numbers::sqrt3;
+        inline constexpr std::array<Direction, 4> channels = {{
+            { inverse_sqrt3,  inverse_sqrt3,  inverse_sqrt3},
+            { inverse_sqrt3, -inverse_sqrt3, -inverse_sqrt3},
+            {-inverse_sqrt3,  inverse_sqrt3, -inverse_sqrt3},
+            {-inverse_sqrt3, -inverse_sqrt3,  inverse_sqrt3}
+        }};
+
+        inline constexpr double second_moment = 1.0 / 3.0;
+        inline constexpr double fourth_moment_min = 1.0 / 9.0;
+        inline constexpr double fourth_moment_max = 7.0 / 27.0;
+        inline constexpr double isotropic_fourth_moment = 1.0 / 5.0;
+
+        [[nodiscard]] constexpr auto norm_squared(
+            const Direction& direction
+        ) noexcept -> double {
+            return direction[0] * direction[0]
+                 + direction[1] * direction[1]
+                 + direction[2] * direction[2];
+        }
+
+        [[nodiscard]] constexpr auto moment2(
+            const Direction& direction
+        ) noexcept -> double {
+            const double norm2 = norm_squared(direction);
+            double sum = 0.0;
+            for (const auto& channel : channels) {
+                const double projection =
+                    channel[0] * direction[0]
+                    + channel[1] * direction[1]
+                    + channel[2] * direction[2];
+                sum += projection * projection;
+            }
+            return sum / (4.0 * norm2);
+        }
+
+        [[nodiscard]] constexpr auto moment4(
+            const Direction& direction
+        ) noexcept -> double {
+            const double norm2 = norm_squared(direction);
+            double sum = 0.0;
+            for (const auto& channel : channels) {
+                const double projection =
+                    channel[0] * direction[0]
+                    + channel[1] * direction[1]
+                    + channel[2] * direction[2];
+                const double square = projection * projection;
+                sum += square * square;
+            }
+            return sum / (4.0 * norm2 * norm2);
+        }
+
+        [[nodiscard]] constexpr auto moment4_analytic(
+            const Direction& direction
+        ) noexcept -> double {
+            const double x2 = direction[0] * direction[0];
+            const double y2 = direction[1] * direction[1];
+            const double z2 = direction[2] * direction[2];
+            const double norm2 = x2 + y2 + z2;
+            const double pair_sum =
+                (x2 * y2 + x2 * z2 + y2 * z2)
+                / (norm2 * norm2);
+            return (1.0 + 4.0 * pair_sum) / 9.0;
+        }
+
+        static_assert(
+            moment2({1.0, 0.0, 0.0}) > second_moment - 1.0e-15
+            && moment2({1.0, 0.0, 0.0}) < second_moment + 1.0e-15
+        );
+        static_assert(
+            moment4({1.0, 0.0, 0.0})
+                > fourth_moment_min - 1.0e-15
+            && moment4({1.0, 0.0, 0.0})
+                < fourth_moment_min + 1.0e-15
+        );
+        static_assert(
+            moment4({1.0, 1.0, 1.0})
+                > fourth_moment_max - 1.0e-15
+            && moment4({1.0, 1.0, 1.0})
+                < fourth_moment_max + 1.0e-15
+        );
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
 //  LAW III — CONVERGENT BOUNDARY PRESSURE (Theorems T3–T4)
 //
 //  Force = occluded convergence. Same mechanism: Coulomb, gravity, nuclear.
@@ -318,50 +457,81 @@ namespace law_II {
 namespace law_III {
     using namespace measured;
 
-    /// Effective pressure at atomic/nuclear scale (from hydrogen calibration)
-    /// P_eff = 4 k_e e² / (π R_p² r_e²)   [Pa]
-    // provenance_status:     calibrated
+    /// FLM07 target-free proton lock boundary [m].
+    inline constexpr double R_p_lock =
+        static_cast<double>(lock_geometry::trefoil_lock_coordination)
+        * hbar / (m_p * c);
+
+    /// Effective pressure from the EMC04 electropause balance [Pa]:
+    /// P_eff = 4 αℏc/(π R_p_lock² r_e²).
+    // provenance_status:     SDT-derived
     // correspondence_status: known-match
-    // input_dependency:      calibrated-target      // measured R_p, r_e, k_e, e set the magnitude
-    // class:                 E
-    // circularity_assertion: FAILS delete-test — hydrogen calibration fixes the scale
-    // risk_flag:             load-bearing fitted pressure feeds the universal force law
-    inline constexpr double P_eff = 4.0 * k_e * e_charge * e_charge
-                                  / (std::numbers::pi * R_p * R_p * r_e * r_e);
-    // = 5.225e31 Pa
+    // input_dependency:      hydrogen spectroscopic rung/seat + FLM07 lock
+    // class:                 C
+    // circularity_assertion: measured R_p, k_e and e absent from forward form
+    // risk_flag:             inherits the FLM07 minimum-resistance-path premise
+    inline constexpr double P_eff =
+        4.0 * alpha * hbar * c
+        / (std::numbers::pi * R_p_lock * R_p_lock * r_e * r_e);
+    // = 5.227e31 Pa
 
     /// Transfer function: f = P_eff / P_conv
-    // provenance_status:     calibrated
+    // provenance_status:     SDT-computed
     // correspondence_status: internal-only
-    // input_dependency:      calibrated-target      // inherits P_eff magnitude (does not cancel)
-    // class:                 E
-    // circularity_assertion: FAILS — magnitude inherited from calibrated P_eff
-    // risk_flag:             none
+    // input_dependency:      derived P_eff + observed Clearing boundary through P_conv
+    // class:                 B-conditioned
+    // circularity_assertion: target-free ratio; absolute value inherits measured R_CMB
+    // risk_flag:             not an independent cosmological prediction
     inline constexpr double f_transfer = P_eff / law_I::P_conv;
     // = 2.125e-17
-    // CR05 does not upgrade this quantity: its H₀/R_CMB closure is excluded by
-    // direct execution. f remains class E because both P_eff and R_CMB are
-    // externally conditioned.
+    // CR05 does not close R_CMB; f therefore remains observed-boundary
+    // conditioned even though the atomic numerator is now target-free.
 
-    /// Charge interaction radius: R_charge = sqrt(R_p × r_e)
+    /// Proton–electron interaction volume V_int = (π/4) R_p_lock² r_e [m³]
+    /// (cylinder of cross-section (π/4)R_p² and length r_e).
+    // tier: IDENTITY. Replication record: Audits/PASTE_REPLICATION_2026-10-19.
+    inline constexpr double V_int_pe =
+        0.25 * std::numbers::pi * R_p_lock * R_p_lock * r_e;       // = 1.5662e-45 m³
+
+    /// P_eff = m_e c² / V_int: electron rest energy per interaction volume.
+    /// A rewriting of the Coulomb identity αℏc = m_e c² r_e inside P_eff above;
+    /// it adds no derivation (G-free, ℓ_P-free, N_shells-free). The statement
+    /// "f = V_disp(e)/(3 V_int)" is the same identity with V_disp := m_e c²/P_cf
+    /// (law_IV) and is not a second derivation.
+    inline constexpr double P_eff_from_volume = m_e * c * c / V_int_pe;
+    static_assert(P_eff_from_volume / P_eff > 1.0 - 1.0e-8 &&
+                  P_eff_from_volume / P_eff < 1.0 + 1.0e-8,
+                  "P_eff = m_e c^2 / V_int must agree with the electropause form");
+
+    /// Interaction radius: R_charge = sqrt(R_p_lock × r_e)
     /// Resolves e-e / p-p / e-p having same coupling strength
-    // provenance_status:     calibrated
+    // provenance_status:     SDT-derived
     // correspondence_status: known-match
-    // input_dependency:      measured-observable    // built from measured R_p, r_e
-    // class:                 E
-    // circularity_assertion: FAILS — composed of measured radii
-    // risk_flag:             none (now computed, not hard-coded)
-    inline const double R_charge = std::sqrt(R_p * r_e);
+    // input_dependency:      FLM07 lock + hydrogen spectroscopic rung/seat
+    // class:                 C
+    // circularity_assertion: measured R_p absent
+    // risk_flag:             same FLM07 premise as P_eff
+    inline const double R_charge = std::sqrt(R_p_lock * r_e);
     // = 1.5396e-15 m
 
-    /// Occlusion force between two bodies (Theorem T4)
+    /// Occlusion force between two bodies (Theorem T3; T4 = the same mechanism
+    /// for Coulomb, gravity and nuclear — label corrected 2026-10-16 to match
+    /// Theory/00_Ruleset.md)
     /// F = (π/4) P_eff R1² R2² / r²
+    /// Pair coefficient, checked 2026-10-16 from the projected solid angle: body 1
+    /// shadows Ω_proj = ∫_cap cosθ dΩ = πR1²/r² of the isotropic influx (exact for
+    /// every r ≥ R1, see solid_angle_occluded); the shadowed fraction of the full
+    /// sphere is Ω_proj/4π = R1²/(4r²); acting on the projected area πR2² of body 2
+    /// that gives (π/4) P R1² R2² / r². The unweighted cap fraction Ω_cap/4π also
+    /// tends to R1²/(4r²) in the far field, so the coefficient does not
+    /// discriminate between the two models; they differ only near contact
+    /// (solid_angle_cap, cap_over_projected; E105 uses the cap form).
     // provenance_status:     SDT-derived
     // correspondence_status: known-match            // 1/r² structure: Coulomb, gravity, nuclear
-    // input_dependency:      primitive-derivation basis    // STRUCTURE only; the coefficient P_eff is class E
+    // input_dependency:      primitive-derivation basis    // structure; coefficient P_eff is class C (EMC04 electropause)
     // class:                 C
-    // circularity_assertion: 1/r² structure passes delete-test; magnitude via P_eff (E)
-    // risk_flag:             coefficient calibrated (see P_eff)
+    // circularity_assertion: 1/r² structure passes delete-test; P_eff passes (no measured R_p, k_e, e)
+    // risk_flag:             P_eff inherits the FLM07 minimum-resistance-path premise
     [[nodiscard]] inline auto F_occlusion(
         double R1, double R2, double r
     ) noexcept -> double {
@@ -377,7 +547,8 @@ namespace law_III {
     /// Occlusion force of a Z-nucleus on an electron at distance r.
     /// CORRECTED 2026-07-07 (interchange sweep, James Christopher Tyndall-authorized): the handed force
     /// transfers movement through redirection COUNT — occluded AREA ∝ Z, so the effective
-    /// radius is √Z·R_p, giving F = Z·k_e e²/r² identically (measured Coulomb scaling).
+    /// radius is √Z·R_p_lock, giving F = Z times the unit interaction
+    /// strength (measured Coulomb scaling is the comparison).
     /// The previous R_nuc = Z·R_p (excluded NP12 geometry, inlined here and missed by three
     /// audits) gave F ∝ Z² — factor Z wrong for every Z ≥ 2. Per-body radii in F_occlusion
     /// are physical only for gravity-class occlusion (real boundaries); the handed force
@@ -385,15 +556,38 @@ namespace law_III {
     [[nodiscard]] inline auto F_nuclear_electron(
         int Z, double r
     ) noexcept -> double {
-        double R_nuc = std::sqrt(static_cast<double>(Z)) * R_p;
+        double R_nuc = std::sqrt(static_cast<double>(Z)) * R_p_lock;
         return F_occlusion(R_nuc, r_e, r);
     }
 
     /// Solid angle occluded by body of radius R at distance r  [sr]
+    /// This is the cosθ-weighted (force-projected) cap solid angle,
+    ///   Ω_proj = ∫_cap cosθ dΩ = 2π ∫₀^arcsin(R/r) cosθ sinθ dθ = π sin²(arcsin(R/r)) = πR²/r²,
+    /// exact for every r ≥ R (equal to π at contact, no Taylor remainder).
     [[nodiscard]] constexpr auto solid_angle_occluded(
         double R, double r
     ) noexcept -> double {
         return std::numbers::pi * R * R / (r * r);
+    }
+
+    /// Unweighted cap solid angle of a sphere of radius R at distance r  [sr]
+    ///   Ω_cap = 2π (1 − √(1 − R²/r²)) = 2π (1 − cos α),  sin α = R/r.
+    /// Tends to πR²/r² for r ≫ R; reaches the hemisphere 2π at contact (r = R).
+    /// This is the near-contact saturation model of E105; it is a different
+    /// quantity from solid_angle_occluded (projected), not a correction of it.
+    [[nodiscard]] inline auto solid_angle_cap(
+        double R, double r
+    ) noexcept -> double {
+        if (r <= R) return 2.0 * std::numbers::pi;
+        return 2.0 * std::numbers::pi * (1.0 - std::sqrt(1.0 - (R * R) / (r * r)));
+    }
+
+    /// Ratio of the unweighted cap to the projected solid angle,
+    ///   G(x) = 2(1 − √(1 − x))/x,  x = (R/r)²   (E105);  G → 1 for x → 0, G(1) = 2.
+    [[nodiscard]] inline auto cap_over_projected(
+        double R, double r
+    ) noexcept -> double {
+        return solid_angle_cap(R, r) / solid_angle_occluded(R, r);
     }
 }
 
@@ -429,6 +623,207 @@ namespace law_IV {
     /// Exclusion radius (spherical equivalent): R = (3V/4π)^(1/3)  [m]
     [[nodiscard]] inline auto exclusion_radius(double V_disp) noexcept -> double {
         return std::cbrt(3.0 * V_disp / (4.0 * std::numbers::pi));
+    }
+
+    /// FLM07/FLM15 relay-lock kernel.
+    ///
+    /// The glancing boundary is |cos(theta)| = k(r). For isotropic
+    /// mu=|cos(theta)|, mu is uniform on [0,1], so the fraction whose
+    /// projected phase demand remains within one-spation relay capacity is
+    /// f_lock=P(mu<=k)=clip(k,0,1).
+    ///
+    /// Domain: radius >= 0 and boundary > 0.
+    // provenance_status:     SDT-derived (FLM07 glancing + FLM15 R4)
+    // correspondence_status: internal-only
+    // input_dependency:      supplied mechanical boundary
+    // class:                 B
+    // circularity_assertion: target-free; no particle mass or comparison value
+    [[nodiscard]] inline auto relay_lock_fraction(
+        double radius, double boundary
+    ) noexcept -> double {
+        if (radius <= 0.0) return 0.0;
+        if (radius >= boundary) return 1.0;
+        return std::sqrt(radius / boundary);
+    }
+
+    /// Complement whose projected phase demand exceeds relay capacity.
+    [[nodiscard]] inline auto wake_emitting_fraction(
+        double radius, double boundary
+    ) noexcept -> double {
+        return 1.0 - relay_lock_fraction(radius, boundary);
+    }
+
+    /// Spherical engaged volume inside a supplied c-boundary:
+    /// 4π∫r²√(r/b)dr = 8πb³/7.
+    [[nodiscard]] constexpr auto locked_engaged_volume_sphere(
+        double boundary
+    ) noexcept -> double {
+        return 8.0 * std::numbers::pi * boundary * boundary * boundary / 7.0;
+    }
+
+    /// Over-capacity wake-emitting complement: 4πb³/21.
+    [[nodiscard]] constexpr auto wake_volume_sphere(
+        double boundary
+    ) noexcept -> double {
+        return 4.0 * std::numbers::pi * boundary * boundary * boundary / 21.0;
+    }
+
+    /// Law-IV isotropic reorganisation resistance: (P_conv/3)V_eng [J].
+    [[nodiscard]] constexpr auto resistance_from_engaged_volume(
+        double engaged_volume
+    ) noexcept -> double {
+        return (law_I::P_conv / 3.0) * engaged_volume;
+    }
+
+    /// Synchrony resistance relative to separately engaged components [J].
+    /// A coherent overlap has joint_volume < parts_volume and therefore a
+    /// negative resistance change (a binding/reorganisation saving).
+    [[nodiscard]] constexpr auto synchrony_resistance_delta(
+        double joint_volume, double parts_volume
+    ) noexcept -> double {
+        return (law_I::P_conv / 3.0) * (joint_volume - parts_volume);
+    }
+
+    // ─── APS03 / B34 — convergence-pressure drafting floor ─────────────
+    //
+    // T1/T10 + FLM15. Isotropic pressure contributes its normal second
+    // moment 1/3. The relay-lock integral engages 6/7 of a spherical domain.
+    // Averaged over that domain, the Law-IV phase-resistance load density is
+    //
+    //   rho_eng = [(P_conv/3) V_eng] / (V c^2)
+    //           = 2 P_conv / (7 c^2).
+    //
+    // The convergence boundary supplies |grad P| = P_conv/(3 R_CMB), hence
+    //
+    //   a_floor = |grad P|/rho_eng = 7 c^2/(6 R_CMB).
+    //
+    // APS03 validates the 1/3 and 6/7 by independent quadrature, reruns the
+    // unchanged SPARC/atomic controls, and passes both wrong-solid-angle and
+    // scrambled-exposure controls. The result is COMPUTED, not an independent
+    // cosmological prediction: R_CMB remains an observed boundary and shares
+    // provenance with the expansion-rate correspondence used for comparison.
+    //
+    // provenance_status:     SDT-computed (T1/T10 + FLM15)
+    // correspondence_status: known-match (8.28% vs low-acceleration floor)
+    // input_dependency:      measured R_CMB boundary, c, Law-I pressure
+    // class:                 B-conditioned / COMPUTED
+    // circularity_assertion: target value absent from forward function
+    // risk_flag:             R_CMB is external and shares cosmological provenance
+    namespace convergence_floor {
+        inline constexpr double angular_gradient_fraction = 1.0 / 3.0;
+        inline constexpr double engaged_volume_fraction = 6.0 / 7.0;
+
+        [[nodiscard]] constexpr auto full_sphere_volume(
+            double boundary
+        ) noexcept -> double {
+            return 4.0 * std::numbers::pi
+                 * boundary * boundary * boundary / 3.0;
+        }
+
+        [[nodiscard]] constexpr auto average_resistance_density(
+            double boundary
+        ) noexcept -> double {
+            return resistance_from_engaged_volume(
+                locked_engaged_volume_sphere(boundary)
+            ) / (full_sphere_volume(boundary) * c * c);
+        }
+
+        [[nodiscard]] constexpr auto pressure_gradient(
+            double boundary
+        ) noexcept -> double {
+            return angular_gradient_fraction * law_I::P_conv / boundary;
+        }
+
+        [[nodiscard]] constexpr auto acceleration(
+            double boundary
+        ) noexcept -> double {
+            return pressure_gradient(boundary)
+                 / average_resistance_density(boundary);
+        }
+
+        inline constexpr double cosmological_acceleration =
+            acceleration(law_I::R_CMB);
+    }
+
+    // ─── FD02 / B16 — monatomic relay-lock transport ───────────────────
+    //
+    // For a supplied mechanical atomic boundary b, FLM15 engages 6/7 of
+    // the spherical domain.  Two atoms contact at diameter 2b, giving the
+    // reduced collision measure (6/7)(2b)^2.  The pi carried by the physical
+    // projected area is already integrated in the isotropic hard-lock
+    // collision moments below.
+    //
+    // The dimensionless hard-lock collision integrals are unity.  Solving
+    // their diffusion, trace-free traction and energy moments gives 3/8,
+    // 5/16 and 75/64 respectively.  These are geometry coefficients, not
+    // property-specific fits.  At fixed pressure:
+    //   dynamic viscosity       proportional to T^(1/2)
+    //   thermal conductivity    proportional to T^(1/2)
+    //   self diffusivity        proportional to T^(3/2)
+    // because number density contributes the extra inverse-T only to D.
+    //
+    // provenance_status:     SDT-computed (FD02 collision integral)
+    // correspondence_status: whole-range argon curves, RMS <10%
+    // input_dependency:      T, pressure, Law-IV load, mechanical boundary
+    // class:                 C
+    // circularity_assertion: transport observations do not enter this path
+    // risk_flag:             hard-lock/dilute-monatomic domain only
+    namespace transport {
+        inline constexpr double lock_volume_fraction = 6.0 / 7.0;
+        inline constexpr double diffusion_moment = 3.0 / 8.0;
+        inline constexpr double traction_moment = 5.0 / 16.0;
+        inline constexpr double energy_moment = 75.0 / 64.0;
+
+        inline constexpr double viscosity_temperature_exponent = 0.5;
+        inline constexpr double conductivity_temperature_exponent = 0.5;
+        inline constexpr double diffusivity_fixed_pressure_exponent = 1.5;
+
+        struct MonatomicState {
+            double dynamic_viscosity_Pa_s;
+            double thermal_conductivity_W_mK;
+            double self_diffusivity_m2_s;
+            double collision_measure_m2;
+        };
+
+        /// FLM15 lock-weighted collision measure for two equal boundaries.
+        [[nodiscard]] constexpr auto collision_measure(
+            double mechanical_boundary_m
+        ) noexcept -> double {
+            const double diameter = 2.0 * mechanical_boundary_m;
+            return lock_volume_fraction * diameter * diameter;
+        }
+
+        /// Dilute monatomic transport from one common relay-lock collision
+        /// kernel.  No observed transport coefficient is an argument.
+        [[nodiscard]] inline auto monatomic_state(
+            double temperature_K,
+            double pressure_Pa,
+            double particle_load_kg,
+            double mechanical_boundary_m
+        ) noexcept -> MonatomicState {
+            const double collision =
+                collision_measure(mechanical_boundary_m);
+            const double traction_speed =
+                std::sqrt(
+                    particle_load_kg * k_B * temperature_K
+                    / std::numbers::pi
+                );
+            const double relay_speed =
+                std::sqrt(
+                    k_B * temperature_K
+                    / (std::numbers::pi * particle_load_kg)
+                );
+            const double number_density =
+                pressure_Pa / (k_B * temperature_K);
+
+            return {
+                traction_moment * traction_speed / collision,
+                energy_moment * k_B * relay_speed / collision,
+                diffusion_moment * relay_speed
+                    / (number_density * collision),
+                collision
+            };
+        }
     }
 
     /// Electron exclusion volume  [m³]
@@ -653,6 +1048,32 @@ namespace bridge {
         return v_surface * v_surface * R / (c * c);
     }
 
+    /// T17 circular-orbit bridge: ϟ = 4π²r³/(T²c²).
+    /// This is the period form of koppa(v, r) with v = 2πr/T. It is an
+    /// algebraic identity / shared-input reparameterisation, not an independent
+    /// ephemeris prediction.
+    [[nodiscard]] constexpr auto koppa_from_circular_period(
+        double orbital_radius, double orbital_period
+    ) noexcept -> double {
+        return 4.0 * std::numbers::pi * std::numbers::pi
+             * orbital_radius * orbital_radius * orbital_radius
+             / (orbital_period * orbital_period * c * c);
+    }
+
+    /// T17 circular speed from a supplied koppa and radius.
+    [[nodiscard]] inline auto circular_speed_from_koppa(
+        double koppa_length, double orbital_radius
+    ) noexcept -> double {
+        return c * std::sqrt(koppa_length / orbital_radius);
+    }
+
+    /// T17 radial acceleration magnitude: a = c²ϟ/r².
+    [[nodiscard]] constexpr auto radial_acceleration_from_koppa(
+        double koppa_length, double radius
+    ) noexcept -> double {
+        return c * c * koppa_length / (radius * radius);
+    }
+
     /// Surface gravitational acceleration: g = v²/R = c²ϟ/R²  [m/s²]
     /// No G. No M. Just v and R.
     // provenance_status:     SDT-derived
@@ -724,9 +1145,146 @@ namespace bridge {
         return koppa_body / koppa_per_baryon;
     }
 
+    // ─── CR17 / CR08 / B15 — release standing-equilibrium scale ────────
+    //
+    // At baryon/radiation resistance equality, Prop 13 gives the local
+    // obstacle count n_b = n_b,0 N^3 without metric expansion. Integrating
+    // the per-baryon phase-resistance length over a uniform sphere gives
+    //   v_orb/r = c sqrt[(4 pi/3) koppa_b n_b].
+    // Radial Law-III work to infinity is c^2 koppa/r per unit resistance;
+    // equating it to v^2/2 gives bridge::v_escape and its factor two without
+    // importing a source parameter. A standing relay
+    // mode makes one acoustic round trip in that escape-response time:
+    //   Gamma_esc = c sqrt[(8 pi/3) koppa_b n_b],
+    //   L_eq = c_s/(2 Gamma_esc),  L_present = N_eq L_eq.
+    //
+    // T2/T3/T10 + Prop 13. No BAO ruler, H_0, R_CMB, metric history, G,
+    // source mass or source parameter enters. The external cross-observable
+    // input is eta from BBN deuterium; the result is therefore COMPUTED with
+    // shared BBN/FIRAS provenance, not an independent cosmological result.
+    namespace release_acoustics {
+        /// Mathematical constant ζ(3), used in the black-body photon count.
+        inline constexpr double zeta3 = 1.2020569031595943;
+
+        /// Local external input: BBN-deuterium baryon/photon number ratio.
+        /// It is neither fitted by B15 nor promoted to the SDT derivation basis.
+        inline constexpr double eta_bbn_deuterium = 6.1e-10;
+
+        /// At rho_b=rho_gamma, R=(3/4)(rho_b/rho_gamma)=3/4 exactly.
+        inline constexpr double equality_loading = 3.0 / 4.0;
+
+        /// Exact parsec definition expressed as a local output-unit conversion.
+        inline constexpr double megaparsec_m = 3.0856775814913673e22;
+
+        struct EqualityState {
+            double photon_count_m3;
+            double present_baryon_count_m3;
+            double epoch_index;
+            double baryon_count_m3;
+            double sound_speed_ms;
+            double escape_rate_s;
+            double standing_radius_m;
+            double present_equivalent_scale_m;
+        };
+
+        [[nodiscard]] constexpr auto photon_count(
+            double temperature_K
+        ) noexcept -> double {
+            const double thermal_wave_number =
+                k_B * temperature_K / (h * c);
+            return 16.0 * std::numbers::pi * zeta3
+                * thermal_wave_number
+                * thermal_wave_number
+                * thermal_wave_number;
+        }
+
+        [[nodiscard]] constexpr auto baryon_count(
+            double epoch_index,
+            double present_count_m3
+        ) noexcept -> double {
+            return present_count_m3
+                * epoch_index * epoch_index * epoch_index;
+        }
+
+        [[nodiscard]] inline auto sound_speed(
+            double baryon_loading
+        ) noexcept -> double {
+            return c / std::sqrt(3.0 * (1.0 + baryon_loading));
+        }
+
+        [[nodiscard]] inline auto uniform_escape_rate(
+            double baryon_count_m3
+        ) noexcept -> double {
+            return c * std::sqrt(
+                (8.0 * std::numbers::pi / 3.0)
+                * koppa_per_baryon
+                * baryon_count_m3
+            );
+        }
+
+        [[nodiscard]] inline auto equality_state() noexcept
+            -> EqualityState {
+            const double photons = photon_count(T_CMB);
+            const double present_baryons =
+                eta_bbn_deuterium * photons;
+            const double radiation_resistance_density =
+                a_rad * T_CMB * T_CMB * T_CMB * T_CMB / (c * c);
+            const double baryon_resistance_density =
+                present_baryons * m_p;
+            const double epoch_index =
+                baryon_resistance_density
+                / radiation_resistance_density;
+            const double local_baryons = baryon_count(
+                epoch_index,
+                present_baryons
+            );
+            const double relay_speed = sound_speed(equality_loading);
+            const double response_rate =
+                uniform_escape_rate(local_baryons);
+            const double standing_radius =
+                relay_speed / (2.0 * response_rate);
+            return {
+                photons,
+                present_baryons,
+                epoch_index,
+                local_baryons,
+                relay_speed,
+                response_rate,
+                standing_radius,
+                epoch_index * standing_radius
+            };
+        }
+
+        inline const EqualityState state = equality_state();
+        inline const double present_equivalent_scale_m =
+            state.present_equivalent_scale_m;
+        inline const double present_equivalent_scale_Mpc =
+            present_equivalent_scale_m / megaparsec_m;
+
+        [[nodiscard]] inline auto optical_depth(
+            double mechanical_boundary_m
+        ) noexcept -> double {
+            return state.baryon_count_m3
+                * law_IV::transport::collision_measure(
+                    mechanical_boundary_m
+                )
+                * state.standing_radius_m;
+        }
+    }
+
     // ─── GOM04 — c from orbital geometry (koppa closure) ─────────────────
     //
-    //  c is NOT a free input: it CLOSES from Mercury's anomalous precession.
+    //  STATUS (2026-10-16): CONSISTENCY CHECK, not a determination of c
+    //  (derivelist/README.md:51-57, "Mercury closure withdrawn, retained as
+    //  consistency only"). Contaminating input: δφ (mercury_precession_arcsec_cy
+    //  below) — measured via ephemeris fits whose force model propagates light and
+    //  relativistic accelerations with c (Pitjeva & Pitjev 2013; Genova et al.
+    //  2018) — enters at delta_phi_Mercury. The measured residual to the GR-modelled
+    //  advance is −2.0 ± 3.0 mas/cy (Pitjeva & Pitjev 2013 Table 4), i.e. 7e-5 of
+    //  42.98″/cy, which maps to ±10.5 km/s on c: the 9 ppm agreement is below the
+    //  input uncertainty. R_Sun and v_surface_Sun cancel identically (see
+    //  c_from_perihelion_advance); v_surface_Sun = v_Mercury √(a/R_Sun) to 0.64 ppm.
+    //  Algebra: c is not an input to the closure below; it follows from δφ.
     //  NOTE on names: the precession fixes the speed-RATIO k = c/v (dimensionless,
     //  ≈686.4 for the Sun), NOT koppa-the-length (ϟ = R/k² = 1477 m). The GOM04
     //  write-up calls 686.4 "koppa"; by engine convention that quantity is k.
@@ -739,13 +1297,17 @@ namespace bridge {
     // provenance_status:     SDT-derived
     // correspondence_status: known-match            // recovers SI c to 0.0009%
     // input_dependency:      measured-observable     // δφ, R, a, e, v_surf — no c, no GM
-    // class:                 C
-    // circularity_assertion: passes delete-test — c is an OUTPUT here, not an input
-    // risk_flag:             v_surface is itself an orbital inference (disclosed)
+    // class:                 B-conditioned
+    // circularity_assertion: c is an output of the algebra, but δφ is a residual to a
+    //                        c-dependent ephemeris model (named input in STATUS) —
+    //                        NOT an independent determination of c
+    // risk_flag:             δφ shares c upstream; v_surface cancels against R_Sun
+    //                        (closed form below); B27 row relabelled CONSTRUCTION
     inline constexpr double mercury_precession_arcsec_cy = 42.98;
     inline constexpr double a_Mercury  = 5.7909e10;  // [m]  semi-major axis
     inline constexpr double e_Mercury  = 0.20563;    // [-]  eccentricity
-    inline constexpr double mercury_orbits_per_cy = 36525.0 / 87.969;  // ≈ 415.2
+    inline constexpr double P_Mercury_days = 87.969;                    // [d] sidereal period (NASA NSSDCA)
+    inline constexpr double mercury_orbits_per_cy = 36525.0 / P_Mercury_days;  // ≈ 415.2
 
     /// Anomalous precession per orbit [rad], from arcsec/century
     inline constexpr double delta_phi_Mercury =
@@ -775,7 +1337,151 @@ namespace bridge {
 
     /// c reconstructed from the closure: c = k_Sun · v_surface  ≈ 2.998e8 m/s
     inline const double c_from_closure = k_Sun_from_precession * v_surface_Sun;
-    // = 299,795,136 m/s  (+0.0009% vs measured c) — "c from geometry alone"
+    // = 299,795,136 m/s  (+8.9 ppm vs measured c) — consistency check (see STATUS)
+
+    /// The same closure with R_Sun and v_surface eliminated:
+    ///   k = √(6πR/(δφ a (1−e²))),  v_surface = v_orbit √(a/R)  ⇒
+    ///   c = k v_surface = v_orbit √(6π / (δφ (1−e²))),  v_orbit = 2π a / T.
+    /// Equivalent to δφ = 6π v²/(c²(1−e²)) solved for c. Uses orbital observables
+    /// of the precessing planet only; δφ carries the upstream c of STATUS.
+    [[nodiscard]] inline auto c_from_perihelion_advance(
+        double a_orbit, double period_s, double e_orbit, double delta_phi
+    ) noexcept -> double {
+        const double v_orbit = 2.0 * std::numbers::pi * a_orbit / period_s;
+        return v_orbit * std::sqrt(6.0 * std::numbers::pi
+                                 / (delta_phi * (1.0 - e_orbit * e_orbit)));
+    }
+    inline const double c_from_closure_closed_form = c_from_perihelion_advance(
+        a_Mercury, P_Mercury_days * 86400.0, e_Mercury, delta_phi_Mercury);
+    // = 299,794,943 m/s (+8.3 ppm); differs from c_from_closure by 0.64 ppm, the
+    // rounding of the stored v_surface_Sun (436 762 vs 436 761.72 m/s)
+
+    // ─── GOM06 / B09 — eccentric-binary resistance radiation ───────────
+    //
+    // A constant total Law-IV resistance has no time-varying monopole, and
+    // centre-of-resistance motion has no dipole.  The first radiating object is
+    // therefore the trace-free resistance quadrupole
+    //   Q_ij = sum_a rho_a (x_ai x_aj - delta_ij r_a^2/3).
+    //
+    // The relay-shear coefficient is geometric rather than imported:
+    //   <|TT_n(S)|^2>_sphere / |S|^2 = 2/5,
+    //   quadratic work contributes 1/2,
+    //   so the angular flux weight is (1/2)(2/5) = 1/5.
+    // A circular two-seat orbit gives <Q'''_ij Q'''_ij> = 32 eta^2
+    // in units of rho_tot^2 a^4 omega^6.  Orbital-resistance loss then gives
+    //   dP_b/dt = -6 pi (1/5)(32) eta z_orb^(5/2) F(e).
+    // The GOM06 direct instrument independently obtains 1/5 and 32 by angular
+    // and orbital integration, verifies the eccentric enhancement by the same
+    // solver, and passes B1913+16 plus J0737-3039A without G, M, GM or aliases.
+    //
+    // provenance_status:     SDT-derived
+    // correspondence_status: independently tested on two timed binaries
+    // input_dependency:      P_b, e, periastron timing, Einstein delay
+    // class:                 C
+    // circularity_assertion: passes delete-test — dP_b/dt enters comparison only
+    // risk_flag:             periastron and clock-depth relations consume B10/GOM22
+    namespace binary_radiation {
+        inline constexpr double sphere_tt_ratio = 2.0 / 5.0;
+        inline constexpr double quadratic_work_fraction = 1.0 / 2.0;
+        inline constexpr double angular_flux_weight =
+            quadratic_work_fraction * sphere_tt_ratio;       // 1/5
+        inline constexpr double circular_quadrupole_norm = 32.0;
+
+        /// Orbital depth z_orb = koppa_total/a from anomalous periastron motion.
+        [[nodiscard]] constexpr auto depth_from_periastron_timing(
+            double orbital_period_s,
+            double eccentricity,
+            double periastron_advance_deg_per_year
+        ) noexcept -> double {
+            const double seconds_per_year = 365.25 * 86400.0;
+            const double advance_per_orbit =
+                periastron_advance_deg_per_year
+                * std::numbers::pi / 180.0
+                * orbital_period_s / seconds_per_year;
+            return advance_per_orbit
+                 * (1.0 - eccentricity * eccentricity)
+                 / (6.0 * std::numbers::pi);
+        }
+
+        /// Companion share f of total phase resistance from the Einstein-delay
+        /// amplitude: gamma*n/(e*z) = f(1+f), with n=2pi/P_b.
+        [[nodiscard]] inline auto companion_resistance_fraction(
+            double orbital_period_s,
+            double eccentricity,
+            double orbital_depth,
+            double einstein_delay_s
+        ) noexcept -> double {
+            const double mean_motion =
+                2.0 * std::numbers::pi / orbital_period_s;
+            const double timing_ratio =
+                einstein_delay_s * mean_motion
+                / (eccentricity * orbital_depth);
+            return 0.5 * (
+                std::sqrt(1.0 + 4.0 * timing_ratio) - 1.0
+            );
+        }
+
+        /// Symmetric reduced-resistance ratio eta=f(1-f).
+        [[nodiscard]] constexpr auto symmetric_resistance_ratio(
+            double companion_fraction
+        ) noexcept -> double {
+            return companion_fraction * (1.0 - companion_fraction);
+        }
+
+        /// Exact orbit average recovered by the GOM06 resistance-quadrupole
+        /// integration; F(0)=1.
+        [[nodiscard]] inline auto eccentricity_enhancement(
+            double eccentricity
+        ) noexcept -> double {
+            const double e2 = eccentricity * eccentricity;
+            const double numerator =
+                1.0 + (73.0 / 24.0) * e2 + (37.0 / 96.0) * e2 * e2;
+            return numerator / std::pow(1.0 - e2, 3.5);
+        }
+
+        /// Binary period loss [s/s] from timing-derived depth and resistance
+        /// ratio.  The factor 6pi follows from E_orb proportional to -1/a and
+        /// P_b proportional to a^(3/2); all remaining factors are integrated
+        /// resistance geometry.
+        [[nodiscard]] inline auto period_decay(
+            double orbital_depth,
+            double eta,
+            double eccentricity
+        ) noexcept -> double {
+            return -6.0 * std::numbers::pi
+                 * angular_flux_weight
+                 * circular_quadrupole_norm
+                 * eta
+                 * std::pow(orbital_depth, 2.5)
+                 * eccentricity_enhancement(eccentricity);
+        }
+
+        /// Complete target-independent timing path.  The observed period decay
+        /// is deliberately absent from the function signature.
+        [[nodiscard]] inline auto period_decay_from_timing(
+            double orbital_period_s,
+            double eccentricity,
+            double periastron_advance_deg_per_year,
+            double einstein_delay_s
+        ) noexcept -> double {
+            const double depth = depth_from_periastron_timing(
+                orbital_period_s,
+                eccentricity,
+                periastron_advance_deg_per_year
+            );
+            const double fraction = companion_resistance_fraction(
+                orbital_period_s,
+                eccentricity,
+                depth,
+                einstein_delay_s
+            );
+            return period_decay(
+                depth,
+                symmetric_resistance_ratio(fraction),
+                eccentricity
+            );
+        }
+    }
 
     // ─── GOM06 — gravitational-wave chirp as a LENGTH (Gate G2, PASS) ────
     //  (GW mechanism investigation; renumbered FLM06→GOM06, as FLM06 = spation
@@ -795,8 +1501,8 @@ namespace bridge {
     // circularity_assertion: this is the koppa-bridge identity GM≡c²ϟ applied
     //                        to GR's f_isco — an ALGEBRAIC IDENTITY (disclosed),
     //                        its content conceptual: the chirp scale is a length
-    // risk_flag:             inspiral FORM df/dt ∝ f^{11/3} ϟ_c^{5/3} is SDT's, but
-    //                        the 96/5 radiation coefficient is CONVERGENCE-PENDING
+    // risk_flag:             the former 96/5 debt is cleared by the GOM06/B09
+    //                        resistance-quadrupole angular and orbit integrals above
 
     /// ISCO radius from the binary's combined koppa: r_isco = 6 ϟ_tot  [m]
     [[nodiscard]] constexpr auto r_isco_from_koppa(double koppa_tot) noexcept -> double {
@@ -856,6 +1562,459 @@ namespace atomic {
         return a_0 * static_cast<double>(n * n) / static_cast<double>(Z);
     }
 
+    // ─── APS14 — Multi-electron dodecardinal resistance closure ─────────
+    // T5–T7 / FLM15: the polar dyad remains fixed; added n=2 p lanes occupy
+    // the six-ring in three 120-degree lanes followed by their antipodes.
+    // Pair prices are exact geometry:
+    //   s dyad       8/7 = V_lock/(pi b^3)
+    //   1s–2s/p      7/8 = unlike-n relative phase (one shared n^3 period)
+    //   2s–2p        pi/3 (60-degree glancing arc/chord)
+    //   p 60 deg     1
+    //   p 120 deg    (6/7) counterphase_path/chord + 1/14
+    //   p 180 deg    (1/7)(1/2) = 1/14
+    // The state is the minimum Law-IV resistance in independent shell radii.
+    // No measured ionisation energy or element-specific screening enters.
+    namespace dodecardinal {
+        inline constexpr double lock_fraction = 6.0 / 7.0;
+        inline constexpr double wake_fraction = 1.0 / 7.0;
+        inline constexpr double coincident_synchrony = 1.0 / 2.0;
+        inline constexpr double s_dyad_resistance = 8.0 / 7.0;
+        inline constexpr double sp_resistance = std::numbers::pi / 3.0;
+        inline constexpr double p60_resistance = 1.0;
+        inline constexpr double p180_resistance =
+            wake_fraction * coincident_synchrony;
+
+        [[nodiscard]] inline auto complete_elliptic_k_parameter(
+            double parameter
+        ) noexcept -> double {
+            double a = 1.0;
+            double b = std::sqrt(1.0 - parameter);
+            for (int iteration = 0; iteration < 16; ++iteration) {
+                const double next_a = 0.5 * (a + b);
+                const double next_b = std::sqrt(a * b);
+                a = next_a;
+                b = next_b;
+            }
+            return std::numbers::pi / (2.0 * a);
+        }
+
+        [[nodiscard]] inline auto counterphase_to_chord(
+            double angle
+        ) noexcept -> double {
+            const double cosine = std::cos(angle);
+            const double parameter = (1.0 - cosine) / 2.0;
+            const double path_inverse =
+                complete_elliptic_k_parameter(parameter)
+                / std::numbers::pi;
+            const double chord_inverse =
+                1.0 / std::sqrt(2.0 - 2.0 * cosine);
+            return path_inverse / chord_inverse;
+        }
+
+        [[nodiscard]] inline auto p120_resistance() noexcept -> double {
+            return lock_fraction * counterphase_to_chord(
+                2.0 * std::numbers::pi / 3.0
+            ) + p180_resistance;
+        }
+
+        struct Seat {
+            int n;
+            int group;
+            std::array<double, 3> direction;
+        };
+
+        struct State {
+            double energy_ry;
+            double energy_eV;
+            std::array<double, 3> radii_a0;
+            double force_residual;
+            int group_count;
+            bool converged;
+        };
+
+        [[nodiscard]] inline auto make_seats(
+            int electrons, std::array<Seat, 10>& seats
+        ) noexcept -> int {
+            if (electrons <= 0) {
+                return 0;
+            }
+            const int inner_count = std::min(2, electrons);
+            for (int index = 0; index < inner_count; ++index) {
+                seats[index] = {
+                    1,
+                    0,
+                    {0.0, 0.0, index == 0 ? 1.0 : -1.0}
+                };
+            }
+            static constexpr int ring_order[6] = {0, 2, 4, 3, 5, 1};
+            const int outer_count = std::max(0, electrons - 2);
+            for (int index = 0; index < outer_count; ++index) {
+                if (index < 2) {
+                    seats[inner_count + index] = {
+                        2,
+                        1,
+                        {0.0, 0.0, index == 0 ? 1.0 : -1.0}
+                    };
+                } else {
+                    const int ring_index = ring_order[index - 2];
+                    const double angle = std::numbers::pi / 6.0
+                        + static_cast<double>(ring_index)
+                        * std::numbers::pi / 3.0;
+                    seats[inner_count + index] = {
+                        2,
+                        2,
+                        {std::cos(angle), std::sin(angle), 0.0}
+                    };
+                }
+            }
+            return inner_count + outer_count;
+        }
+
+        [[nodiscard]] inline auto direction_cosine(
+            const Seat& first, const Seat& second
+        ) noexcept -> double {
+            return first.direction[0] * second.direction[0]
+                 + first.direction[1] * second.direction[1]
+                 + first.direction[2] * second.direction[2];
+        }
+
+        [[nodiscard]] inline auto pair_resistance(
+            const Seat& first, const Seat& second
+        ) noexcept -> double {
+            if (first.n != second.n) {
+                return 7.0 / 8.0;
+            }
+            const bool same_group = first.group == second.group;
+            const double cosine = direction_cosine(first, second);
+            if (same_group && (first.group == 0 || first.group == 1)) {
+                return s_dyad_resistance;
+            }
+            if (same_group && first.group == 2 && cosine < -1.0 + 1.0e-12) {
+                return p180_resistance;
+            }
+            if (same_group && first.group == 2 && cosine < -0.5 + 1.0e-12) {
+                return p120_resistance();
+            }
+            if (same_group && first.group == 2) {
+                return p60_resistance;
+            }
+            if (!same_group) {
+                return sp_resistance;
+            }
+            return 1.0;
+        }
+
+        [[nodiscard]] inline auto group_count(int electrons) noexcept -> int {
+            if (electrons <= 0) return 0;
+            if (electrons <= 2) return 1;
+            if (electrons <= 4) return 2;
+            return 3;
+        }
+
+        [[nodiscard]] inline auto state_energy_ry(
+            int Z,
+            int electrons,
+            const std::array<double, 3>& log_radii
+        ) noexcept -> double {
+            std::array<Seat, 10> seats{};
+            const int count = make_seats(electrons, seats);
+            std::array<double, 3> radii{};
+            for (int group = 0; group < group_count(electrons); ++group) {
+                radii[group] = std::exp(log_radii[group]);
+            }
+            double energy = 0.0;
+            for (int index = 0; index < count; ++index) {
+                const Seat& seat = seats[index];
+                const double radius = radii[seat.group];
+                energy += static_cast<double>(seat.n * seat.n)
+                    / (radius * radius)
+                    - 2.0 * static_cast<double>(Z) / radius;
+            }
+            for (int first_index = 0; first_index < count; ++first_index) {
+                const Seat& first = seats[first_index];
+                const double first_radius = radii[first.group];
+                for (
+                    int second_index = first_index + 1;
+                    second_index < count;
+                    ++second_index
+                ) {
+                    const Seat& second = seats[second_index];
+                    const double second_radius = radii[second.group];
+                    const double cosine = direction_cosine(first, second);
+                    const double distance_squared =
+                        first_radius * first_radius
+                        + second_radius * second_radius
+                        - 2.0 * first_radius * second_radius * cosine;
+                    if (distance_squared <= 1.0e-20) {
+                        return 1.0e100;
+                    }
+                    energy += 2.0 * pair_resistance(first, second)
+                        / std::sqrt(distance_squared);
+                }
+            }
+            return energy;
+        }
+
+        [[nodiscard]] inline auto state_gradient(
+            int Z,
+            int electrons,
+            const std::array<double, 3>& log_radii
+        ) noexcept -> std::array<double, 3> {
+            std::array<Seat, 10> seats{};
+            const int count = make_seats(electrons, seats);
+            const int groups = group_count(electrons);
+            std::array<double, 3> radii{};
+            std::array<double, 3> gradient{};
+            for (int group = 0; group < groups; ++group) {
+                radii[group] = std::exp(log_radii[group]);
+            }
+            for (int index = 0; index < count; ++index) {
+                const Seat& seat = seats[index];
+                const double radius = radii[seat.group];
+                gradient[seat.group] +=
+                    -2.0 * static_cast<double>(seat.n * seat.n)
+                        / (radius * radius)
+                    + 2.0 * static_cast<double>(Z) / radius;
+            }
+            for (int first_index = 0; first_index < count; ++first_index) {
+                const Seat& first = seats[first_index];
+                const double first_radius = radii[first.group];
+                for (
+                    int second_index = first_index + 1;
+                    second_index < count;
+                    ++second_index
+                ) {
+                    const Seat& second = seats[second_index];
+                    const double second_radius = radii[second.group];
+                    const double cosine = direction_cosine(first, second);
+                    const double distance_squared =
+                        first_radius * first_radius
+                        + second_radius * second_radius
+                        - 2.0 * first_radius * second_radius * cosine;
+                    if (distance_squared <= 1.0e-20) {
+                        gradient.fill(1.0e100);
+                        return gradient;
+                    }
+                    const double distance = std::sqrt(distance_squared);
+                    const double common =
+                        -2.0 * pair_resistance(first, second)
+                        / (distance * distance * distance);
+                    gradient[first.group] += common * first_radius
+                        * (first_radius - second_radius * cosine);
+                    gradient[second.group] += common * second_radius
+                        * (second_radius - first_radius * cosine);
+                }
+            }
+            return gradient;
+        }
+
+        [[nodiscard]] inline auto solve_linear(
+            std::array<std::array<double, 3>, 3> matrix,
+            std::array<double, 3> rhs,
+            int size,
+            std::array<double, 3>& solution
+        ) noexcept -> bool {
+            for (int column = 0; column < size; ++column) {
+                int pivot = column;
+                for (int row = column + 1; row < size; ++row) {
+                    if (
+                        std::abs(matrix[row][column])
+                        > std::abs(matrix[pivot][column])
+                    ) {
+                        pivot = row;
+                    }
+                }
+                if (std::abs(matrix[pivot][column]) < 1.0e-12) {
+                    return false;
+                }
+                if (pivot != column) {
+                    std::swap(matrix[pivot], matrix[column]);
+                    std::swap(rhs[pivot], rhs[column]);
+                }
+                for (int row = column + 1; row < size; ++row) {
+                    const double factor =
+                        matrix[row][column] / matrix[column][column];
+                    for (int entry = column; entry < size; ++entry) {
+                        matrix[row][entry] -=
+                            factor * matrix[column][entry];
+                    }
+                    rhs[row] -= factor * rhs[column];
+                }
+            }
+            for (int row = size - 1; row >= 0; --row) {
+                double value = rhs[row];
+                for (int column = row + 1; column < size; ++column) {
+                    value -= matrix[row][column] * solution[column];
+                }
+                solution[row] = value / matrix[row][row];
+            }
+            return true;
+        }
+
+        [[nodiscard]] inline auto solve_state(
+            int Z, int electrons
+        ) noexcept -> State {
+            if (electrons <= 0) {
+                return {0.0, 0.0, {}, 0.0, 0, true};
+            }
+            if (Z <= 0 || electrons > 10) {
+                return {0.0, 0.0, {}, 1.0e100, 0, false};
+            }
+            const int groups = group_count(electrons);
+            State best{
+                1.0e100,
+                1.0e100,
+                {},
+                1.0e100,
+                groups,
+                false
+            };
+            static constexpr double starts[4] = {0.75, 1.0, 1.5, 2.0};
+            constexpr double lower = -6.907755278982137;
+            constexpr double upper = 3.912023005428146;
+            constexpr double hessian_step = 1.0e-5;
+
+            for (double scale : starts) {
+                std::array<double, 3> position{};
+                position[0] = std::log(scale / static_cast<double>(Z));
+                if (groups > 1) {
+                    const double effective =
+                        std::max(0.5, static_cast<double>(Z) - 1.5);
+                    position[1] = std::log(scale * 4.0 / effective);
+                    position[2] = position[1];
+                }
+                double energy = state_energy_ry(Z, electrons, position);
+                for (int iteration = 0; iteration < 160; ++iteration) {
+                    const auto gradient =
+                        state_gradient(Z, electrons, position);
+                    double maximum_gradient = 0.0;
+                    for (int group = 0; group < groups; ++group) {
+                        maximum_gradient = std::max(
+                            maximum_gradient, std::abs(gradient[group])
+                        );
+                    }
+                    const double residual = maximum_gradient
+                        / std::max(1.0, std::abs(energy));
+                    if (residual < 1.0e-10) {
+                        break;
+                    }
+
+                    std::array<std::array<double, 3>, 3> hessian{};
+                    for (int column = 0; column < groups; ++column) {
+                        auto plus = position;
+                        auto minus = position;
+                        plus[column] += hessian_step;
+                        minus[column] -= hessian_step;
+                        const auto gradient_plus =
+                            state_gradient(Z, electrons, plus);
+                        const auto gradient_minus =
+                            state_gradient(Z, electrons, minus);
+                        for (int row = 0; row < groups; ++row) {
+                            hessian[row][column] =
+                                (gradient_plus[row] - gradient_minus[row])
+                                / (2.0 * hessian_step);
+                        }
+                    }
+                    for (int row = 0; row < groups; ++row) {
+                        for (int column = row + 1; column < groups; ++column) {
+                            const double average = 0.5
+                                * (hessian[row][column]
+                                   + hessian[column][row]);
+                            hessian[row][column] = average;
+                            hessian[column][row] = average;
+                        }
+                    }
+                    std::array<double, 3> rhs{};
+                    std::array<double, 3> step{};
+                    for (int group = 0; group < groups; ++group) {
+                        rhs[group] = -gradient[group];
+                    }
+                    bool solved = solve_linear(
+                        hessian, rhs, groups, step
+                    );
+                    double directional = 0.0;
+                    for (int group = 0; group < groups; ++group) {
+                        directional += gradient[group] * step[group];
+                    }
+                    if (!solved || directional >= 0.0) {
+                        double norm = 0.0;
+                        for (int group = 0; group < groups; ++group) {
+                            norm += gradient[group] * gradient[group];
+                        }
+                        norm = std::max(1.0, std::sqrt(norm));
+                        for (int group = 0; group < groups; ++group) {
+                            step[group] = -gradient[group] / norm;
+                        }
+                    }
+                    double maximum_step = 0.0;
+                    for (int group = 0; group < groups; ++group) {
+                        maximum_step = std::max(
+                            maximum_step, std::abs(step[group])
+                        );
+                    }
+                    if (maximum_step > 1.0) {
+                        for (int group = 0; group < groups; ++group) {
+                            step[group] /= maximum_step;
+                        }
+                    }
+
+                    bool accepted = false;
+                    double damping = 1.0;
+                    while (damping > 1.0e-12) {
+                        auto trial = position;
+                        for (int group = 0; group < groups; ++group) {
+                            trial[group] = std::clamp(
+                                position[group] + damping * step[group],
+                                lower,
+                                upper
+                            );
+                        }
+                        const double trial_energy =
+                            state_energy_ry(Z, electrons, trial);
+                        if (trial_energy < energy) {
+                            position = trial;
+                            energy = trial_energy;
+                            accepted = true;
+                            break;
+                        }
+                        damping *= 0.5;
+                    }
+                    if (!accepted) {
+                        break;
+                    }
+                }
+
+                const auto gradient =
+                    state_gradient(Z, electrons, position);
+                double maximum_gradient = 0.0;
+                for (int group = 0; group < groups; ++group) {
+                    maximum_gradient = std::max(
+                        maximum_gradient, std::abs(gradient[group])
+                    );
+                }
+                const double residual = maximum_gradient
+                    / std::max(1.0, std::abs(energy));
+                if (energy < best.energy_ry) {
+                    best.energy_ry = energy;
+                    best.energy_eV = energy * Ry_eV;
+                    best.force_residual = residual;
+                    best.group_count = groups;
+                    best.converged = residual < 1.0e-8;
+                    for (int group = 0; group < groups; ++group) {
+                        best.radii_a0[group] = std::exp(position[group]);
+                    }
+                }
+            }
+            return best;
+        }
+
+        [[nodiscard]] inline auto first_ionisation_eV(int Z) noexcept -> double {
+            const State neutral = solve_state(Z, Z);
+            const State ion = solve_state(Z, Z - 1);
+            return ion.energy_eV - neutral.energy_eV;
+        }
+    }
+
     // ─── APS01 — Emissions: the velocity-state chain (RESOLVED) ──────────────
     //  The atomic emission spectrum follows from ONE rotation field, with no
     //  wavefunction and no fit. v(r)=cα√(a₀/r) is the circulation of the
@@ -901,6 +2060,17 @@ namespace atomic {
             * (1.0 / static_cast<double>(n_low  * n_low)
              - 1.0 / static_cast<double>(n_high * n_high));
         return 1.0 / (Rn * inv);
+    }
+
+    /// Finite-nucleus bound-level energy [eV]: E_n = −Ry (μ/m_e) Z² / n²,
+    /// μ/m_e = reduced_mass_factor(m_nuc).  Added 2026-10-16: the infinite-nucleus
+    /// rydberg_energy_eV overstates the hydrogen binding by m_e/m_p = 0.0545 %
+    /// (B01 residual 0.0536 % → 0.0008 %).  Ry·(μ/m_e) is the measured R_H hc.
+    [[nodiscard]] constexpr auto level_energy_eV(
+        int Z, int n, double m_nuc_kg
+    ) noexcept -> double {
+        return -Ry_eV * reduced_mass_factor(m_nuc_kg)
+             * static_cast<double>(Z * Z) / static_cast<double>(n * n);
     }
 
     /// Outer-electron launch velocity from the first ionisation energy:
@@ -955,6 +2125,49 @@ namespace nuclear {
     /// not a prediction of nuclear_boundary_radius(4).
     inline constexpr double R_He_contact_diameter = 2.0 * R_p;
 
+    // ── CONTACT RULE — three slots (Harvey 2026-10-14; NSEQ16 / NSEQ18 / NSEQ19) ──
+    /// Every proton has three neutron slots and every neutron three proton slots. A contact
+    /// joins an unlike pair at centre distance 2R_p; like pairs never touch; no unit holds more
+    /// than three contacts. The rule fixes a CAPACITY, not a count: the number of contacts a
+    /// nucleus fills is set by geometry. (The live sequencer's E = A tree-plus-ring graphs,
+    /// and degrees of 4 to 7 in A >= 16, were construction defects against this rule.)
+    /// provenance_status:     Operator-stated construction rule (2026-10-14)
+    /// correspondence_status: none claimed; geometry only
+    /// evidence:              Investigations/05_Nuclear_Physics/NSEQ19_Contact_Closure_Stacker/
+    inline constexpr int contact_slots = 3;
+
+    /// Largest contact count of any bipartite p–n graph on Z protons and N neutrons whose
+    /// units each hold at most contact_slots contacts.
+    [[nodiscard]] constexpr auto contact_capacity(int Z, int N) noexcept -> int {
+        return contact_slots * (Z < N ? Z : N);
+    }
+
+    /// Free slots left on a rigid module once its internal contacts are made: free_n_slots are
+    /// neutron slots still open on its protons, free_p_slots proton slots open on its neutrons.
+    struct ModuleSlots { int protons; int neutrons; int contacts; int free_n_slots; int free_p_slots; };
+    [[nodiscard]] constexpr auto module_slots(int protons, int neutrons, int internal_contacts) noexcept -> ModuleSlots {
+        return {protons, neutrons, internal_contacts,
+                contact_slots * protons - internal_contacts,
+                contact_slots * neutrons - internal_contacts};
+    }
+    inline constexpr ModuleSlots deuteron_slots = module_slots(1, 1, 1);  // p–n
+    inline constexpr ModuleSlots triton_slots   = module_slots(1, 2, 2);  // n–p–n
+    inline constexpr ModuleSlots alpha_slots    = module_slots(2, 2, 4);  // p–n–p–n ring
+    static_assert(deuteron_slots.free_n_slots == 2 && deuteron_slots.free_p_slots == 2,
+                  "deuteron: two neutron slots and two proton slots remain");
+    static_assert(triton_slots.free_n_slots == 1 && triton_slots.free_p_slots == 4,
+                  "triton: one neutron slot and four proton slots remain");
+    static_assert(alpha_slots.free_n_slots == 2 && alpha_slots.free_p_slots == 2,
+                  "alpha ring: two neutron slots and two proton slots remain");
+
+    /// A unit with this many unlike neighbours at contact distance breaks the slot cap.
+    [[nodiscard]] constexpr auto kissing_exceeds_cap(int neighbours) noexcept -> bool {
+        return neighbours > contact_slots;
+    }
+    /// A twelve-around-one icosahedral shell has 12 kissing neighbours on its central unit
+    /// (12 / 3 = 4 times the cap): an equal-sphere D12 shell cannot be a contact shell.
+    static_assert(kissing_exceeds_cap(12), "12-around-1 kissing shell exceeds the slot cap");
+
     // ── SHELL SCHEDULE — closure tiers and triton shells ────────────────────
     /// Canon change (2026-07-30, James Christopher Tyndall-authorized: "incorporate this structural
     /// setup into every part of the engine that is relevant").
@@ -969,6 +2182,13 @@ namespace nuclear {
     /// Geometry (NSEQ05): T8 = stella/dual-tetra; post-T8 D12 = cuboct (T8 edge
     /// midpoints, 3+6+3); T14 = cuboct face normals (8△+6□) — not adjacent to
     /// that D12 (T10 intervenes). Opening triton valence radius > closing.
+    /// Triton-shell rule (Harvey 2026-10-14): opening a triton shell expands the structure;
+    /// closing it returns to the pre-opening size or tighter. NSEQ19 (hard spheres, three-slot
+    /// rule, contact-only collapse) reproduces the OPENING (rms radius +0.122 R_p for T8, 13.6
+    /// sigma; +0.047 for T10, 5.6 sigma) and NOT the closing: the r0-type ratio rises
+    /// +3.8 mfm per triton where the corpus falls −4 to −11. PENDING: closure tightening needs a
+    /// contact-driven attraction or non-rigid modules. The website mirror's tritonOpeningScale
+    /// 1.05 and tritonClosingScale 0.95 have no origin in this header (unsourced placeholders).
     /// Every closure ("magic number") is a completed seat tier on which the next
     /// tier rests. Tritons enter load-bearing masonry where the ledger
     /// (n_t = N − Z) first forces them (fourth closure / T8 → N=28).
@@ -987,7 +2207,14 @@ namespace nuclear {
     ///                        link remainder R(n) = E = n(n+1). READ (open):
     ///                        the descent onset n = 3 — why the ledger first
     ///                        forces tritons at the fourth tier (field-cost
-    ///                        pricing, residual NP33 debt); D42 contact topology
+    ///                        pricing, residual NP33 debt; the onset is selected
+    ///                        in code by triton_descent_onset = q−1, q = trefoil
+    ///                        lock coordination, static-asserted below — the
+    ///                        pricing rule itself stays open; a second route,
+    ///                        F(n) > K_3 = 12 ⇔ n ≥ 3, agrees arithmetically but
+    ///                        its premise — tier members contacting one core — is
+    ///                        not established, so it is a candidate, not a
+    ///                        confirmation; 2026-10-16); D42 contact topology
     ///                        vs 3V−6 (NSEQ05 OPEN debt)
     /// correspondence_status: sequence-exact (2,8,20,28,50,82,126); counting
     ///                        convergent with the shell model — the origin differs
@@ -1062,6 +2289,26 @@ namespace nuclear {
     [[nodiscard]] constexpr auto triton_shell_capacity(int n)    noexcept -> int { return 2 * (n + 1); }
     [[nodiscard]] constexpr auto surface_remainder(int n)        noexcept -> int { return n * (n + 1); }
 
+    /// NP33 synchrony-pricing closure. Tier n exposes n+1 radial contacts;
+    /// the FLM07 tetrahedral lock requires q=4. Missing contacts cost one
+    /// common engaged-resistance unit; completing the graph saves one unit.
+    inline constexpr int triton_lock_contacts =
+        lock_geometry::trefoil_lock_coordination;
+    [[nodiscard]] constexpr auto triton_delta_resistance_units(
+        int n
+    ) noexcept -> int {
+        const int contacts = n + 1;
+        return contacts < triton_lock_contacts
+            ? triton_lock_contacts - contacts
+            : -(contacts - triton_lock_contacts + 1);
+    }
+    inline constexpr int triton_descent_onset =
+        triton_lock_contacts - 1;
+    static_assert(triton_delta_resistance_units(2) > 0
+               && triton_delta_resistance_units(3) < 0
+               && triton_descent_onset == 3,
+                  "NP33 tetrahedral synchrony must select the n=3 onset");
+
     // The read arrays above are now bound to the closed forms — the canon
     // cannot compile with capacities that disagree with the derivation:
     static_assert(deuteron_tiers[0] == tier_capacity(1)
@@ -1109,12 +2356,12 @@ namespace coulomb_identity {
 
     /// k_e × e² — the physically load-bearing coupling product
     /// Derived: k_e e² = αℏc
-    // provenance_status:     unresolved
+    // provenance_status:     SDT-first (bridge definition)
     // correspondence_status: known-match
-    // input_dependency:      definitional-identity  // α ≡ k_e e²/(ℏ c): this line is a tautology
-    // class:                 F
-    // circularity_assertion: FAILS delete-test — vanishes; supply an SDT path NOT using α's definition
-    // risk_flag:             relabel from "Derived (exact, no free parameters)" — it is an identity
+    // input_dependency:      unit bridge — α is the hydrogen koppa rung (PPT02/APS05); e is the SI bridge (EMC02)
+    // class:                 A   (label CONSTRUCTION — true by construction, outside the earned tally)
+    // circularity_assertion: by construction; carries no evidential weight and claims none
+    // risk_flag:             none — load-bearing bridge (gateway behavioural §1, IDENTITY → CONSTRUCTION)
     inline constexpr double k_e_e2 = alpha * hbar * c;
     // = 2.307e-28 J·m
 
@@ -1135,12 +2382,14 @@ namespace coulomb_identity {
 //    W = 3 (trefoil knot)       → proton / antiproton
 //    W = 0 (open winding)       → neutrino
 //
-//  W+1 RADIUS CONJECTURE:
-//    R_wake = (W + 1) × ℏ / (m c)
-//    For W = 3: R_p = 4ℏ/(m_p c) = 0.84124 fm (0.02% vs muonic-H)
+//  FLM07 TREFOIL BOUNDARY:
+//    the Law-IV minimum-engaged-resistance test selects the tetrahedral
+//    close-packed thread (coordination 4) over the octahedral control
+//    before radius comparison. Four action relays give
+//    R_p = 4ℏ/(m_p c) = 0.84124 fm (0.02% vs muonic-H), and 4=W+1.
 //
 //  FALSIFICATION: if |R_p_measured − 4ℏ/(m_p c)| > n σ_combined,
-//  the W+1 conjecture is false (branch test, not full-SDT kill).
+//  the FLM07 branch is false.
 // ═══════════════════════════════════════════════════════════════════════
 
 namespace law_VI {
@@ -1165,15 +2414,28 @@ namespace winding {
     /// Electron winding number (simple torus)
     inline constexpr int W_electron = 1;
 
-    /// W+1 predicted proton boundary radius: R_p = (W+1) ℏ / (m_p c)
+    /// Exact close-packed void geometry and common-kernel resistance prices.
+    inline constexpr double tetrahedral_void_radius_ratio =
+        lock_geometry::tetrahedral_void_radius_ratio;
+    inline constexpr double octahedral_void_radius_ratio =
+        lock_geometry::octahedral_void_radius_ratio;
+    inline constexpr double tetrahedral_resistance_price =
+        lock_geometry::tetrahedral_resistance_price;
+    inline constexpr double octahedral_resistance_price =
+        lock_geometry::octahedral_resistance_price;
+    inline constexpr int proton_lock_coordination =
+        lock_geometry::trefoil_lock_coordination;
+    static_assert(proton_lock_coordination == W_proton + 1);
+
+    /// FLM07 predicted proton boundary:
+    /// R_p = q_lock ℏ/(m_p c), with q_lock selected before comparison.
     // provenance_status:     SDT-derived
     // correspondence_status: known-match            // 0.02% vs muonic-H proton radius
-    // input_dependency:      primitive-derivation basis    // hbar, m_p, c + winding W=3
-    // class:                 C-flagged
-    // circularity_assertion: passes delete-test given the W+1 rule (measured R_p not an input)
-    // risk_flag:             W+1 rule conjectural — not yet proven from trefoil geometry
-    inline constexpr double R_p_predicted = static_cast<double>(W_proton + 1)
-                                          * hbar / (m_p * c);
+    // input_dependency:      mass/action seat + FLM07 close-packed geometry
+    // class:                 C
+    // circularity_assertion: measured R_p and W+1 target absent from selection
+    // risk_flag:             conditional on Law-IV minimum-resistance path
+    inline constexpr double R_p_predicted = law_III::R_p_lock;
     // = 8.4124e-16 m = 0.84124 fm
 
     /// R_p residual: ΔR_p = R_p_measured − R_p_predicted
@@ -1185,18 +2447,18 @@ namespace winding {
 
     /// Effective winding number inferred from measurement:
     /// W_eff = R_p m_p c / ℏ − 1
-    /// Conjecture predicts W_eff = 3 (integer)
+    /// FLM07 branch predicts W_eff = 3 (integer)
     inline constexpr double W_eff = R_p * m_p * c / hbar - 1.0;
     // ≈ 3.0008
 
     /// Wake-to-quantum ratio: g(W) = R_wake / ƛ_C
     /// Electron: g(1) = α = 1/137
     /// Proton:   g(3) = 4
-    // provenance_status:     unresolved
+    // provenance_status:     SDT-first (definition, electron row)
     // correspondence_status: known-match
     // input_dependency:      definitional-identity  // r_e ≡ α ℏ/(m_e c) ⟹ g_electron ≡ α identically
-    // class:                 F
-    // circularity_assertion: FAILS delete-test — algebraic identity, not a measurement of α
+    // class:                 A   (label CONSTRUCTION — true by construction, outside the earned tally)
+    // circularity_assertion: by construction — not a measurement of α, and claims none
     // risk_flag:             g(1)=α is definitional; the non-trivial claim is g(3)=4 (proton)
     inline constexpr double g_electron = r_e * m_e * c / hbar;
     // = alpha (exact)
@@ -1444,14 +2706,13 @@ namespace mass_ratio {
 //  spherical-harmonic ℓ quantum numbers. The native content is the
 //  selection rule m₃ = 3k (C₃ periodicity) and the r⁻¹/r⁻³/r⁻⁴ power laws.
 //
-//  CAVEATS — do not over-read (this competes with a CALIBRATED benchmark):
+//  CAVEATS — do not over-read:
 //   • "multipole / quadrupole / Legendre Pℓ" is borrowed MATHEMATICAL
 //     language; only the C₃ periodicity and the power laws are native.
-//   • The Lamb-shift VALUE rests on a quadrupole amplitude (~α·10⁻²) whose
-//     numerical verification is PENDING a lattice wake solver (APS04 Phase 2).
-//   • B04 keeps its CALIBRATED k_Lamb=12.7227; this supersedes the refuted
-//     "dyad-first" candidate (2026-06-08) but is a NATIVE CANDIDATE, not yet
-//     a benchmark replacement.
+//   • APS14 now distinguishes the fixed polar dyad from the six-ring in
+//     multi-electron pair resistance. The isolated center's polar-to-ring
+//     pressure-work amplitude is still owed, so B04 remains OBSERVED.
+//   • APS04's +0.761 MHz is a nuclear-geometry addend, not the bulk interval.
 // ───────────────────────────────────────────────────────────────────────
 namespace angular {
     using namespace measured;
@@ -1491,11 +2752,12 @@ namespace angular {
 //  OPEN PROBLEMS — current status
 // ═══════════════════════════════════════════════════════════════════════
 //
-//  1. R_p from lattice topology
-//     STATUS: CONJECTURED as R_p = 4ℏ/(m_p c) via W+1 rule (0.02%).
-//     Full derivation requires proving W+1 scaling from trefoil geometry.
-//     PPT09 classifies the (2,3) trefoil by Alexander Δ≠1. That topological
-//     classification does not prove the W+1 radius rule or radius stability.
+//  1. Discrete validation of the FLM07 proton boundary
+//     ANALYTIC ROUTE DERIVED: the minimum-engaged-resistance close-packed path
+//     selects tetrahedral coordination q=4 before radius comparison, and
+//     qℏ/(m_p c) agrees with the measured boundary to 0.02%. A discrete
+//     dynamical-lattice replication remains desirable; it is not used to
+//     inflate the earned analytic result.
 //
 //  2. Quantisation of stable vortex topologies
 //     OPEN. PPT09 classifies W=2 as an unknot, but its first-order energy is
@@ -1513,6 +2775,14 @@ namespace angular {
 //     torus seated at R_p. This certifies the geometric map, not an independent
 //     prediction of 1836. FLM15's J_3/J_1 = 2.647 excludes simple phase
 //     stiffness as a separate generator and does not alter this construction.
+//
+//  5. Atomic dodecardinal extension and absolute shelf splitting
+//     APS14 COMPUTES He–Ne first ionisation (median 1.48%, max 5.25%), helium
+//     total binding (1.22%), and 45 unused higher ionisations (median 1.62%,
+//     max 8.63%) from the fixed polar dyad, six-ring and FLM15 resistance
+//     kernel. Extension beyond Ne remains open. The same geometry distinguishes
+//     polar and ring lanes, but the isolated-center pressure-work amplitude
+//     required for an absolute Lamb interval remains open; B04 stays OBSERVED.
 //
 // ═══════════════════════════════════════════════════════════════════════
 
