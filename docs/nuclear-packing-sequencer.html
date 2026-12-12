@@ -221,7 +221,7 @@ canvas{display:block}
   <div class="sep"></div>
   <div class="row"><span class="l">unlisted / like contacts</span><span class="v" id="trRejected">—</span></div>
   <div class="row"><span class="l">interleave ledger</span><span class="v gold" id="trInterleave">—</span></div>
-  <div class="row"><span class="l">closure contraction</span><span class="v" id="valContraction">—</span></div>
+  <div class="row"><span class="l">shell state</span><span class="v" id="valContraction">—</span></div>
   <div class="sep"></div>
   <div class="row"><span class="l">wake work / measured</span><span class="v" id="valBinding">—</span></div>
   <div class="row"><span class="l">μ integral / far field</span><span class="v" id="valMagRoutes">—</span></div>
@@ -278,7 +278,7 @@ canvas{display:block}
     ν<input type="color" id="cNu" value="#86ffb0" aria-label="neutrino colour">
   </div>
   <div class="ctlGrp">
-    <label title="time-average torus shells"><input type="checkbox" id="tTorus" checked>torus</label>
+    <label title="time-average torus shells"><input type="checkbox" id="tTorus">envelope</label>
     <label title="NSEQ16: internal neutron Möbius director; legacy control: closed subunit tour"><input type="checkbox" id="tE" checked>e⁻ Möbius</label>
     <label title="ν — W→0 open winding through the neutron pole; never a closed circuit"><input type="checkbox" id="tNu">ν</label>
     <label title="Z fielded e⁻ on the atomic shell a₀ (drawn off-scale)"><input type="checkbox" id="tFielded">fielded e⁻</label>
@@ -385,16 +385,12 @@ const ISO = RAW.map(([sym,Z,A,abd,stable,be,spin])=>{
   return {sym,Z,A,abd,stable,be,spin,nd,nt,name:NAMES[Z]};
 }).filter(e=>(e.Z===1&&e.A<=3)||(e.Z===2&&e.A===3)||(e.nd>=0&&e.nt>=0&&e.be>0));
 </script>
-<script src="js/pack-nucleus.js"></script>
 <script src="js/nuclear-inputs.js"></script>
 <script src="js/traction-gear-engine.js"></script>
 
 <!-- ═══════════════ NSEQ16 CONTACT-CONSTRUCTION LEDGER ═══════════════ -->
 <script>
-const R_p = SDT_NUCLEAR_PACKING.R_p; // fm — shared packer constant
-
-// NSEQ18 routes every listed isotope through the universal interstitial
-// contact construction. NSEQ05 remains loaded only as a frozen comparison.
+const R_p = SDT_NUCLEAR_INPUTS.protonRadiusFm;
 
 /* ---- number of subunits, for the sequencer ---- */
 function subunitCount(iso){
@@ -431,7 +427,7 @@ window.__SDT_LOCAL_MOTION_CONTROL__ = true;
 // ---------- state ----------
 const state = {
   iso: ISO.find(e=>e.sym==='H'&&e.A===1) || ISO[0],
-  dnn: SDT_NUCLEAR_PACKING.defaultBondFm, coul:0.30, coulOn:false,
+  dnn: 2*R_p, coul:0.30, coulOn:false,
   lightAz: -38, bright: 2.4,
   reveal: 0,            // subunits shown; set to full on select
   playing:false, chirpAudio:false, chirp:[],
@@ -439,7 +435,7 @@ const state = {
   spinRate:1.8, h1DisplayHz:0.18,
   knotA:1.0, torA:0.34,                          // transparency: knots, spun-torus shells
   colP:'#ff2626', colN:'#2f6bff', colE:'#7fe7ff', colNu:'#86ffb0',// colour controls
-  showTorus:true, showE:true,                    // visibility controls
+  showTorus:false, showE:true,                    // visibility controls
   showNu:false, showFielded:false,               // ν throughpole (off: not the e⁻ tour) · Z fielded e (a0 off-scale)
   nuc: [], nucShown: []
 };
@@ -461,52 +457,30 @@ const BRAID_CONTROL=window.SDT_TRACTION_GEAR.selfTest().braid;
 function contactPresetFor(iso){
   return CONTACT_PRESET[`${iso.Z}:${iso.A}`]||'NSEQ18';
 }
-function vectorUnit(a){
-  const length=Math.hypot(a[0],a[1],a[2])||1;
-  return [a[0]/length,a[1]/length,a[2]/length];
-}
-function vectorCross(a,b){
-  return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-}
-function rotorAxisFor(model,node){
-  if(node.group==='alpha') return [0,0,1];
-  const module=model.modules.find(item=>item.nodes.includes(node.id));
-  const internal=module&&module.internalAxis
-    ? vectorUnit(module.internalAxis)
-    : [1,0,0];
-  const radial=vectorUnit(node.pos);
-  let axis=vectorCross(internal,radial);
-  if(Math.hypot(...axis)<1e-9){
-    const reference=Math.abs(internal[2])<0.8?[0,0,1]:[0,1,0];
-    axis=vectorCross(internal,reference);
-  }
-  return vectorUnit(axis);
-}
 function adaptContactModel(model){
-  const contraction=model.contractionScale||1;
   const nuc=model.nodes.map(node=>({
     id:node.id,
-    pos:node.pos.map(value=>value*contraction),
+    pos:node.pos.slice(),
     type:node.type,
     group:node.group,
     sub:node.module,
     tier:node.tier||0,
     spin:node.spin,
-    axis:rotorAxisFor(model,node),
-    ringR:model.Rp*contraction
+    axis:model.poleAxis.slice(),
+    ringR:model.Rp
   }));
   nuc.version=model.version;
   nuc.classification=model.geometryStatus;
   nuc.contactGeometry=true;
   nuc.grammar=model.grammar;
-  nuc.bondD=2*model.Rp*contraction;
+  nuc.bondD=2*model.Rp;
   nuc.coulombSpread=0;
   nuc.contacts=model.contacts.map(edge=>[edge.a,edge.b]);
   nuc.contactKinds=model.contacts.map(edge=>edge.kind);
   nuc.alphaGear=model.contacts
     .filter(edge=>edge.kind==='alpha')
     .map(edge=>model.nodes[edge.a].pos.map(
-      (value,index)=>contraction*(value+model.nodes[edge.b].pos[index])/2
+      (value,index)=>(value+model.nodes[edge.b].pos[index])/2
     ));
   nuc.modules=model.modules;
   const canonicalUnits=model.canonicalNucleon&&model.canonicalNucleon.units;
@@ -578,7 +552,6 @@ function adaptContactModel(model){
   nuc.canonicalNucleon=model.canonicalNucleon;
   nuc.constructionTransition=model.constructionTransition;
   nuc.observableLedger=model.observableLedger;
-  nuc.contractionScale=contraction;
   return nuc;
 }
 
@@ -794,7 +767,7 @@ function updateAll(){
     const magnetic=values.magnetic;
     $('valContraction').textContent=
       `${model.fullTritonClosures} full T shell${model.fullTritonClosures===1?'':'s'} · `+
-      `${model.contractionScale.toFixed(3)}×`;
+      'raw centres';
     $('valBinding').textContent=
       `${binding.calculatedBindingMeV.toFixed(6)} / `+
       `${binding.measuredBindingMeV==null?'—':binding.measuredBindingMeV.toFixed(6)} MeV`;
@@ -810,7 +783,7 @@ function updateAll(){
     $('valFitPose').textContent='—';
     $('valFitBridge').textContent='—';
   }else{
-    $('valContraction').textContent='1.000×';
+    $('valContraction').textContent='raw centres';
     $('valBinding').textContent=iso.be?`— / ${iso.be.toFixed(6)} MeV`:'—';
     $('valMagRoutes').textContent='—';
     $('valMagTarget').textContent='—';
@@ -868,9 +841,7 @@ function updateAll(){
     $('structureSummary').textContent=
       'Constitutional alpha, deuteron, and triton units occupy registered parent interstices in the species-pure closure order.';
     $('structureDetail').textContent=
-      `NSEQ18 uses pole-first partial seating, exact p↔n contact rotation and Hydrogen-operation wakes. `+
-      `${model.fullTritonClosures||0} completed triton shells contract the structure to `+
-      `${(model.contractionScale||1).toFixed(3)}×; calculated and measured values remain separate in the datasheet.`;
+      `${model.fullTritonClosures||0} completed triton shells. Positions follow the contact solver. Rim alignment remains unverified.`;
   }
 }
 
@@ -1486,10 +1457,10 @@ function buildCanonicalComposite(){
     const surface=new THREE.Mesh(
       unitGeometry,
       new THREE.MeshStandardMaterial({
-        color:new THREE.Color(state.colP),
+        color:new THREE.Color(pose.type==='n'?state.colN:state.colP),
         roughness:0.3,
         metalness:0.42,
-        emissive:new THREE.Color(state.colP).multiplyScalar(0.22),
+        emissive:new THREE.Color(pose.type==='n'?state.colN:state.colP).multiplyScalar(0.22),
         emissiveIntensity:0.5,
         transparent:state.knotA<1,
         opacity:state.knotA,
@@ -1728,15 +1699,15 @@ function rebuild3D(){
     controls.update();
   }
   // Instanced boundary controls + cyclic braid rotors + spun-torus shells + electrons.
-  const renderRp=R_p*(state.nuc.contractionScale||1);
+  const renderRp=R_p;
   const boundMat=new THREE.MeshStandardMaterial({color:0x9fb0c8,roughness:0.5,metalness:0.1,transparent:true,opacity:0.10,depthWrite:false});
   const bound=new THREE.InstancedMesh(sphGeo,boundMat,N);
   const kA=state.knotA;
   const knotP=new THREE.MeshStandardMaterial({color:new THREE.Color(state.colP),roughness:0.34,metalness:0.38,
     emissive:new THREE.Color(state.colP).multiplyScalar(0.28),emissiveIntensity:0.45,vertexColors:true,
     transparent:kA<1,opacity:kA});
-  const knotN=new THREE.MeshStandardMaterial({color:new THREE.Color(state.colP),roughness:0.34,metalness:0.38,
-    emissive:new THREE.Color(state.colP).multiplyScalar(0.28),emissiveIntensity:0.45,vertexColors:true,
+  const knotN=new THREE.MeshStandardMaterial({color:new THREE.Color(state.colN),roughness:0.34,metalness:0.38,
+    emissive:new THREE.Color(state.colN).multiplyScalar(0.28),emissiveIntensity:0.45,vertexColors:true,
     transparent:kA<1,opacity:kA});
   const nP=shown.filter(n=>n.type==='p').length, nN=N-nP;
   const knotsP=new THREE.InstancedMesh(knotGeo,knotP,Math.max(1,nP));
@@ -1745,35 +1716,32 @@ function rebuild3D(){
   // Opacity scales with spin rate in animate().
   torMatP=new THREE.MeshStandardMaterial({color:new THREE.Color(state.colP),transparent:true,opacity:0,
     roughness:0.55,metalness:0.2,emissive:new THREE.Color(state.colP).multiplyScalar(0.2),depthWrite:false});
-  torMatN=new THREE.MeshStandardMaterial({color:new THREE.Color(state.colP),transparent:true,opacity:0,
-    roughness:0.55,metalness:0.2,emissive:new THREE.Color(state.colP).multiplyScalar(0.2),depthWrite:false});
+  torMatN=new THREE.MeshStandardMaterial({color:new THREE.Color(state.colN),transparent:true,opacity:0,
+    roughness:0.55,metalness:0.2,emissive:new THREE.Color(state.colN).multiplyScalar(0.2),depthWrite:false});
   // the spun time-average: a thin solid band AT the strand radius — the ring the
   // four twisting strands blur into at speed, never a fat flat disc
-  const torGeo=new THREE.TorusGeometry(0.86,0.13,12,64);
+  const h1=window.SDT_TRACTION_GEAR.h1Spec;
+  const torGeo=new THREE.TorusGeometry(h1.majorRadiusFraction,
+    h1.helixRadiusFraction+h1.strandRadiusFraction,12,64);
   const toriP=new THREE.InstancedMesh(torGeo,torMatP,Math.max(1,nP));
   const toriN=new THREE.InstancedMesh(torGeo,torMatN,Math.max(1,nN));
   const m=new THREE.Matrix4(), mT=new THREE.Matrix4(), q=new THREE.Quaternion(), s=new THREE.Vector3(renderRp*SCENE,renderRp*SCENE,renderRp*SCENE);
-  const kv=renderRp*SCENE*0.95; const sk=new THREE.Vector3(kv,kv,kv);   // rope extent ≈ boundary; interleaves with neighbours
-  // contact-rotation α: its ring IS the R_p boundary circle, so its knot spans the full
-  // R_p and its spun torus (geometry major radius 0.62) is rescaled so the ring reaches
-  // the gear points at the mixed-edge midpoints. If it doesn't make contact, it doesn't rotate.
-  const skA=new THREE.Vector3(renderRp*SCENE,renderRp*SCENE,renderRp*SCENE);
-  const tvA=renderRp*SCENE/0.62; const stA=new THREE.Vector3(tvA,tvA,tvA);
+  // h1Geo and its optional swept envelope are both in units of Rp.
+  const kv=renderRp*SCENE;
+
   const ZAX=new THREE.Vector3(0,0,1), ax=new THREE.Vector3();
   let ip=0,in_=0;
-  spinReg={P:{mesh:knotsP,tor:toriP,items:[]},N:{mesh:knotsN,tor:toriN,items:[]},scale:sk};
+  spinReg={P:{mesh:knotsP,tor:toriP,items:[]},N:{mesh:knotsN,tor:toriN,items:[]},scale:s};
   shown.forEach((n,i)=>{
     const p=new THREE.Vector3(n.pos[0]*SCENE,n.pos[1]*SCENE,n.pos[2]*SCENE);
     ax.set(n.axis[0],n.axis[1],n.axis[2]);
     q.setFromUnitVectors(ZAX,ax);                 // orient the braid-ring axis
-    const isA=n.group==='alpha';
-    const sKnot=isA?skA:sk;
-    m.compose(p,q,s); bound.setMatrixAt(i,m);      // boundary sphere (orientation irrelevant)
-    m.compose(p,q,sKnot);                          // cyclic quadruple-helix rotor
-    mT.compose(p,q,isA?stA:sk);                    // spun torus (α ring reaches the gear contacts)
+
+    m.compose(p,q,s); bound.setMatrixAt(i,m);
+    mT.compose(p,q,s);
     // complementary rotations (James Christopher Tyndall): proton spins +, neutron spins − about its own axis
     const reg = n.type==='p' ? spinReg.P : spinReg.N;
-    reg.items.push({pos:p.clone(), quat:q.clone(), scale:sKnot, sense:n.type==='p'?+1:-1, slot:(n.type==='p'?ip:in_), tier:n.tier||0});
+    reg.items.push({pos:p.clone(), quat:q.clone(), scale:s, sense:n.type==='p'?+1:-1, slot:(n.type==='p'?ip:in_), tier:n.tier||0});
     if(n.type==='p'){ knotsP.setMatrixAt(ip,m); toriP.setMatrixAt(ip,mT); ip++; }
     else            { knotsN.setMatrixAt(in_,m); toriN.setMatrixAt(in_,mT); in_++; }
   });
@@ -1783,8 +1751,7 @@ function rebuild3D(){
   // ---- EXPLICIT BIPARTITE MESH: declared p↔n links only. The readout audits
   // link parity; it does not infer contact energy from the rendered distance. ----
   {
-    // the EXPLICIT engineered contact list (nuc.contacts, by id) — centre distance is
-    // not the criterion: the α rings sit close but never touch their own kind.
+    // These edges encode centre contacts. Rim alignment is checked separately.
     const full=state.nuc, pts=[]; let nC=0, like=0;
     if(full&&full.contacts){
       const vis=new Set(shown.map(n=>n.id));
@@ -1810,8 +1777,8 @@ function rebuild3D(){
     }
     meshStats={contacts:nC,like};
     const el=document.getElementById('meshStat');
-    const route=state.nuc.tractionModel?'NSEQ16 contact candidate':'NSEQ05 legacy control';
-    if(el) el.textContent = nC ? `${route} · ${nC} p↔n links · like-like ${like} · bipartite ${like?'no':'yes'}`
+    const route=state.nuc.tractionModel.version;
+    if(el) el.textContent = nC ? `${route} · ${nC} p↔n links · like-like ${like} · full model off-plane ${state.nuc.tractionModel.metrics.outOfPlaneContacts}`
                                : 'mesh —';
   }
   if(state.showWake&&state.nuc.tractionModel&&state.nuc.observableLedger){

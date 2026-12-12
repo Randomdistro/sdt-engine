@@ -9,7 +9,7 @@
 | Which modules fit the inventory? | NSEQ20, engine alpha grammar | Exact count within the alpha domain |
 | Can a lower seat carry a triton? | NSEQ18 §11, oxygen-18 variant | 13 of 15 pairs build, all six seats represented |
 | Can an added proton preserve the old contacts? | NSEQ20 graph test | Local candidates exist. Fresh builds disagree with the strict one-edge update. |
-| Does a completed triton shell contract? | NSEQ19, G2 | Rigid contact model misses the registered closing effect. The live scale is assigned. |
+| Does a completed triton shell contract? | NSEQ19, G2 | Rigid contact model misses the registered closing effect. No shell scale is applied. |
 | Does a fragment curve locate a shell? | NP42 correction and round 7 | Equal-Z/A inference withdrawn. Held-out result inconclusive. |
 
 The ±1 neighbourhood in NSEQ18 §10 selects comparison rows. The NP42 tolerance applies to a fitted break. Neither supplies a nuclear seat rule. The dated models below remain available for replication. Exclusions apply only to the indicated observable, construction and settings.
@@ -58,7 +58,7 @@ under closed-flow and no-n–n-contact constraints. Binding and magnetic targets
 are `CALIBRATED(8/9)`; H-2 also fits the observed electric quadrupole.
 Spin/parity remains `PENDING`.
 
-`NSEQ18_Universal_Interstitial_Sequencer/` assigns modules to a supplied schedule and checks contact geometry. The displayed contraction uses two unsourced scales, 1.05 and 0.95. Independent closure tightening remains open. See the [NSEQ19 run record](NSEQ19_Contact_Closure_Stacker/NSEQ19_RESULTS_2026-10-16.md) for separate constrained and relaxed placement counts. Binding and magnetic predictions remain open.
+`NSEQ18_Universal_Interstitial_Sequencer/` assigns modules to a supplied schedule and checks contact geometry. The display uses the solver centres directly. Independent closure tightening remains open. See the [NSEQ19 run record](NSEQ19_Contact_Closure_Stacker/NSEQ19_RESULTS_2026-10-16.md) for separate constrained and relaxed placement counts. Binding and magnetic predictions remain open.
 
 ## Data
 

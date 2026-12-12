@@ -24,7 +24,7 @@ A triton contains two neutron centres and one proton. The proposed second proton
 ## Why the earlier path disappeared
 
 * [Family benchmark](../../../Benchmarks/nuclear_grammar.cpp), Part 2, previously skipped every ΔA outside 2 and 3 at ΔZ = 1. The corrected table adds 33 proton edges with explicit count checks. Earlier D and T rows remain available. The embedded abundance table differs from the NUBASE census.
-* [Web sequencer](../../../Release/HTML_SDT_Website/js/traction-gear-engine.js), functions universalShellAllocation and buildNuclide, constructs fresh species-specific shells. The old state never enters. The schedule and two scale factors enter through [nuclear-inputs.js](../../../Release/HTML_SDT_Website/js/nuclear-inputs.js). The assigned display scaling cannot establish contraction from contacts.
+* [Web sequencer](../../../Release/HTML_SDT_Website/js/traction-gear-engine.js), functions universalShellAllocation and buildNuclide, constructs fresh species-specific shells. The old state never enters. The schedule enters through [nuclear-inputs.js](../../../Release/HTML_SDT_Website/js/nuclear-inputs.js). The audit branch removes the former display and binding multipliers. No rim alignment follows from a centre contact.
 * [Oxygen-18 variant](../NSEQ18_Universal_Interstitial_Sequencer/o18_enumerate_results.txt) reproduced byte for byte. 13 of 15 placements build. Pairs (1,2) and (2,3) stop in that order. Every seat admits at least one triton assignment. The separate NSEQ18 natural-set replay accepted 252 stable and 32 primordial rows. Neither exercise checks continuity between states.
 
 ## Static test and control

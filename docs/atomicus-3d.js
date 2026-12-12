@@ -245,11 +245,10 @@
   }
 
   function makeNucleus(preset, key, source = 'legacy') {
-    if (
-      source === 'atomicus'
-      && window.SDT_TRACTION_GEAR?.presets?.[key]
-    ) {
-      const model = window.SDT_TRACTION_GEAR.build(key);
+    if (source === 'atomicus') {
+      const model = window.SDT_TRACTION_GEAR.buildNuclide(preset.Z, preset.A, {
+        symbol: preset.symbol, skipObservableLedger: true
+      });
       const maximumRadius = Math.max(
         model.Rp,
         ...model.nodes.map(node => Math.hypot(...node.pos) + model.Rp)
@@ -259,7 +258,7 @@
         version: model.version,
         classification: 'ATOMICUS_CONTACT_CONSTRUCTION_CANDIDATE',
         valenceStage: model.constructionTransition,
-        nodes: model.nodes.map((node, index) => ({
+        nodes: model.nodes.map(node => ({
           type: node.type === 'p' ? 'proton' : 'neutron',
           layer: node.tier || 0,
           base: v(
@@ -267,11 +266,6 @@
             node.pos[1] * visualScale,
             node.pos[2] * visualScale
           ),
-          angles: v(
-            deterministic(index, 1) * Math.PI,
-            deterministic(index, 2) * Math.PI,
-            deterministic(index, 3) * Math.PI
-          )
         })),
         bonds: model.contacts.map(edge => [edge.a, edge.b]),
         shells: []
@@ -346,7 +340,7 @@
     const model = ensureNucleus();
     const phase = state.time * .48;
     return model.nodes.map((node, index) => {
-      const layerPhase = node.layer * .18;
+      const layerPhase = model.source === 'legacy' ? node.layer * .18 : 0;
       const stretched = v(
         node.base.x * state.layerScale,
         node.base.y * state.layerScale,
@@ -371,7 +365,7 @@
     }
     for (const node of nodes) {
       const colour = colours[node.type];
-      if (detailed) {
+      if (detailed && model.source === 'legacy') {
         const direction = node.type === 'proton' ? 1 : -1;
         addTrefoil(
           node.position,

@@ -1057,17 +1057,23 @@
     return divergence;
   }
 
-  function farFieldDipoleFit(segments) {
+  function farFieldDipoleFit(segments, paired = false) {
     const extent = segments.reduce((maximum, segment) =>
       Math.max(maximum, norm(segment.a), norm(segment.b)), 0);
     const baseRadius = Math.max(80, 8 * extent);
     const radii = [baseRadius, 1.25 * baseRadius, 1.5 * baseRadius];
-    const axial = radii.map(radius =>
-      wakeFieldFromSegments([0, 0, radius], segments, 0.3)[2]
-      * radius * radius * radius / 2);
-    const equatorial = radii.map(radius =>
-      -wakeFieldFromSegments([radius, 0, 0], segments, 0.3)[2]
-      * radius * radius * radius);
+    // Opposite probes cancel the odd spatial terms. Keep the original
+    // one-sided route for the fitted light models and regression comparisons.
+    function probe(radius, axis) {
+      const point = [0,0,0];
+      point[axis] = radius;
+      const front = wakeFieldFromSegments(point, segments, 0.3)[2];
+      if (!paired) return front;
+      point[axis] = -radius;
+      return (front + wakeFieldFromSegments(point, segments, 0.3)[2]) / 2;
+    }
+    const axial = radii.map(r => probe(r,2)*r*r*r/2);
+    const equatorial = radii.map(r => -probe(r,0)*r*r*r);
     const mean = values =>
       values.reduce((sum, value) => sum + value, 0) / values.length;
     const axialMean = mean(axial);
@@ -1939,13 +1945,7 @@
     const fullTritonClosures = shells.filter(
       shell => shell.species === 't' && shell.full
     ).length;
-    const opening = SEED_MEASURED.tritonOpeningScale;
-    const closing = SEED_MEASURED.tritonClosingScale;
-    const contractionScale = opening
-      - fullTritonClosures
-        * (opening - closing)
-        / SEED_MEASURED.tritonShellCapacities.length;
-    return { shells, fullTritonClosures, contractionScale };
+    return { shells, fullTritonClosures };
   }
 
   function minimumSeatAngle(directions) {
@@ -2431,7 +2431,7 @@
     const preset = supplied || PRESETS[key];
     if (!preset) throw new RangeError(`unknown NSEQ16 preset: ${key}`);
     const Rp = options?.Rp
-      || global.SDT_NUCLEAR_PACKING?.R_p
+      || SEED_MEASURED.protonRadiusFm
       || global.SDT_R_p;
     if (!(Rp > 0)) throw new Error('NSEQ16 requires canonical R_p');
     const g = grammar(preset.A, preset.Z);
@@ -2675,8 +2675,6 @@
       shellLedger: builder.universalAllocation?.shells || [],
       fullTritonClosures:
         builder.universalAllocation?.fullTritonClosures || 0,
-      contractionScale:
-        builder.universalAllocation?.contractionScale || 1,
       nodes: builder.nodes,
       contacts: builder.contacts,
       modules: builder.modules,
@@ -3067,9 +3065,9 @@
     const poses = model.nodes.map((node, index) => ({
       type: node.type,
       unitIndex: index,
-      centreRp: mul(node.pos, model.contractionScale / model.Rp),
+      centreRp: mul(node.pos, 1 / model.Rp),
       orientation: [0, 0, 0, 1],
-      scale: model.contractionScale,
+      scale: 1,
       handedness: node.type === 'p' ? 1 : -1,
       toroidalPhase: TAU * index / Math.max(1, model.nodes.length),
       wakeCompliance: Math.min(0.45, 0.05 * degree[index]),
@@ -3084,7 +3082,8 @@
       }
     }
     const integralVector = segmentMoment(magneticSegments);
-    const farField = farFieldDipoleFit(magneticSegments);
+    const oneSided = farFieldDipoleFit(magneticSegments);
+    const farField = farFieldDipoleFit(magneticSegments,true);
     const familyMomentsMuN = {};
     for (const [family, segments] of Object.entries(familySegments)) {
       familyMomentsMuN[family] = segmentMoment(segments)[2];
@@ -3113,7 +3112,7 @@
     const interactionScaleMeV =
       alphaHbarCMeVFm / SEED_MEASURED.protonRadiusFm;
     const calculatedBindingMeV =
-      wakeCoupling * interactionScaleMeV * model.contractionScale;
+      wakeCoupling * interactionScaleMeV;
     const observableKey = `${model.preset.symbol}${model.preset.A}`;
     const measured = SEED_MEASURED.observables[observableKey] || null;
     const measuredBindingMeV =
@@ -3156,6 +3155,7 @@
         integralMuN: calculatedMomentMuN,
         farFieldMuN: farField.mean,
         routeRelativeResidual: farField.routeRelativeResidual,
+        oneSidedResidual: oneSided.routeRelativeResidual,
         familyMomentsMuN,
         measuredMuN: measuredMomentMuN,
         residualMuN: magneticResidualMuN,
@@ -3199,7 +3199,7 @@
 
   function selfTest(options) {
     const Rp = options?.Rp
-      || global.SDT_NUCLEAR_PACKING?.R_p
+      || SEED_MEASURED.protonRadiusFm
       || global.SDT_R_p;
     if (!(Rp > 0)) throw new Error('NSEQ16 self-test requires canonical R_p');
     const expectedAngles = {
