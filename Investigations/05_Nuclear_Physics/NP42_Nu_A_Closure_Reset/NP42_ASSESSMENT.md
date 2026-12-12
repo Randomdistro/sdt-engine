@@ -1,5 +1,7 @@
 # NP42 — Assessment (2026-10-03)
 
+> **Reading order • 12 December 2026.** [Round 7](NP42_RESET_ASSESSMENT_2026-10-14.md) reports an inconclusive held-out comparison. The 5 October correction withdrew the early N = 82 conclusions. Equal-Z/A was a fragment assignment approximation. Break tolerances belong to the fitted curve. Keep both outside the nuclear construction rules.
+
 **Classification:** `NP42_INCONCLUSIVE__EQUAL_ZA_INPUT_INVALIDATES_N_ASSIGNMENT` (corrected 2026-10-05; earlier labels superseded, text kept below)<br>
 **Run class:** direct, main session. Tool `np37_nu_closure.py` (round 1), `np37_round2.py`; outputs `np37_results_round1.txt`, `np37_results_round2.txt`. Instrument validation V1–V3 passed before use.<br>
 **Parameters fitted:** 0 in the hypothesis (u(N) from `laws.hpp` magic numbers); the break scans are the census. **Canon edits:** none.

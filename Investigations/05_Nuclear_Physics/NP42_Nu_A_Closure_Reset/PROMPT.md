@@ -1,5 +1,7 @@
 # NP42 — ν(A) closure-reset test (specification rewritten 2026-10-12)
 
+> **Reading order • 12 December 2026.** [Round 7](NP42_RESET_ASSESSMENT_2026-10-14.md) reports an inconclusive held-out comparison. The 5 October correction withdrew the early N = 82 conclusions. Equal-Z/A was a fragment assignment approximation. Break tolerances belong to the fitted curve. Keep both outside the nuclear construction rules.
+
 **Author:** J. C. Harvey, Melbourne. Rewritten at Harvey's direction: prompts carry new data; the packing sequencer is understood before grammar work. Rounds 1–6 and their correction blocks are kept below the line.
 
 ## 1. What is established (round 6, reset run 2026-10-10, `NP42_RESET_ASSESSMENT_2026-10-10.md`)

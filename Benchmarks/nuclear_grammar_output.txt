@@ -1,7 +1,7 @@
 ======================================================================
   SDT NUCLEAR CONSTRUCTION GRAMMAR — SYSTEMATIC ANALYSIS
-  Rule: Every nucleus = 1 alpha core + deuterons + tritons
-  Neutrons ONLY in deu (p+n) or tri (p+2n) formations
+  Alpha domain: one alpha core + nonnegative D and T counts
+  Outside the core: D = p+n, T = p+2n. Light seeds treated separately.
 ======================================================================
 
 ── PART 1: DECOMPOSITION TABLE ──
@@ -96,87 +96,120 @@
 
 ── PART 2: FAMILIAL CONSTRUCTION CHAINS ──
 
-  Each element builds from its predecessor by adding a deuteron or triton.
-  Parent + deu(+2) or tri(+3) → Child
+  Adjacent inventory pairs from the embedded table. No capture or abundance inference.
+  Mass increments: p(+1, T+p -> 2D in alpha domain), deu(+2), tri(+3).
 
   Helium-3       ( 0.000%) + tri -> Lithium-6      ( 7.590%)
   Helium-4       (100.000%) + deu -> Lithium-6      ( 7.590%)
   Helium-4       (100.000%) + tri -> Lithium-7      (92.410%) *** DOMINANT
   Lithium-6      ( 7.590%) + tri -> Beryllium-9    (100.000%) *** DOMINANT
   Lithium-7      (92.410%) + deu -> Beryllium-9    (100.000%) *** DOMINANT
+  Beryllium-9    (100.000%) + p -> Boron-10       (19.900%)
   Beryllium-9    (100.000%) + deu -> Boron-11       (80.100%) *** DOMINANT
   Boron-10       (19.900%) + deu -> Carbon-12      (98.930%) *** DOMINANT
+  Boron-11       (80.100%) + p -> Carbon-12      (98.930%) *** DOMINANT
   Boron-10       (19.900%) + tri -> Carbon-13      ( 1.070%)
   Boron-11       (80.100%) + deu -> Carbon-13      ( 1.070%)
   Carbon-12      (98.930%) + deu -> Nitrogen-14    (99.632%) *** DOMINANT
+  Carbon-13      ( 1.070%) + p -> Nitrogen-14    (99.632%) *** DOMINANT
   Carbon-12      (98.930%) + tri -> Nitrogen-15    ( 0.368%)
   Carbon-13      ( 1.070%) + deu -> Nitrogen-15    ( 0.368%)
   Nitrogen-14    (99.632%) + deu -> Oxygen-16      (99.757%) *** DOMINANT
+  Nitrogen-15    ( 0.368%) + p -> Oxygen-16      (99.757%) *** DOMINANT
   Nitrogen-14    (99.632%) + tri -> Oxygen-17      ( 0.038%)
   Nitrogen-15    ( 0.368%) + deu -> Oxygen-17      ( 0.038%)
   Nitrogen-15    ( 0.368%) + tri -> Oxygen-18      ( 0.205%)
   Oxygen-16      (99.757%) + tri -> Fluorine-19    (100.000%) *** DOMINANT
   Oxygen-17      ( 0.038%) + deu -> Fluorine-19    (100.000%) *** DOMINANT
+  Oxygen-18      ( 0.205%) + p -> Fluorine-19    (100.000%) *** DOMINANT
+  Fluorine-19    (100.000%) + p -> Neon-20        (90.480%) *** DOMINANT
   Fluorine-19    (100.000%) + deu -> Neon-21        ( 0.270%)
   Fluorine-19    (100.000%) + tri -> Neon-22        ( 9.250%)
   Neon-20        (90.480%) + tri -> Sodium-23      (100.000%) *** DOMINANT
   Neon-21        ( 0.270%) + deu -> Sodium-23      (100.000%) *** DOMINANT
+  Neon-22        ( 9.250%) + p -> Sodium-23      (100.000%) *** DOMINANT
+  Sodium-23      (100.000%) + p -> Magnesium-24   (78.990%) *** DOMINANT
   Sodium-23      (100.000%) + deu -> Magnesium-25   (10.000%)
   Sodium-23      (100.000%) + tri -> Magnesium-26   (11.010%)
   Magnesium-24   (78.990%) + tri -> Aluminium-27   (100.000%) *** DOMINANT
   Magnesium-25   (10.000%) + deu -> Aluminium-27   (100.000%) *** DOMINANT
+  Magnesium-26   (11.010%) + p -> Aluminium-27   (100.000%) *** DOMINANT
+  Aluminium-27   (100.000%) + p -> Silicon-28     (92.223%) *** DOMINANT
   Aluminium-27   (100.000%) + deu -> Silicon-29     ( 4.685%)
   Aluminium-27   (100.000%) + tri -> Silicon-30     ( 3.092%)
   Silicon-28     (92.223%) + tri -> Phosphorus-31  (100.000%) *** DOMINANT
   Silicon-29     ( 4.685%) + deu -> Phosphorus-31  (100.000%) *** DOMINANT
+  Silicon-30     ( 3.092%) + p -> Phosphorus-31  (100.000%) *** DOMINANT
+  Phosphorus-31  (100.000%) + p -> Sulfur-32      (94.990%) *** DOMINANT
   Phosphorus-31  (100.000%) + deu -> Sulfur-33      ( 0.750%)
   Phosphorus-31  (100.000%) + tri -> Sulfur-34      ( 4.250%)
   Sulfur-32      (94.990%) + tri -> Chlorine-35    (75.760%) *** DOMINANT
   Sulfur-33      ( 0.750%) + deu -> Chlorine-35    (75.760%) *** DOMINANT
+  Sulfur-34      ( 4.250%) + p -> Chlorine-35    (75.760%) *** DOMINANT
   Sulfur-34      ( 4.250%) + tri -> Chlorine-37    (24.240%)
+  Sulfur-36      ( 0.010%) + p -> Chlorine-37    (24.240%)
+  Chlorine-35    (75.760%) + p -> Argon-36       ( 0.337%)
   Chlorine-35    (75.760%) + tri -> Argon-38       ( 0.063%)
+  Chlorine-37    (24.240%) + p -> Argon-38       ( 0.063%)
   Chlorine-37    (24.240%) + tri -> Argon-40       (99.600%) *** DOMINANT
   Argon-36       ( 0.337%) + tri -> Potassium-39   (93.258%) *** DOMINANT
+  Argon-38       ( 0.063%) + p -> Potassium-39   (93.258%) *** DOMINANT
   Argon-38       ( 0.063%) + deu -> Potassium-40   ( 0.012%)
   Argon-38       ( 0.063%) + tri -> Potassium-41   ( 6.730%)
+  Argon-40       (99.600%) + p -> Potassium-41   ( 6.730%)
+  Potassium-39   (93.258%) + p -> Calcium-40     (96.941%) *** DOMINANT
   Potassium-39   (93.258%) + tri -> Calcium-42     ( 0.647%)
   Potassium-40   ( 0.012%) + deu -> Calcium-42     ( 0.647%)
+  Potassium-41   ( 6.730%) + p -> Calcium-42     ( 0.647%)
   Potassium-40   ( 0.012%) + tri -> Calcium-43     ( 0.135%)
   Potassium-41   ( 6.730%) + deu -> Calcium-43     ( 0.135%)
   Potassium-41   ( 6.730%) + tri -> Calcium-44     ( 2.086%)
   Calcium-42     ( 0.647%) + tri -> Scandium-45    (100.000%) *** DOMINANT
   Calcium-43     ( 0.135%) + deu -> Scandium-45    (100.000%) *** DOMINANT
+  Calcium-44     ( 2.086%) + p -> Scandium-45    (100.000%) *** DOMINANT
+  Scandium-45    (100.000%) + p -> Titanium-46    ( 8.250%)
   Scandium-45    (100.000%) + deu -> Titanium-47    ( 7.440%)
   Scandium-45    (100.000%) + tri -> Titanium-48    (73.720%) *** DOMINANT
   Titanium-47    ( 7.440%) + tri -> Vanadium-50    ( 0.250%)
   Titanium-48    (73.720%) + deu -> Vanadium-50    ( 0.250%)
+  Titanium-49    ( 5.410%) + p -> Vanadium-50    ( 0.250%)
   Titanium-48    (73.720%) + tri -> Vanadium-51    (99.750%) *** DOMINANT
   Titanium-49    ( 5.410%) + deu -> Vanadium-51    (99.750%) *** DOMINANT
+  Titanium-50    ( 5.180%) + p -> Vanadium-51    (99.750%) *** DOMINANT
   Vanadium-50    ( 0.250%) + deu -> Chromium-52    (83.789%) *** DOMINANT
+  Vanadium-51    (99.750%) + p -> Chromium-52    (83.789%) *** DOMINANT
   Vanadium-50    ( 0.250%) + tri -> Chromium-53    ( 9.501%)
   Vanadium-51    (99.750%) + deu -> Chromium-53    ( 9.501%)
   Vanadium-51    (99.750%) + tri -> Chromium-54    ( 2.365%)
   Chromium-52    (83.789%) + tri -> Manganese-55   (100.000%) *** DOMINANT
   Chromium-53    ( 9.501%) + deu -> Manganese-55   (100.000%) *** DOMINANT
+  Chromium-54    ( 2.365%) + p -> Manganese-55   (100.000%) *** DOMINANT
+  Manganese-55   (100.000%) + p -> Iron-56        (91.754%) *** DOMINANT
   Manganese-55   (100.000%) + deu -> Iron-57        ( 2.119%)
   Manganese-55   (100.000%) + tri -> Iron-58        ( 0.282%)
   Iron-56        (91.754%) + tri -> Cobalt-59      (100.000%) *** DOMINANT
   Iron-57        ( 2.119%) + deu -> Cobalt-59      (100.000%) *** DOMINANT
+  Iron-58        ( 0.282%) + p -> Cobalt-59      (100.000%) *** DOMINANT
+  Cobalt-59      (100.000%) + p -> Nickel-60      (26.223%)
   Cobalt-59      (100.000%) + deu -> Nickel-61      ( 1.140%)
   Cobalt-59      (100.000%) + tri -> Nickel-62      ( 3.634%)
   Nickel-60      (26.223%) + tri -> Copper-63      (69.170%) *** DOMINANT
   Nickel-61      ( 1.140%) + deu -> Copper-63      (69.170%) *** DOMINANT
+  Nickel-62      ( 3.634%) + p -> Copper-63      (69.170%) *** DOMINANT
   Nickel-62      ( 3.634%) + tri -> Copper-65      (30.830%)
+  Nickel-64      ( 0.926%) + p -> Copper-65      (30.830%)
+  Copper-63      (69.170%) + p -> Zinc-64        (49.170%) *** DOMINANT
   Copper-63      (69.170%) + tri -> Zinc-66        (27.730%)
+  Copper-65      (30.830%) + p -> Zinc-66        (27.730%)
   Copper-65      (30.830%) + deu -> Zinc-67        ( 4.040%)
   Copper-65      (30.830%) + tri -> Zinc-68        (18.450%)
 
 
 ── PART 3: FEEDSTOCK CONSUMPTION ANALYSIS ──
 
-  If parent + deu/tri -> child, and child is more abundant than parent,
-  then the parent was CONSUMED to build the child.
-  Current parent abundance = leftover after consumption.
+  Historical scenario only. Abundance differences cannot identify a reaction.
+  Assume positive differences represent consumption for this scenario.
+  All consumption estimates below depend on that assumption.
 
   Ne-21 (0.270% of Ne, cosmic 9.29e+03)
     + deu -> Na-23 (100.000% of Na, cosmic 6.00e+04)
@@ -245,7 +278,7 @@
     Mg-25: 1.07e+05 (10.00%)
     Mg-25/Ne-22 = 0.34
     -> RATIO MATCH: 9.25% Ne-22 maps to 10.00% Mg-25
-    -> The triton-substituted branch PRESERVES its share!
+    Scenario comparison only. No branch selection inferred.
 
 
 ── PART 5: SYMMETRY → ABUNDANCE PREDICTIONS ──
