@@ -6,6 +6,9 @@
 | --- | --- |
 | `Engine/include/sdt/` | Executable definitions and numerical relations. |
 | `Laws/`, `Theory/`, `28_Dimensional_Aspects/` | Theory and ontology sources; date and status determine applicability. |
+| `Textbook/` | Original textbook and historical scientific record. |
+| `Textbook_Showcase/` | 18 November 2026 reader edition; consult the accompanying record for exclusions and limits. |
+| `Textbook_Showcase_Record/` | Execution records, pre-registrations, supersessions and failed-run evidence; retain alongside the showcase. |
 | `Investigations/INVESTIGATION_STACK.md` | Research navigation and unresolved dependencies. |
 | `Benchmarks/` | Numerical comparisons; identities and calibrated results remain separate from predictions. |
 | `Datasets/` | Input observations and provenance. |
@@ -36,3 +39,7 @@ paths and external solver checkouts until dependency-aware migrations exist.
 
 Root README material below the current navigation notice is a historical release
 account and contains superseded paths and claims.
+
+## Branch reconciliation — 14 December 2026
+
+See [integration ledger](Audits/MAIN_RECONCILIATION_2026-12-14.md) for the promoted source branches, remaining candidates, and verification status. A merged research record is not evidence of a validated physical mechanism.
