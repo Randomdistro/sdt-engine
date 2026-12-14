@@ -1,10 +1,12 @@
 > **Current navigation:** [Repository map](REPOSITORY_MAP.md). Website source: `Release/HTML_SDT_Website/`; `docs/` is generated with `python Release/build_site.py`.
 > **Historical release account below:** dated claims and benchmark totals require current source and execution checks before reuse.
 
+> **12 December 2026 replay** at `2fbc3648` recorded 59/62 within tolerance, including three open B11 comparisons in the denominator. The 29 construction checks span multiple domains. [Nuclear audit and reproducible station test](Investigations/05_Nuclear_Physics/NSEQ20_Proton_Selection/NSEQ20_ASSESSMENT.md).
+
 # SDT Engine — Kinematic Observatory Pipeline
 ## Parameter-Free Orbital & Redshift Solvers (No G, No M)
 
-> **⟐ Current benchmark note (2026-08-15).** The live
+> **Historical benchmark note (2026-08-15).** The live
 > `Benchmarks/B01_B25/benchmarks_suite.cpp` rebuild reports **66/66 earned
 > predictions passed**, plus **19 IDENTITY** rows, **0 CALIBRATED** rows and
 > **3 PENDING note-only** rows. B06/B25 use the APS14 polar-dyad/six-ring

@@ -64,15 +64,6 @@ for (const isotope of isotopes) {
       !Number.isInteger(module.anchor)
       || !module.parentInterstitials
       || !module.parentInterstitials.length);
-  const expectedContraction = model.shellLedger.length
-    ? global.SDT_NUCLEAR_INPUTS.tritonOpeningScale
-      - model.fullTritonClosures
-        * (
-          global.SDT_NUCLEAR_INPUTS.tritonOpeningScale
-          - global.SDT_NUCLEAR_INPUTS.tritonClosingScale
-        )
-        / global.SDT_NUCLEAR_INPUTS.tritonShellCapacities.length
-    : 1;
   const gates = {
     inventory: model.nodes.length === isotope.A && protonCount === isotope.Z,
     grammar:
@@ -86,7 +77,9 @@ for (const isotope of isotopes) {
     noOverlap:
       model.metrics.unlistedTouches === 0
       && model.metrics.likeLikeTouches === 0,
-    contraction: close(model.contractionScale, expectedContraction)
+    unscaledGeometry: !('contractionScale' in model)
+      && !('tritonOpeningScale' in global.SDT_NUCLEAR_INPUTS)
+      && !('tritonClosingScale' in global.SDT_NUCLEAR_INPUTS)
   };
   for (const [gate, passed] of Object.entries(gates)) {
     if (!passed) failures.push(`${isotope.symbol}-${isotope.A}: ${gate}`);
@@ -97,7 +90,6 @@ for (const isotope of isotopes) {
     shells: model.shellLedger.map(shell =>
       `${shell.label}:${shell.occupancy}/${shell.capacity}`),
     fullTritonClosures: model.fullTritonClosures,
-    contractionScale: model.contractionScale,
     fingerprint: model.fingerprint
   });
 }
@@ -170,13 +162,13 @@ for (const isotope of isotopes.filter(row =>
   }
   valueSpots.push({
     isotope: `${isotope.symbol}-${isotope.A}`,
-    contractionScale: model.contractionScale,
     calculatedBindingMeV: ledger.massDefect.calculatedBindingMeV,
     measuredBindingMeV: ledger.massDefect.measuredBindingMeV,
     bindingResidualMeV: ledger.massDefect.residualMeV,
     integralMuN: ledger.magnetic.integralMuN,
     farFieldMuN: ledger.magnetic.farFieldMuN,
     measuredMuN: ledger.magnetic.measuredMuN,
+    oneSidedResidual: ledger.magnetic.oneSidedResidual,
     routeRelativeResidual: ledger.magnetic.routeRelativeResidual,
     maximumRelativeDivergence: ledger.wake.maximumRelativeDivergence,
     alternateOrientationCount:
@@ -201,15 +193,10 @@ const canonicalLaws = fs.readFileSync(
   path.join(ROOT, 'Engine', 'include', 'sdt', 'laws.hpp'),
   'utf8'
 );
-for (const token of [
-  'magic_numbers[8]',
-  'triton_opening_scale',
-  'triton_closing_scale',
-  'triton_closure_scale'
-]) {
-  if (!canonicalLaws.includes(token)) {
-    failures.push(`canonical laws missing ${token}`);
-  }
+const schedule = canonicalLaws.match(/int magic_numbers\[\d+\]\s*=\s*\{([^}]+)\}/);
+if (!schedule || JSON.stringify(schedule[1].split(',').map(Number))
+    !== JSON.stringify(global.SDT_NUCLEAR_INPUTS.magicNumbers)) {
+  failures.push('engine and web shell schedules differ');
 }
 for (const token of [
   'buildNuclide',

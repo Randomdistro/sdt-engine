@@ -61,7 +61,11 @@ Take $^{236}$U $\to$ $^{94}$Sr $+\,^{140}$Xe $+\,2n$: the counts are $(38,52)\to
 
 The map $(Z,N)\mapsto(n_d,n_t)=(2Z-2-N,\,N-Z)$ has determinant $1$ and inverse $(Z,N)=(2+n_d+n_t,\;2+n_d+2n_t)$ (T5). The engine's overlay quantities are therefore restatements in $(Z,N)$: triton load $=N-Z$, deuteron load $=2Z-2-N$, row coordinate $=Z-2$, column coordinate $=n_d-n_t=5Z-2A-2$, the golden boundary $n_d=n_t$ is $2A=5Z-2$, and the odd-valence flag is $(N-Z)\bmod2$. All six agreed with their $(Z,N)$ forms on each of the $7\,139$ wedge points tested.
 
-Consequences: a count of modules in a nucleus is determined by its chart position, so the correlation of a module count with any property that is itself a function of $(Z,N)$ (neutron excess, parity of $N-Z$, the position of a shell closure) is the correlation of that property with $(Z,N)$. Independent evidence for the module picture has to use a label that is not a function of $(Z,N)$ alone: a contact graph that satisfies the slot rule (Chapter 21), a geometry that satisfies exclusion (Chapter 22), a relaxed energy (Chapter 23), a frozen configuration used for several observables (Chapter 24). The grammar fixes what is to be built; whether it can be built is the content of those chapters.
+The inverse fixes counts for a supplied chart position. An independently specified rule can still predict a measured property indexed by that position. Evidence depends on the origin of the target and the test. Reconstructing input counts checks arithmetic. Contact feasibility, exclusion, and relaxation require additional constraints (Chapters 21–24).
+
+### Proton selection at fixed neutron count
+
+With one alpha core, $n_d+2n_t=N-2$. For a step of one proton at fixed $N$, $\Delta n_d=2$ and $\Delta n_t=-1$. A deuteron step instead raises both $Z$ and $N$ by one and leaves $n_t$ unchanged. The proposed station mechanism asks whether the two neutrons of a triton can remain in place as two deuterons form. [NSEQ20](../../Investigations/05_Nuclear_Physics/NSEQ20_Proton_Selection/NSEQ20_ASSESSMENT.md) tests a strict contact-preserving version. The count exchange alone specifies no spatial positions, capture path or special value of $N$.
 
 ## 20.7 Input ledger and residuals
 

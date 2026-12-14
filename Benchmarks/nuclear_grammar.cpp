@@ -2,8 +2,8 @@
  * @file nuclear_grammar.cpp
  * @brief SDT Nuclear Construction Grammar — Systematic Analysis
  *
- * The Construction Grammar:
- *   1. Every nucleus has ONE alpha core (4He) at its centre
+ * Historical hypotheses tested below (light seeds handled separately):
+ *   1. One alpha core in the nonnegative alpha domain
  *   2. Building blocks are deuterons (d = p+n, A=2) and tritons (t = p+2n, A=3) ONLY
  *   3. Neutrons NEVER appear alone — only in deu or tri formations
  *   4. Each stable isotope = alpha + n_d deuterons + n_t tritons
@@ -233,8 +233,8 @@ static const int N_ISO = sizeof(isotopes) / sizeof(isotopes[0]);
 int main() {
     std::printf("======================================================================\n");
     std::printf("  SDT NUCLEAR CONSTRUCTION GRAMMAR — SYSTEMATIC ANALYSIS\n");
-    std::printf("  Rule: Every nucleus = 1 alpha core + deuterons + tritons\n");
-    std::printf("  Neutrons ONLY in deu (p+n) or tri (p+2n) formations\n");
+    std::printf("  Alpha domain: one alpha core + nonnegative D and T counts\n");
+    std::printf("  Outside the core: D = p+n, T = p+2n. Light seeds treated separately.\n");
     std::printf("======================================================================\n\n");
 
     // ── PART 1: UNIVERSAL DECOMPOSITION ──
@@ -313,10 +313,10 @@ int main() {
 
     // ── PART 2: FAMILIAL CHAINS ──
     std::printf("\n\n── PART 2: FAMILIAL CONSTRUCTION CHAINS ──\n\n");
-    std::printf("  Each element builds from its predecessor by adding a deuteron or triton.\n");
-    std::printf("  Parent + deu(+2) or tri(+3) → Child\n\n");
+    std::printf("  Adjacent inventory pairs from the embedded table. No capture or abundance inference.\n");
+    std::printf("  Mass increments: p(+1, T+p -> 2D in alpha domain), deu(+2), tri(+3).\n\n");
 
-    // For each element Z (starting from Z=3), find which parent isotope + deu/tri
+    // For each element Z (starting from Z=3), find which parent inventory + p/deu/tri
     // produces each stable isotope
     for (int i = 0; i < N_ISO; i++) {
         const auto& child = isotopes[i];
@@ -329,12 +329,23 @@ int main() {
 
             int dA = child.A - parent.A;
             const char* block = nullptr;
-            if (dA == 2) block = "deu";
+            if (dA == 1) block = "p";
+            else if (dA == 2) block = "deu";
             else if (dA == 3) block = "tri";
             else continue;
 
             Grammar g_parent = decompose(parent.Z, parent.A);
             Grammar g_child = decompose(child.Z, child.A);
+
+            if (dA == 1) {
+                if (!g_parent.valid || !g_child.valid ||
+                    g_parent.n_alpha != 1 || g_child.n_alpha != 1) continue;
+                if (g_parent.n_tri < 1 || g_child.n_tri != g_parent.n_tri - 1 ||
+                    g_child.n_deu != g_parent.n_deu + 2) {
+                    std::fprintf(stderr, "Inconsistent proton step %s to %s\n", parent.name, child.name);
+                    return 1;
+                }
+            }
 
             const char* child_status = "";
             // Check if the child is the dominant isotope
@@ -355,9 +366,9 @@ int main() {
 
     // ── PART 3: FEEDSTOCK CONSUMPTION ANALYSIS ──
     std::printf("\n\n── PART 3: FEEDSTOCK CONSUMPTION ANALYSIS ──\n\n");
-    std::printf("  If parent + deu/tri -> child, and child is more abundant than parent,\n");
-    std::printf("  then the parent was CONSUMED to build the child.\n");
-    std::printf("  Current parent abundance = leftover after consumption.\n\n");
+    std::printf("  Historical scenario only. Abundance differences cannot identify a reaction.\n");
+    std::printf("  Assume positive differences represent consumption for this scenario.\n");
+    std::printf("  All consumption estimates below depend on that assumption.\n\n");
 
     // Key chains from conversation
     struct Chain {
@@ -475,7 +486,7 @@ int main() {
     std::printf("    Mg-25: %.2e (10.00%%)\n", Mg25);
     std::printf("    Mg-25/Ne-22 = %.2f\n", Mg25/Ne22);
     std::printf("    -> RATIO MATCH: 9.25%% Ne-22 maps to 10.00%% Mg-25\n");
-    std::printf("    -> The triton-substituted branch PRESERVES its share!\n");
+    std::printf("    Scenario comparison only. No branch selection inferred.\n");
 
     // ── PART 5: SYMMETRY PREDICTIONS ──
     std::printf("\n\n── PART 5: SYMMETRY → ABUNDANCE PREDICTIONS ──\n\n");

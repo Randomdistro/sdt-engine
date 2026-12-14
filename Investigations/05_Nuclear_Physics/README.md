@@ -1,6 +1,21 @@
 # Nuclear Physics (05) — section index
 
-Seating of a **bound** nucleus (NSEQ) is closed as geometry. Fission is not a second copy of that geometry pinched in half. The nucleus is **flayed**: unfrozen outer shells unwrap; sealed triton masonry stays. The core is not a liquid drop.
+## Current investigation • 12 December 2026
+
+[Proton selection at fixed neutron count](NSEQ20_Proton_Selection/NSEQ20_ASSESSMENT.md) separates inventory, stationary contacts, geometric placement and measured outcomes. Start here for the path to Sn-100. A fresh build has no parent-state input. A placement refusal describes the tested routine and order.
+
+| Question | Active evidence | Scope |
+|---|---|---|
+| Which modules fit the inventory? | NSEQ20, engine alpha grammar | Exact count within the alpha domain |
+| Can a lower seat carry a triton? | NSEQ18 §11, oxygen-18 variant | 13 of 15 pairs build, all six seats represented |
+| Can an added proton preserve the old contacts? | NSEQ20 graph test | Local candidates exist. Fresh builds disagree with the strict one-edge update. |
+| Does a completed triton shell contract? | NSEQ19, G2 | Rigid contact model misses the registered closing effect. No shell scale is applied. |
+| Does a fragment curve locate a shell? | NP42 correction and round 7 | Equal-Z/A inference withdrawn. Held-out result inconclusive. |
+
+The ±1 neighbourhood in NSEQ18 §10 selects comparison rows. The NP42 tolerance applies to a fitted break. Neither supplies a nuclear seat rule. The dated models below remain available for replication. Exclusions apply only to the indicated observable, construction and settings.
+
+<details>
+<summary>Historical models and exclusions • August 2026</summary>
 
 ## Ontology (2026-08-13)
 
@@ -11,7 +26,7 @@ Seating of a **bound** nucleus (NSEQ) is closed as geometry. Fission is not a se
 | NSEQ05 pure shells; freeze when next D-tier completes | NP32 minimum-cut of a contact graph (unimplemented; wrong object) |
 | NP27 peel (grazing) as **shallow** flay | Distinct fission vs spallation mechanisms |
 
-## Live chain
+## Historical chain
 
 `NP35_Flay_Not_Split/` — F1 (N=126 remnant) **EXCLUDED**; F3 (T12 / N=82) **ORDER_PARTIAL**.  
 `NP36_Jacket_Z_from_Seating/` — seating Z_H **EXCLUDED**; parent Z/N ratio remains the NP35 control.  
@@ -19,11 +34,13 @@ Next: NP37 flay depth · NP38 event unwrap (both PENDING_DATA). See `NP35_Flay_N
 
 Packer-reopen 2026-08-13 (live `packNucleus`, dnn frozen): NP39 light T8×1 MATCH, width discriminator FAIL; NP12f point-RMS packed / `ρ_q` still UNDERDETERMINED; NP17b packed binding MISS; NSEQ15 contact MeV UNDERDETERMINED; FLM14-P2 geometry precondition PASS (dwell DEFER). H/He⁺ Lamb intervals ACCEPTED OBSERVED (proton center / α center); not a packer extraction.
 
-## Geometry (closed)
+## Geometry under the August conventions
 
 NSEQ05–07, 09 (locations), 11. NSEQ12/TT-flip excluded. Occupation MeV UNDERDETERMINED (NSEQ13/14/15).
 
-## Parallel kinematic experiments
+</details>
+
+## Kinematic experiments
 
 `NSEQ16_Perfect_Traction_Gear_Engine/` — repaired α+d+t construction through
 the whole-atom H→O valence stages passes contact, pole, order, common-clock and
@@ -41,14 +58,7 @@ under closed-flow and no-n–n-contact constraints. Binding and magnetic targets
 are `CALIBRATED(8/9)`; H-2 also fits the observed electric quadrupole.
 Spin/parity remains `PENDING`.
 
-`NSEQ18_Universal_Interstitial_Sequencer/` — all 221 public isotope rows now
-use one species-pure, parent-interstitial p–n contact engine. The registered
-D12 shell is `3 upper + 6 equatorial + 3 lower`; complete triton shells
-contract the supported structure while partial triton shells do not trigger
-the next contraction. Whole-range construction passes. The fixed
-`alpha*hbar*c/R_p` wake-work and uncalibrated magnetic sums do not reproduce
-general measured values, so mass and magnetic predictions remain `PENDING`
-and the public datasheet exposes their residuals.
+`NSEQ18_Universal_Interstitial_Sequencer/` assigns modules to a supplied schedule and checks contact geometry. The display uses the solver centres directly. Independent closure tightening remains open. See the [NSEQ19 run record](NSEQ19_Contact_Closure_Stacker/NSEQ19_RESULTS_2026-10-16.md) for separate constrained and relaxed placement counts. Binding and magnetic predictions remain open.
 
 ## Data
 
