@@ -1,0 +1,39 @@
+{
+ "csv": "figures/data/ch22_fig5.csv",
+ "out": "figures/ch22_fig5.svg",
+ "kind": "line",
+ "x": "n",
+ "series": [
+  {
+   "y": "links_R",
+   "label": "links R(n) = E"
+  },
+  {
+   "y": "edge_limit_3V_minus_6",
+   "label": "convex-polyhedron limit 3V - 6"
+  }
+ ],
+ "xlabel": "tier index n",
+ "ylabel": "edges",
+ "marks": [
+  {
+   "x": 5,
+   "y": 30,
+   "text": "n = 5: R = 30 = limit",
+   "offset": [
+    -120,
+    14
+   ]
+  },
+  {
+   "x": 6,
+   "y": 42,
+   "text": "n = 6: first failure",
+   "offset": [
+    8,
+    8
+   ]
+  }
+ ],
+ "legend": "upper left"
+}

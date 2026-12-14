@@ -1,0 +1,23 @@
+@@BEFORE ## 16.2 Exact ring ledger
+![Impression 16.1: a ring of solid cells passing content around while the directional part fades](../figures/ch16_imp1.svg)
+
+*Impression 16.1. Artist's impression: schematic, not to scale, not data. Sixteen solid cells on a ring pass content around; the arrow on each cell, which stands for its directional content, shortens around the ring as reversals act, while the total is kept.*
+
+![Figure 16.1: flowchart from exact ring invariants through the telegraph limit to scheme conservation](../figures/ch16_fig1.svg)
+
+*Figure 16.1. Flowchart of the chapter. Boxes name the premise (blue), the equations (amber), the results (red) and the executed checks of the output of record (green).*
+
+@@AFTER \tag{16.1}
+![Figure 16.2: a ring of cells with right and left movers and a reversal fraction](../figures/ch16_fig2.svg)
+
+*Figure 16.2. Diagram of the ring ledger. Each cell holds a right-moving part $R$ and a left-moving part $L$; a fraction $s$ of each reverses per count. The sum $u=R+L$ is unchanged and the difference $j=R-L$ is multiplied by $\rho=1-2s$, which gives (16.1).*
+
+@@AFTER Table 16.1. Fourier convergence of the discrete chain to the telegraph relation.
+![Figure 16.3: error of the discrete root against hop spacing for two wavenumbers](../figures/ch16_fig3.svg)
+
+*Figure 16.3. The errors of Table 16.1 against hop spacing on logarithmic axes (4 points per wavenumber, from test T2 of the output of record). Both fall with slope near $+1$, the first-order scaling limit of (16.3).*
+
+@@AFTER Table 16.2. Conservation under flux and expanded schemes.
+![Figure 16.4: relative drift of the sum for flux and expanded schemes against grid points](../figures/ch16_fig4.svg)
+
+*Figure 16.4. The drifts of Table 16.2 against the number of grid points on logarithmic axes (3 points, from test T4). The expanded form falls with slope $-2$; the flux form sits at the round-off floor $2.2\times10^{-16}$.*

@@ -1,0 +1,74 @@
+{
+ "out": "figures/ch16_fig1.svg",
+ "title": "Figure 16.1 - From exact ring invariants to the telegraph limit and scheme conservation",
+ "nodes": [
+  {
+   "id": "r",
+   "text": "(16.1) exact ring ledger\ncontent kept, P decays (1−2s)^m",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "u",
+   "text": "(16.2) two-field recurrence\nu = R+L, j = R−L",
+   "rank": 1,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "t",
+   "text": "(16.3)–(16.5) telegraph limit\nD = 1/(2γ)",
+   "rank": 2,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "s",
+   "text": "16.4 flux form telescopes\nexpanded form drifts",
+   "rank": 2,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "c",
+   "text": "Tables 16.1–16.2 first and second order",
+   "rank": 3,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "k",
+   "text": "39 checks, all met",
+   "rank": 4,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "r",
+   "to": "u"
+  },
+  {
+   "from": "u",
+   "to": "t"
+  },
+  {
+   "from": "u",
+   "to": "s"
+  },
+  {
+   "from": "t",
+   "to": "c"
+  },
+  {
+   "from": "s",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "k"
+  }
+ ]
+}

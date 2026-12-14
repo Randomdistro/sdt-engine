@@ -1,0 +1,74 @@
+{
+ "out": "figures/ch22_fig1.svg",
+ "title": "Figure 22.1 - From the tier law to the closure schedule, the polyhedral test and parity",
+ "nodes": [
+  {
+   "id": "t",
+   "text": "(22.1)–(22.2) tier law\nL, F, B, R",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "c",
+   "text": "(22.3)–(22.4) closure schedule\n2, 8, 20, 28, 50, 82, 126, 184",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "o",
+   "text": "Table 22.1 onset family\nn0 = 3 unique",
+   "rank": 2,
+   "col": 0,
+   "kind": "result"
+  },
+  {
+   "id": "e",
+   "text": "(22.5)–(22.6) Euler test\nfirst failure at n = 6",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "p",
+   "text": "(22.7) parity rule\n9 misfit species",
+   "rank": 2,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "k",
+   "text": "checks T1–T5, V1",
+   "rank": 3,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "t",
+   "to": "c"
+  },
+  {
+   "from": "t",
+   "to": "e"
+  },
+  {
+   "from": "c",
+   "to": "o"
+  },
+  {
+   "from": "e",
+   "to": "p"
+  },
+  {
+   "from": "o",
+   "to": "k"
+  },
+  {
+   "from": "p",
+   "to": "k"
+  }
+ ]
+}

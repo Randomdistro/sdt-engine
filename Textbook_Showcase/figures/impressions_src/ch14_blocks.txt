@@ -1,0 +1,30 @@
+@@BEFORE ## 14.2 State space and contact update
+![Impression 14.1: two streams along a chain of contacts with a packet travelling through](../figures/ch14_imp1.svg)
+
+*Impression 14.1. Artist's impression: schematic, not to scale, not data. Two streams of relay along a chain of solid contacts: most of each continues and a fraction reverses at every contact. The bright spheres carry a packet.*
+
+![Figure 14.1: flowchart from the two-stream update to waves, diffusion and transfer](../figures/ch14_fig1.svg)
+
+*Figure 14.1. Flowchart of the chapter. Boxes name the premise (blue), the equations (amber), the results (red) and the executed checks of the output of record (green).*
+
+![Figure 14.2: the two-stream update at one contact, with a fraction s switching stream](../figures/ch14_fig2.svg)
+
+*Figure 14.2. Diagram of the contact update (14.1): of each stream arriving at a contact a fraction $1-s$ continues and a fraction $s$ switches to the other stream.*
+
+@@AFTER $$v_g=\frac{(1-s)\sin\kappa}
+![Figure 14.3: group velocity against wavenumber inside the propagating band for two reversal fractions](../figures/ch14_fig3.svg)
+
+*Figure 14.3. The group velocity (14.5) against the wavenumber, for $s=0.1$ and $s=0.3$, over the band $\kappa_c<\kappa<\pi-\kappa_c$ of the larger $s$ (121 points). The group velocity is the envelope velocity of a wave packet in a lossy band: it exceeds one cell per count near the band edge and is not a signal velocity. At $s=0.1$ and $\kappa=\pi/2$ it is $1.006231$.*
+
+@@AFTER $$\sigma^2(m)=m\frac{1+\rho}{1-\rho}
+![Figure 14.4: variance per count approaching the diffusion coefficient for three reversal fractions](../figures/ch14_fig4.svg)
+
+*Figure 14.4. The variance per count $\sigma^2(m)/(2m)$ of (14.7) against the number of counts (16 points, logarithmic axis), for $s=0.1,0.3,0.5$, approaching the diffusion coefficients $D=4.5$, $1.166667$ and $0.5$. The variances at $m=1000$, $8960$, $2331.111111$ and $1000$, are those of the direct simulation.*
+
+| $s$ | band edge $\kappa_c=\arcsin\frac{s}{1-s}$ | $D=\frac{1-s}{2s}$ | $\sigma^2/(2m)$ at $m=1000$ |
+|---|---|---|---|
+| 0.1 | 0.11134 | 4.500000 | 4.48 |
+| 0.3 | 0.44291 | 1.166667 | 1.165556 |
+| 0.5 | none (the band closes at $\kappa_c=\pi/2$) | 0.500000 | 0.5 |
+
+Table 14.1. Comparison of the three reversal fractions: the band edge of (14.4), the diffusion coefficient (14.6) and the long-run variance per count of the simulation ($m=1000$). At $s=1/2$ the update is the symmetric random walk and the wave band is closed.

@@ -1,0 +1,126 @@
+{
+ "out": "figures/ch03_fig1.svg",
+ "title": "Figure 3.1 - From a count of contacts to the delay of a grazing signal",
+ "nodes": [
+  {
+   "id": "osc",
+   "text": "duration is an oscillator count\n(3.1) c_relay = P_l / P_t",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "six",
+   "text": "Table 3.0 six speed roles\nTable 3.1 hop counts Λ/ℓ_P",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "rec",
+   "text": "(3.2) recurrence counts\nn_orb = 2πk r/ℓ_P  (T4)",
+   "rank": 1,
+   "col": 1.4,
+   "kind": "equation"
+  },
+  {
+   "id": "gam",
+   "text": "(3.3) boundary circulation\nΓ = 2π c_b Om",
+   "rank": 1,
+   "col": 2.6,
+   "kind": "equation"
+  },
+  {
+   "id": "set",
+   "text": "(3.4)–(3.5) depth set\nc_far = c (1 − z)²  (T1, E4)",
+   "rank": 2,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "spec",
+   "text": "(3.6) two spectral forms\nT2: exact rational identity",
+   "rank": 3,
+   "col": 0,
+   "kind": "check"
+  },
+  {
+   "id": "sun",
+   "text": "Table 3.3 depths\nSun 2.123108e−6, H at a₀ α²",
+   "rank": 3,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "def",
+   "text": "(3.7)–(3.9) integrated deficit\norders Δ₁, Δ₂, Δ₃  (V2, V3)",
+   "rank": 4,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "tab",
+   "text": "Table 3.4 grazing delay 123.655 μs\nT3, E1, E2: orders sum to exact",
+   "rank": 5,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "chk",
+   "text": "35 checks, all met",
+   "rank": 6,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "osc",
+   "to": "six"
+  },
+  {
+   "from": "osc",
+   "to": "rec"
+  },
+  {
+   "from": "osc",
+   "to": "gam"
+  },
+  {
+   "from": "six",
+   "to": "set"
+  },
+  {
+   "from": "rec",
+   "to": "set"
+  },
+  {
+   "from": "gam",
+   "to": "set"
+  },
+  {
+   "from": "set",
+   "to": "spec"
+  },
+  {
+   "from": "set",
+   "to": "sun"
+  },
+  {
+   "from": "spec",
+   "to": "def"
+  },
+  {
+   "from": "sun",
+   "to": "def"
+  },
+  {
+   "from": "def",
+   "to": "tab"
+  },
+  {
+   "from": "tab",
+   "to": "chk"
+  }
+ ]
+}

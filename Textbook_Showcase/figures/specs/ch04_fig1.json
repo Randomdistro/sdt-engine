@@ -1,0 +1,111 @@
+{
+ "out": "figures/ch04_fig1.svg",
+ "title": "Figure 4.1 - From six premises to the content received at a point",
+ "nodes": [
+  {
+   "id": "p",
+   "text": "P1–P6: contiguous spations, conserved relay,\nspherical dilution, bounded domain",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "ray",
+   "text": "(4.1)–(4.4) ray-length form\nΦ = (κε/ℓ)⟨L⟩",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "sh",
+   "text": "(4.7)–(4.8) shell counting\nProposition 4.2: only q = 2",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "p1",
+   "text": "Proposition 4.1 (T2)\nΦ = κ N ε, no net direction",
+   "rank": 2,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "fin",
+   "text": "(4.9)–(4.11) finite-shell offsets\nM = −2.837297  (T3, E2)",
+   "rank": 3,
+   "col": 0,
+   "kind": "check"
+  },
+  {
+   "id": "dis",
+   "text": "(4.12)–(4.15) displaced observer\nF = −(κε/ℓ)(s/3)ŝ",
+   "rank": 3,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "fid",
+   "text": "(4.17)–(4.18) fidelity\nδ ≤ 3.4e−64 per pass  (T5)",
+   "rank": 4,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "grad",
+   "text": "(4.16) |∇P| = P_conv / 3R\nthe input of Chapters 9–12",
+   "rank": 4,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "chk",
+   "text": "23 checks, all met",
+   "rank": 5,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "p",
+   "to": "ray"
+  },
+  {
+   "from": "p",
+   "to": "sh"
+  },
+  {
+   "from": "ray",
+   "to": "p1"
+  },
+  {
+   "from": "sh",
+   "to": "p1"
+  },
+  {
+   "from": "p1",
+   "to": "fin"
+  },
+  {
+   "from": "p1",
+   "to": "dis"
+  },
+  {
+   "from": "fin",
+   "to": "fid"
+  },
+  {
+   "from": "dis",
+   "to": "grad"
+  },
+  {
+   "from": "fid",
+   "to": "chk"
+  },
+  {
+   "from": "grad",
+   "to": "chk"
+  }
+ ]
+}

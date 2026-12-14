@@ -1,0 +1,122 @@
+{
+ "out": "figures/ch06_fig1.svg",
+ "title": "Figure 6.1 - From units to the measured namespace",
+ "nodes": [
+  {
+   "id": "dim",
+   "text": "base dimensions M, L, T, K\nunit bridges: second, kelvin, e",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "bk",
+   "text": "(6.1) D w = 0\nBuckingham count n − rank D",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "hom",
+   "text": "32 relations of Chapters 1–9\nhomogeneous (V2)",
+   "rank": 1,
+   "col": 2,
+   "kind": "check"
+  },
+  {
+   "id": "t61",
+   "text": "Table 6.1: S1–S4, counts 1, 2, 2, 6\n(T2, exact rational)",
+   "rank": 2,
+   "col": 0,
+   "kind": "result"
+  },
+  {
+   "id": "op",
+   "text": "matched operational definitions\nsix speed roles kept apart",
+   "rank": 2,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "ch",
+   "text": "three chains:\nmechanical, spectral, thermal",
+   "rank": 3,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "pl",
+   "text": "(6.2)–(6.4) Planck comparison\nroots x₃, x₄, x₅  (V1, E1)",
+   "rank": 4,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "red",
+   "text": "Table 6.2 redundancies\nof the stored constants (T3)",
+   "rank": 4,
+   "col": 2,
+   "kind": "check"
+  },
+  {
+   "id": "ns",
+   "text": "Table 6.4: the 47 entries of `measured`\nuncertainty and traceability",
+   "rank": 5,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "chk",
+   "text": "51 checks, all met",
+   "rank": 6,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "dim",
+   "to": "bk"
+  },
+  {
+   "from": "dim",
+   "to": "hom"
+  },
+  {
+   "from": "bk",
+   "to": "t61"
+  },
+  {
+   "from": "hom",
+   "to": "op"
+  },
+  {
+   "from": "t61",
+   "to": "ch"
+  },
+  {
+   "from": "op",
+   "to": "ch"
+  },
+  {
+   "from": "ch",
+   "to": "pl"
+  },
+  {
+   "from": "ch",
+   "to": "red"
+  },
+  {
+   "from": "pl",
+   "to": "ns"
+  },
+  {
+   "from": "red",
+   "to": "ns"
+  },
+  {
+   "from": "ns",
+   "to": "chk"
+  }
+ ]
+}

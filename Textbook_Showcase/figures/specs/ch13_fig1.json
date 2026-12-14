@@ -1,0 +1,100 @@
+{
+ "out": "figures/ch13_fig1.svg",
+ "title": "Figure 13.1 - From the movement budget to directional resistance and the radiative endpoint",
+ "nodes": [
+  {
+   "id": "b",
+   "text": "(13.1)–(13.3) budget v_circ² + v² = c²\nχ² + β² = 1",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "r",
+   "text": "(13.4)–(13.6) recurrence and\noscillator rate dτ/dt = χ",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "c",
+   "text": "(13.7)–(13.9) round-trip closure\nL = L₀/γ",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "a",
+   "text": "(13.10)–(13.14) action, E = γE₀\nE² − c²p² = E₀²",
+   "rank": 2,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "d",
+   "text": "(13.15)–(13.19) directional resistance\nγ³ along, γ across",
+   "rank": 3,
+   "col": 0,
+   "kind": "result"
+  },
+  {
+   "id": "z",
+   "text": "(13.20)–(13.23) engine depth\nand the relay duration",
+   "rank": 3,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "e",
+   "text": "(13.24)–(13.27) changing environment,\ncircular branch, radiative endpoint",
+   "rank": 4,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "k",
+   "text": "39 checks, all met",
+   "rank": 5,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "b",
+   "to": "r"
+  },
+  {
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "from": "r",
+   "to": "a"
+  },
+  {
+   "from": "c",
+   "to": "a"
+  },
+  {
+   "from": "a",
+   "to": "d"
+  },
+  {
+   "from": "a",
+   "to": "z"
+  },
+  {
+   "from": "d",
+   "to": "e"
+  },
+  {
+   "from": "z",
+   "to": "e"
+  },
+  {
+   "from": "e",
+   "to": "k"
+  }
+ ]
+}

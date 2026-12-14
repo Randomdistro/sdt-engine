@@ -1,0 +1,85 @@
+{
+ "out": "figures/ch12_fig1.svg",
+ "title": "Figure 12.1 - From a moving form in the arrival to resistance and the convergence floor",
+ "nodes": [
+  {
+   "id": "arr",
+   "text": "(12.1a) arrival weighted by motion\nφ' = (Φ/4π)(1 + v·n/c)",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "mom",
+   "text": "(12.1)–(12.3) p = m v\nm = Φ V_disp / (3 ℓ_P³ c²)",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "rad",
+   "text": "(12.4) exclusion radius\nR_excl = (3V/4π)^(1/3)",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "eng",
+   "text": "(12.5)–(12.6) engaged and wake\n8πb³/7 and 4πb³/21",
+   "rank": 2,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "fl",
+   "text": "(12.7)–(12.8) convergence floor\na = 7c²/(6 R_CMB) = 1.100606e−10 m s⁻²",
+   "rank": 3,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "nuc",
+   "text": "(12.9) nuclear volume ledger\nTable 12.2: reduction = B/(Mc²)",
+   "rank": 4,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "chk",
+   "text": "27 checks, all met",
+   "rank": 5,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "arr",
+   "to": "mom"
+  },
+  {
+   "from": "arr",
+   "to": "rad"
+  },
+  {
+   "from": "mom",
+   "to": "eng"
+  },
+  {
+   "from": "rad",
+   "to": "eng"
+  },
+  {
+   "from": "eng",
+   "to": "fl"
+  },
+  {
+   "from": "fl",
+   "to": "nuc"
+  },
+  {
+   "from": "nuc",
+   "to": "chk"
+  }
+ ]
+}

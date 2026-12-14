@@ -1,0 +1,111 @@
+{
+ "out": "figures/ch08_fig1.svg",
+ "title": "Figure 8.1 - From the state space to a numerically admissible evolution",
+ "nodes": [
+  {
+   "id": "ss",
+   "text": "(8.1) admissible state space\nequalities and inequalities",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "ex",
+   "text": "(8.2)–(8.3) existence, uniqueness\nLipschitz; V_eng = 8π b³/7",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "ref",
+   "text": "(8.4) reference model u' = P u\nP = I − f L on a contact graph",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "p1",
+   "text": "Proposition 8.1: conservation, positivity\nf ≤ 1/d_max (T1, E2)",
+   "rank": 2,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "p2",
+   "text": "Proposition 8.2: spectral limit\nTables 8.2, 8.3 (six graphs)",
+   "rank": 3,
+   "col": 0,
+   "kind": "result"
+  },
+  {
+   "id": "p3",
+   "text": "Props 8.3, 8.4: relaxation (8.6)\norders 2 and 4  (E5, E6)",
+   "rank": 3,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "arr",
+   "text": "(8.5), (8.7) arrest and divergence\nconvergent iff ab > 1  (T2)",
+   "rank": 4,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "ref2",
+   "text": "(8.8) refusal is not a singularity\nhalf-angle form exact  (E7, T4)",
+   "rank": 4,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "chk",
+   "text": "101 checks, all met",
+   "rank": 5,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "ss",
+   "to": "ex"
+  },
+  {
+   "from": "ss",
+   "to": "ref"
+  },
+  {
+   "from": "ex",
+   "to": "p1"
+  },
+  {
+   "from": "ref",
+   "to": "p1"
+  },
+  {
+   "from": "p1",
+   "to": "p2"
+  },
+  {
+   "from": "p1",
+   "to": "p3"
+  },
+  {
+   "from": "p2",
+   "to": "arr"
+  },
+  {
+   "from": "p3",
+   "to": "ref2"
+  },
+  {
+   "from": "arr",
+   "to": "chk"
+  },
+  {
+   "from": "ref2",
+   "to": "chk"
+  }
+ ]
+}

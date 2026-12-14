@@ -1,0 +1,32 @@
+@@BEFORE ## 4.2 Premises
+![Impression 4.1: nested shells around a solid centre, with more spations in the outer shells and each pushing less](../figures/ch04_imp1.svg)
+
+*Impression 4.1. Artist's impression: schematic, not to scale, not data. Shell $d$ holds spations in proportion to $d^2$, and each delivers in proportion to $1/d^2$, so every shell pushes on the centre by the same amount: the dots multiply outward while the arrows thin.*
+
+![Figure 4.1: flowchart from the six premises to the content received at a point](../figures/ch04_fig1.svg)
+
+*Figure 4.1. Flowchart of the chapter. Boxes name the premise (blue), the equations (amber), the results (red) and the executed checks of the output of record (green).*
+
+@@AFTER *Proposition 4.2.* Only $q = 2$
+![Figure 4.2: total content of N shells for four kernel exponents on logarithmic axes](../figures/ch04_fig2.svg)
+
+*Figure 4.2. The total content $\sum_{d\le N}d^{\,2-q}$ of (4.8), in units of the first shell, for $q=0,1,2,3$ at $N=1,2,4,\dots,256$ (9 points), computed by direct summation. The total is linear in $N$ only for $q=2$; for $q=1$ it follows $N(N+1)/2$ exactly and for $q=3$ the harmonic sum $\ln N+\gamma$.*
+
+| $q$ | contribution of shell $d$ | total over $N$ shells | at $N=5.894491\times10^{61}$ |
+|---|---|---|---|
+| 0 | $d^{2}$ | $\sim N^3/3$ | $6.8\times10^{184}$ |
+| 1 | $d$ | $N(N+1)/2$ | $1.7\times10^{123}$ |
+| 2 | $1$ | $N$ | $5.9\times10^{61}$ |
+| 3 | $d^{-1}$ | $\ln N+\gamma$ | $142.8$ |
+
+Table 4.1. Comparison of the kernel exponents of (4.8). Only the inverse square, $q=2$, gives a contribution that is the same for every shell and a total that is linear in the shell count; the entries are DERIVED from (4.8) and evaluated at the engine's $N$.
+
+@@AFTER \tag{4.12}
+![Figure 4.3: an observer displaced from the centre of a ball, with a short ray, a long ray and the net push toward the centre](../figures/ch04_fig3.svg)
+
+*Figure 4.3. Diagram of (4.12) and (4.13). An observer displaced by $s$ from the centre of a ball of radius $R$ has rays of length $R-s$ on the near side and $R+s$ through the centre; the side with the longer rays delivers more, and the net directional content points to the centre. $\theta$ is measured from $\hat s$.*
+
+@@AFTER Table 4.2. Scalar content of a displaced observer (executed).
+![Figure 4.4: scalar content of a displaced observer against the displacement, exact and two-term form](../figures/ch04_fig4.svg)
+
+*Figure 4.4. The scalar content $\Phi(s)/\Phi(0)$ of (4.14) against $\epsilon=s/R$ (100 points), with the two-term form of Table 4.3. The marked values are those of the table; the content falls to exactly one half at the edge of the domain.*

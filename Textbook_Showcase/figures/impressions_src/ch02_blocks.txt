@@ -1,0 +1,39 @@
+@@BEFORE ## 2.2 Conventions and premises
+![Impression 2.1: a central solid sphere with its twelve contact neighbours on the cuboctahedral directions, arrivals pushing inward](../figures/ch02_imp1.svg)
+
+*Impression 2.1. Artist's impression: schematic, not to scale, not data. A central solid sphere with its twelve contact neighbours on the cuboctahedral directions; three neighbours on the near side are omitted so that the centre shows. Arrivals push inward from outside.*
+
+![Figure 2.1: flowchart from a place on the sphere to the symmetric direction sets](../figures/ch02_fig1.svg)
+
+*Figure 2.1. Flowchart of the chapter. Boxes name the premise (blue), the equations (amber), the results (red) and the executed checks of the output of record (green).*
+
+@@AFTER Table 2.1. Relative error of the separation
+![Figure 2.2: relative error of three separation forms against the distance from the antipode](../figures/ch02_fig2.svg)
+
+*Figure 2.2. Relative error in $\varepsilon=\pi-\psi$ of the three separation forms against the distance from the antipode (5 rows, test T2; the values are the executed lines of the output of record). The arccos and haversine errors grow as $u/\varepsilon^2$ and $2u/\varepsilon^2$ (Table 2.2) until no digit is left; the engine's value follows $2.22\times10^{-16}/\varepsilon$, below the registered budget $50u/\varepsilon$ at every row.*
+
+@@AFTER Table 2.3. Finite-source cap against the point-source value
+![Figure 2.3: finite-source cap relative to the point-source value against a/d](../figures/ch02_fig3.svg)
+
+*Figure 2.3. The finite-source cap relative to the point-source value, $\Omega_{\rm cap}/(\pi a^2/d^2)$, from the closed form (2.6) at $a/d=0.01,\dots,0.97$ (97 points), with the four-term series. The marked values are those of Table 2.3 (E3). The series follows the closed form to about $a/d=0.5$ and departs as the next term $7x^4/128$ grows.*
+
+@@AFTER of the sphere of directions. The remaining $0.196152$
+![Figure 2.4: tangent caps on two great circles of the sphere of directions](../figures/ch02_fig4.svg)
+
+*Figure 2.4. Diagram of the cover (2.7) on two great circles of the sphere of directions. Perpendicular to $[111]$ the circle passes through six vertices $60^\circ$ apart, and the $30^\circ$ caps are tangent and close it. Perpendicular to $[001]$ it passes through four vertices $90^\circ$ apart, leaving gaps of $30^\circ$ centred on the square holes, $45^\circ$ from the four nearest vertices and $15^\circ$ beyond the caps (test T8). Angles are drawn to scale.*
+
+@@AFTER Both sets cover the same fraction of directions
+| | cuboctahedral (dodecardinal) set | icosahedral set |
+|---|---|---|
+| directions | $(\pm1,\pm1,0)/\sqrt2$ and permutations | the 12 vertices of the regular icosahedron |
+| nearest separation | $60^\circ$ exactly | $63.4349488^\circ$ |
+| neighbours of one direction | 4 at $60^\circ$, 2 at $90^\circ$, 4 at $120^\circ$, 1 at $180^\circ$ | 5 at $63.4349^\circ$, 5 at $116.5651^\circ$, 1 at $180^\circ$ |
+| $30^\circ$ caps | tangent; rigid shell | do not touch; gap (1.11) |
+| fraction of directions covered | 0.803848 | 0.803848 |
+| holes | 14: 8 triangular ($35.2644^\circ$), 6 square ($45^\circ$) | 20 triangular ($37.3774^\circ$) |
+| cells of equal solid angle $\pi/3$ | spherical rhombi | spherical pentagons |
+| edges of the cell tiling $E$ | 24 | 30 |
+| relay front (Chapter 1) | anisotropic by $\sqrt2$ (face-centred cubic) | direction set of the isotropic network |
+| executed in | T8, E2, E4 | T6, E2, E4 |
+
+Table 2.4. Comparison of the two symmetric twelve-direction sets, with the executed values of the tests named in the last row.

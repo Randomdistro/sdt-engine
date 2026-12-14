@@ -1,0 +1,103 @@
+Chapter 4 instruments - shell cancellation
+
+
+== V0 helper validation (known answers) ==
+[PASS] V0    integrate sin over [0, pi] = 2                                                 value 2.000000000000e+00 expected 2.000000000000e+00 err 3.331e-16 (tol 1e-13)
+[PASS] V0    integrate x^7 over [0, 1] = 1/8                                                value 1.250000000000e-01 expected 1.250000000000e-01 err 2.220e-15 (tol 1e-14)
+[PASS] V0    integrate exp over [-1, 1] = e - 1/e                                           value 2.350402387288e+00 expected 2.350402387288e+00 err 5.668e-16 (tol 1e-13)
+[PASS] V0    root of cos x - x = 0.739085133215161                                          value 7.390851332152e-01 expected 7.390851332152e-01 err 2.253e-15 (tol 1e-13)
+[PASS] V0    root of x^2 - 2 on [1, 2] = sqrt 2                                             value 1.414213562373e+00 expected 1.414213562373e+00 err 2.983e-15 (tol 1e-13)
+[PASS] V0    compensated sum 1 + 10^6 x 1e-16 = 1 + 1e-10                                   value 1.000000000100e+00 expected 1.000000000100e+00 err 0.000e+00 (tol 1e-15)
+
+INSTRUMENT VALIDATION (known answers)
+    ball R= 1  points = 7  (known 7)
+    ball R= 2  points = 33  (known 33)
+    ball R= 3  points = 123  (known 123)
+    ball R= 4  points = 257  (known 257)
+    ball R= 5  points = 515  (known 515)
+    ball R=10  points = 4169  (known 4169)
+[PASS] V1    lattice-point counts in balls
+    sum |p|^-6  = 8.401908  (known 8.40192)
+    sum |p|^-12 = 6.202149  (known 6.20215)
+[PASS] V2    simple-cubic lattice sums
+    theta route: Z(6) = 6.202149045047  Z(3) = 8.401923975
+[PASS] V3    theta representation Z(6) vs direct sum |p|^-12 (ball R = 64)                  value 6.202149045047e+00 expected 6.202149045046e+00 err 1.216e-13 (tol 1e-12)
+[PASS] V3    theta representation Z(3) vs direct sum |p|^-6 (ball R = 64; tail 1.9e-6)      value 8.401923974828e+00 expected 8.401907993706e+00 err 1.902e-06 (tol 5e-06)
+
+T3  LATTICE SHELL IDENTITY  (continuum value of each sum is R)
+        R         S_pt(R)        S_sph(R)        S_pt-R       S_sph-R
+       16       15.265937       15.375883     -0.734063     -0.624117
+       32       31.275617       31.388057     -0.724383     -0.611943
+       64       63.287781       63.401465     -0.712219     -0.598535
+      128      127.282202      127.396508     -0.717798     -0.603492
+      256      255.288226      255.402843     -0.711774     -0.597157
+[PASS] T3    |S - R| <= 1 for all R
+
+    single-source kernel: exact sphere-target fraction / point kernel - 1
+    d=  1  exact/point - 1 = +0.095503   leading-order a^2/(4d^2) = +0.079577
+    d=  2  exact/point - 1 = +0.020728   leading-order a^2/(4d^2) = +0.019894
+    d=  3  exact/point - 1 = +0.009002   leading-order a^2/(4d^2) = +0.008842
+    d=  5  exact/point - 1 = +0.003204   leading-order a^2/(4d^2) = +0.003183
+    d= 10  exact/point - 1 = +0.000797   leading-order a^2/(4d^2) = +0.000796
+    d=100  exact/point - 1 = +0.000008   leading-order a^2/(4d^2) = +0.000008
+
+T4  DISPLACED OBSERVER  (continuum: |F| = s/3, toward ball centre => x-component negative)
+    R= 64 s= 4  Fx=-1.33333 Fy=+3.47e-16 Fz=-1.26e-16  |F|=1.33333  s/3=1.33333  rel.diff=1.049e-06
+    R= 96 s= 8  Fx=-2.66667 Fy=+1.17e-15 Fz=-4.07e-17  |F|=2.66667  s/3=2.66667  rel.diff=6.472e-07
+    R= 96 s=24  Fx=-8.00005 Fy=+4.27e-16 Fz=-1.91e-17  |F|=8.00005  s/3=8.00000  rel.diff=6.083e-06
+[PASS] T4    |F| within 2% of s/3, directed toward centre
+
+T5  RELAY FIDELITY  (per-hop loss delta; sum_{d=1}^{N} (1-delta)^d)
+    N=   1000 delta=1.0e-04  direct=951.575897308  closed=951.575897308  N(1-N*delta/2)=950.000000000  rel(direct,closed)=1.19e-16
+    N= 100000 delta=1.0e-07  direct=99501.657508664  closed=99501.657508664  N(1-N*delta/2)=99500.000000000  rel(direct,closed)=0.00e+00
+[PASS] T5    closed form equals direct summation
+
+T6  ENGINE IMPLEMENTATION (Engine/include/sdt/laws.hpp)
+    l_P     = 1.616255e-35 m     (measured::l_P, stored numeric)
+    R_CMB   = 9.527000e+26 m     (measured::R_CMB)
+    T_CMB   = 2.7255 K      a_rad = 7.5657e-16 J m^-3 K^-4
+    u_CMB   = 4.174783e-14 J/m^3
+    N       = 5.894491e+61
+    eps     = 1.762640e-118 J
+    Phi     = 1.038986e-56 J
+    P_conv  = 2.460822e+48 Pa
+    grad P  = 8.609992e+20 Pa/m   (convergence_floor::pressure_gradient)
+    N*eps = 1.038986e-56   N*u_CMB = 2.460822e+48   P_conv/(3R) = 8.609992e+20
+[PASS] T6    Phi = N eps ; P_conv = N u_CMB ; grad P = P_conv/(3R)
+
+DERIVED FIGURES FOR THE CHAPTER
+    relay fidelity: per-hop loss for a 1% departure from N*eps: delta <= 0.02/N = 3.393e-64
+    kernel exponent q (3-D): Phi ~ N^(3-q): q=1 -> N^2 = 3.475e+123 ; q=0 -> N^3 = 2.048e+185 (in units of N)
+
+E1  MADELUNG CONSTANT FROM THE THETA REPRESENTATION
+    Z(1) = sum' |p|^-2 (regularised) = -8.913632918 ; M = Z(1)/pi = -2.8372974795 ; M/4 = -0.709324370
+[PASS] E1    M = Z(1)/pi vs the simple-cubic Madelung sum -2.837297479                      value -2.837297479481e+00 expected -2.837297479000e+00 err 4.806e-10 (tol 1e-09)
+
+E2  OFFSET OF THE POINT-KERNEL SUM: S_pt(R) - R -> M/4
+    R= 16  S_pt - R = -0.734063   M/4 = -0.709324   difference -0.0247
+    R= 32  S_pt - R = -0.724383   M/4 = -0.709324   difference -0.0151
+    R= 64  S_pt - R = -0.712219   M/4 = -0.709324   difference -0.0029
+    R=128  S_pt - R = -0.717798   M/4 = -0.709324   difference -0.0085
+    R=256  S_pt - R = -0.711774   M/4 = -0.709324   difference -0.0024
+[PASS] E2    S_pt(R) - R within 0.03 of M/4 at every R (worst difference)                   value 2.473871749621e-02 expected 0.000000000000e+00 err 2.474e-02 (tol 3e-02)
+
+E3  OFFSET OF THE SPHERE-TARGET SUM
+    Z(2) = 16.532315960 ; D(infinity) from the series (k <= 12) = 0.1149280 ; D(256) = 0.1146171 ; tail estimate 1/(4 pi R) = 3.11e-04
+    S_pt - R -> -0.709324 ; S_sph - R -> -0.594396 (M/4 + D)
+[PASS] E3    D(256) = S_sph - S_pt vs the series for D (within 1e-3)                        value 1.146171158364e-01 expected 1.149279641529e-01 err 3.108e-04 (tol 1e-03)
+
+E4  DISPLACED OBSERVER, ALL ORDERS (R = 1, s = e)
+[PASS] E4    <L>/R closed form vs angular quadrature, s/R = 0.1                             value 9.966599712688e-01 expected 9.966599712688e-01 err 3.342e-16 (tol 1e-12)
+    s/R = 0.1 : Phi(s)/Phi(0) = 0.996659971269 ; 1 - e^2/3 - e^4/15 = 0.996660000000
+[PASS] E4    <L>/R closed form vs angular quadrature, s/R = 0.5                             value 9.119796082505e-01 expected 9.119796082505e-01 err 4.870e-16 (tol 1e-12)
+    s/R = 0.5 : Phi(s)/Phi(0) = 0.911979608251 ; 1 - e^2/3 - e^4/15 = 0.912500000000
+[PASS] E4    <L>/R closed form vs angular quadrature, s/R = 0.9                             value 6.554009461227e-01 expected 6.554009461227e-01 err 5.082e-16 (tol 1e-12)
+    s/R = 0.9 : Phi(s)/Phi(0) = 0.655400946123 ; 1 - e^2/3 - e^4/15 = 0.686260000000
+[PASS] E4    series 1 - sum_{j<=12} e^2j/(4 j^2 - 1) vs closed form at e = 0.5              value 9.119796082787e-01 expected 9.119796082505e-01 err 3.088e-11 (tol 1e-09)
+[PASS] E4    <L cos(theta)>/R = -s/(3R) at e = 0.9                                          value -3.000000000000e-01 expected -3.000000000000e-01 err 1.850e-16 (tol 1e-12)
+    s/R = 0.25 (the lattice case R = 96, s = 24): Phi(s)/Phi(0) = 0.978899022
+
+E5  EDGE VALUE
+[PASS] E5    Phi(s)/Phi(0) at s/R = 1 - 1e-12 equals 1/2                                    value 5.000000000142e-01 expected 5.000000000000e-01 err 1.416e-11 (tol 1e-10)
+
+ALL CRITERIA MET (23 checks)

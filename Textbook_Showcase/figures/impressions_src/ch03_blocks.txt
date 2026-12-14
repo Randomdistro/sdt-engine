@@ -1,0 +1,36 @@
+@@BEFORE ## 3.2 Duration is an oscillator count
+![Impression 3.1: a row of solid spations whose hop length shrinks toward a solid body](../figures/ch03_imp1.svg)
+
+*Impression 3.1. Artist's impression: schematic, not to scale, not data. Hop length $\ell(1-z)$ shortens toward a solid body, where the depth $z$ is larger; the relay passes one contact per count of the local oscillator, and the arrivals push toward the body.*
+
+![Figure 3.1: flowchart from a count of contacts to the delay of a grazing signal](../figures/ch03_fig1.svg)
+
+*Figure 3.1. Flowchart of the chapter. Boxes name the premise (blue), the equations (amber), the results (red) and the executed checks of the output of record (green).*
+
+@@AFTER The domain is $0\le z\le1$.
+![Figure 3.2: far-frame relay speed against depth for the two second-order candidates](../figures/ch03_fig2.svg)
+
+*Figure 3.2. The far-frame relay speed $c_{\rm far}/c$ against the depth $z$ for the closure form $c(1-z)^2$ of (3.5) and the shared form $c(1-2z)$ (51 points, $z=0,\dots,0.5$). The two agree at first order and separate at second order, by $0.81$ against $0.80$ at $z=0.1$; the shared form reaches zero at $z=1/2$, the closure form at $z=1$.*
+
+@@AFTER with $l_i=\sqrt{r_i^2-b^2}$
+![Figure 3.3: a straight ray of impact parameter b past a body, with the end radii r1 and r2 and the path lengths l1 and l2](../figures/ch03_fig3.svg)
+
+*Figure 3.3. Diagram of the path in (3.8). A straight ray of impact parameter $b$ meets the body's depth profile $z=\mathrm{Om}/r$; its end points lie at radii $r_1$ and $r_2$, at path lengths $l_1$ and $l_2$ from the foot of the perpendicular. The drawing is a schematic with $b$ equal to the radius of the body, as in the grazing case of Table 3.4.*
+
+@@AFTER Table 3.4. Order-by-order decomposition of the grazing delay
+![Figure 3.4: contributions of the first three orders of the grazing delay on a logarithmic scale](../figures/ch03_fig4.svg)
+
+*Figure 3.4. The three orders of the grazing delay of Table 3.4, relative to the first order, on a logarithmic scale (the executed $\Delta_1,\Delta_2,\Delta_3$ of the output of record): $1$, $7.953\times10^{-7}$ and $1.437\times10^{-12}$. Each order is smaller than the last by about six orders of magnitude at the solar surface, since the expansion parameter is $z\approx2\times10^{-6}$.*
+
+@@AFTER **The two second-order candidates.**
+| quantity | closure form $c(1-z)^2$ | shared form $c(1-2z)$ |
+|---|---|---|
+| coefficient of $z$ in $1/c_{\rm far}-1/c$ (in units of $1/c$) | 2 | 2 |
+| coefficient of $z^2$ | 3 | 4 |
+| series of $1/c_{\rm far}-1/c$ | $2z+3z^2+4z^3+\cdots$ | $2z+4z^2+8z^3+\cdots$ |
+| far-frame speed at $z=0.1$ | $0.81\,c$ | $0.80\,c$ |
+| far-frame speed at $z=0.5$ | $0.25\,c$ | $0$ |
+| relative difference of the two deficits | $z/2$, which is $1.0616\times10^{-6}$ at the solar surface | |
+| input status | CALIBRATED(1): the exponent is fixed by the measured solar spectral shift and the first-order Shapiro coefficient | candidate form |
+
+Table 3.5. Comparison of the two second-order candidates for the far-frame relay speed. The entries are the algebra of (3.5) and (3.7) and test E3; the value at the solar surface is $z/2$ with $z=2.123108\times10^{-6}$.

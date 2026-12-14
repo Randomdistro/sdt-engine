@@ -1,0 +1,74 @@
+{
+ "out": "figures/ch20_fig1.svg",
+ "title": "Figure 20.1 - From the alpha-base map to the table and the rearrangement identities",
+ "nodes": [
+  {
+   "id": "m",
+   "text": "(20.1)–(20.2) alpha base\n(Z,A) = (2,4) + n_d(1,2) + n_t(1,3)",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "w",
+   "text": "(20.3)–(20.4) wedge\nZ ≤ N ≤ 2Z − 2",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "h",
+   "text": "(20.5) helion base\nlight species",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "t",
+   "text": "Table 20.1: 287 records\n284 alpha-valid",
+   "rank": 2,
+   "col": 1,
+   "kind": "result"
+  },
+  {
+   "id": "r",
+   "text": "(20.6)–(20.7) rearrangement and\nunimodular relabelling",
+   "rank": 3,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "c",
+   "text": "checks T1–T5, V1: 0 mismatches",
+   "rank": 4,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "m",
+   "to": "w"
+  },
+  {
+   "from": "m",
+   "to": "h"
+  },
+  {
+   "from": "w",
+   "to": "t"
+  },
+  {
+   "from": "h",
+   "to": "t"
+  },
+  {
+   "from": "t",
+   "to": "r"
+  },
+  {
+   "from": "r",
+   "to": "c"
+  }
+ ]
+}

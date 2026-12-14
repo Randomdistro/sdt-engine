@@ -1,0 +1,5 @@
+RUN 1 — INTERRUPTED BEFORE OUTPUT FLUSH
+
+The Showcase runner built `ch40_compact_objects_and_singularity_tests.cpp`; execution entered the long radial integration. The initial step schedule scales as delta squared through coordinate time 1e4 and did not reach the buffered output within the review interval. Ctrl-C stopped the process. No numerical output was captured and no reader value was promoted from this run.
+
+Run 2 is registered to use a relative delta step. Acceptance criteria remain the same; the revised integration schedule will be checked against the same exact antiderivatives and asymptotic values.

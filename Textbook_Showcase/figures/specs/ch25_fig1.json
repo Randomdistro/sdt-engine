@@ -1,0 +1,74 @@
+{
+ "out": "figures/ch25_fig1.svg",
+ "title": "Figure 25.1 - From the circulation ladder to spectral routes and isotope shifts",
+ "nodes": [
+  {
+   "id": "l",
+   "text": "(25.1)–(25.3) ladder\nv, r, z = (Zα/n)²",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "s",
+   "text": "(25.4)–(25.5) spectral scale\ntwo routes, Lyα/Hα = 5/27",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "m",
+   "text": "(25.6)–(25.10) reduced mass\nisotope shifts",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "t",
+   "text": "Table 25.1 executed shifts\nH, D, T, He-3",
+   "rank": 2,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "a",
+   "text": "25.4 approximation scale\n(Zα/n)² = 53.25 ppm",
+   "rank": 2,
+   "col": 0,
+   "kind": "result"
+  },
+  {
+   "id": "k",
+   "text": "checks T1–T4, V1",
+   "rank": 3,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "l",
+   "to": "s"
+  },
+  {
+   "from": "l",
+   "to": "m"
+  },
+  {
+   "from": "s",
+   "to": "a"
+  },
+  {
+   "from": "m",
+   "to": "t"
+  },
+  {
+   "from": "a",
+   "to": "k"
+  },
+  {
+   "from": "t",
+   "to": "k"
+  }
+ ]
+}

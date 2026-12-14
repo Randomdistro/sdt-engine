@@ -1,0 +1,187 @@
+
+== V0 helper validation (known answers) ==
+[PASS] V0    integrate sin over [0, pi] = 2                                                 value 2.000000000000e+00 expected 2.000000000000e+00 err 3.331e-16 (tol 1e-13)
+[PASS] V0    integrate x^7 over [0, 1] = 1/8                                                value 1.250000000000e-01 expected 1.250000000000e-01 err 2.220e-15 (tol 1e-14)
+[PASS] V0    integrate exp over [-1, 1] = e - 1/e                                           value 2.350402387288e+00 expected 2.350402387288e+00 err 5.668e-16 (tol 1e-13)
+[PASS] V0    root of cos x - x = 0.739085133215161                                          value 7.390851332152e-01 expected 7.390851332152e-01 err 2.253e-15 (tol 1e-13)
+[PASS] V0    root of x^2 - 2 on [1, 2] = sqrt 2                                             value 1.414213562373e+00 expected 1.414213562373e+00 err 2.983e-15 (tol 1e-13)
+[PASS] V0    compensated sum 1 + 10^6 x 1e-16 = 1 + 1e-10                                   value 1.000000000100e+00 expected 1.000000000100e+00 err 0.000e+00 (tol 1e-15)
+
+== V1 relay update, f = 1/3, one step ==
+[PASS] V1    central three cells each hold 1/3 (cell 3)                                     value 3.333333333333e-01 expected 3.333333333333e-01 err 0.000e+00 (tol 1e-15)
+[PASS] V1    central three cells each hold 1/3 (cell 4)                                     value 3.333333333333e-01 expected 3.333333333333e-01 err 1.665e-16 (tol 1e-15)
+[PASS] V1    central three cells each hold 1/3 (cell 5)                                     value 3.333333333333e-01 expected 3.333333333333e-01 err 0.000e+00 (tol 1e-15)
+[PASS] V1    total content is 1                                                             value 1.000000000000e+00 expected 1.000000000000e+00 err 0.000e+00 (tol 1e-15)
+
+== V2 log-variable quadrature of the accumulated displacement ==
+[PASS] V2    s = 2, T = 1e4 vs (T^(1-s) - 1)/(1-s)                                          value 9.999000000000e-01 expected 9.999000000000e-01 err 5.552e-16 (tol 1e-12)
+[PASS] V2    s = 1, T = 1e4 vs ln T                                                         value 9.210340371976e+00 expected 9.210340371976e+00 err 1.736e-15 (tol 1e-12)
+
+== V3 step_locus on a known path ==
+[PASS] V3    (-1,0,0) advanced +x by 0.5 is (-0.5,0,0): distance to the reference           value 0.000000000000e+00 expected 0.000000000000e+00 err 0.000e+00 (tol 1e-12)
+[PASS] V3    radius 0.5                                                                     value 5.000000000000e-01 expected 5.000000000000e-01 err 0.000e+00 (tol 1e-12)
+
+== V4 graph builder and power iteration on known spectra ==
+[PASS] V4    degrees of the chain, square and simple cubic graphs are 2, 4, 6
+[PASS] V4    chain (64 cells): lambda_max = 4                                               value 4.000000000000e+00 expected 4.000000000000e+00 err 0.000e+00 (tol 1e-08)
+[PASS] V4    square (16 x 16): lambda_max = 8                                               value 8.000000000000e+00 expected 8.000000000000e+00 err 0.000e+00 (tol 1e-08)
+[PASS] V4    simple cubic (8^3): lambda_max = 12                                            value 1.200000000000e+01 expected 1.200000000000e+01 err 0.000e+00 (tol 1e-08)
+
+== T1 positivity and conservation of the relay update (one-dimensional case of the reference model) ==
+[SYNTHETIC] relay fraction f declared per run; 201 cells, 50 steps (double precision); 25 cells, 8 steps (exact rational)
+[PASS] T1    double precision, total content, f = 0.250000                                  value 1.000000000000e+00 expected 1.000000000000e+00 err 2.220e-16 (tol 1e-12)
+[PASS] T1    double precision, minimum content >= 0 for f = 0.250000
+       f = 0.25: total 1.000000000000e+00, minimum cell content 0.000000e+00, maximum 7.958924e-02
+[PASS] T1    double precision, total content, f = 0.500000                                  value 1.000000000000e+00 expected 1.000000000000e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T1    double precision, minimum content >= 0 for f = 0.500000
+       f = 0.50: total 1.000000000000e+00, minimum cell content 0.000000e+00, maximum 1.122752e-01
+[PASS] T1    double precision, minimum content < 0 for f = 0.550000
+       f = 0.55: total 9.999999999999e-01, minimum cell content -5.279779e+02, maximum 5.337669e+02
+[PASS] T1    double precision, minimum content < 0 for f = 0.750000
+       f = 0.75: total 1.004466209381e+00, minimum cell content -7.209198e+13, maximum 7.304363e+13
+[PASS] T1    double precision, minimum content < 0 for f = 1.000000
+       f = 1.00: total 1.401423000000e+06, minimum cell content -4.869499e+22, maximum 4.941993e+22
+[PASS] T1    exact: total content = 1 and sign of the minimum correct, f = 1/4
+[PASS] T1    exact: total content = 1 and sign of the minimum correct, f = 1/2
+[PASS] T1    exact: total content = 1 and sign of the minimum correct, f = 3/5
+[PASS] T1    exact: total content = 1 and sign of the minimum correct, f = 3/4
+[PASS] T1    exact: total content = 1 and sign of the minimum correct, f = 1/1
+
+== T2 arrest and accumulated displacement, I(T) = int_1^T t^(-ab) dt ==
+       ab = 0.5, T = 1e+02: I = 1.800000000e+01
+       ab = 0.5, T = 1e+04: I = 1.980000000e+02
+       ab = 0.5, T = 1e+06: I = 1.998000000e+03
+       ab = 0.5, T = 1e+08: I = 1.999800000e+04
+       ab = 1.0, T = 1e+02: I = 4.605170186e+00
+       ab = 1.0, T = 1e+04: I = 9.210340372e+00
+       ab = 1.0, T = 1e+06: I = 1.381551056e+01
+       ab = 1.0, T = 1e+08: I = 1.842068074e+01
+       ab = 2.0, T = 1e+02: I = 9.900000000e-01
+       ab = 2.0, T = 1e+04: I = 9.999000000e-01
+       ab = 2.0, T = 1e+06: I = 9.999990000e-01
+       ab = 2.0, T = 1e+08: I = 9.999999900e-01
+[PASS] T2    quadrature vs closed form, worst relative over 12 cases                        value 2.109423746788e-15 expected 0.000000000000e+00 err 2.109e-15 (tol 1e-10)
+[PASS] T2    ab = 0.5: I(1e8) > 1e4 (diverging accumulated displacement)
+[PASS] T2    ab = 1: I(1e8)/I(1e6) = 4/3 (logarithmic growth)                               value 1.333333333333e+00 expected 1.333333333333e+00 err 4.996e-16 (tol 1e-10)
+[PASS] T2    ab = 2: |I(1e8) - 1| (finite remaining displacement)                           value 1.000000082740e-08 expected 0.000000000000e+00 err 1.000e-08 (tol 1e-07)
+
+== T3 a straight path across the polar axis of the chart ==
+[PASS] T3    chord between consecutive loci minus 0.1 (worst of 20)                         value 1.665334536938e-16 expected 0.000000000000e+00 err 1.665e-16 (tol 1e-12)
+[PASS] T3    distance from each locus to the Cartesian reference (worst of 21)              value 5.082833328567e-16 expected 0.000000000000e+00 err 5.083e-16 (tol 1e-12)
+[PASS] T3    azimuth change between k = 9 and k = 11 is pi                                  value 3.141592653590e+00 expected 3.141592653590e+00 err 0.000e+00 (tol 1e-09)
+[PASS] T3    polar angle at the crossing (k = 10)                                           value 1.136919326828e-16 expected 0.000000000000e+00 err 1.137e-16 (tol 1e-09)
+       polar angle at k = 9, 10, 11: 0.197396, 1.137e-16, 0.197396 ; azimuth at k = 9, 11: 3.141593, 6.283185
+
+== T4 the engine's floor at the centre ==
+[PASS] T4    at d = 1 exactly the engine returns its floor radius 0.5e-12 (the exact radius is 0) value 5.000000000000e-13 expected 5.000000000000e-13 err 0.000e+00 (tol 1e-15)
+
+== E1 thresholds of the reference model on six contact graphs ==
+[SYNTHETIC] graphs: chain 64, square 16x16, simple cubic 8^3, diamond 8^3 box, body-centred 8^3 box, face-centred 8^3 box (periodic)
+[PASS] E1    chain: 64 vertices, regular of degree 2
+[PASS] E1    chain: lambda_max of the Laplacian                                             value 4.000000000000e+00 expected 4.000000000000e+00 err 0.000e+00 (tol 1e-08)
+       chain         d =  2  lambda_max = 4.000000000  positivity f <= 1/d = 0.500000  l2 stability f <= 2/lambda_max = 0.500000
+[PASS] E1    chain: stability threshold equals the positivity threshold 1/d (bipartite)     value 5.000000000000e-01 expected 5.000000000000e-01 err 0.000e+00 (tol 1e-08)
+[PASS] E1    square: 256 vertices, regular of degree 4
+[PASS] E1    square: lambda_max of the Laplacian                                            value 8.000000000000e+00 expected 8.000000000000e+00 err 0.000e+00 (tol 1e-08)
+       square        d =  4  lambda_max = 8.000000000  positivity f <= 1/d = 0.250000  l2 stability f <= 2/lambda_max = 0.250000
+[PASS] E1    square: stability threshold equals the positivity threshold 1/d (bipartite)    value 2.500000000000e-01 expected 2.500000000000e-01 err 0.000e+00 (tol 1e-08)
+[PASS] E1    simple cubic: 512 vertices, regular of degree 6
+[PASS] E1    simple cubic: lambda_max of the Laplacian                                      value 1.200000000000e+01 expected 1.200000000000e+01 err 0.000e+00 (tol 1e-08)
+       simple cubic  d =  6  lambda_max = 12.000000000  positivity f <= 1/d = 0.166667  l2 stability f <= 2/lambda_max = 0.166667
+[PASS] E1    simple cubic: stability threshold equals the positivity threshold 1/d (bipartite) value 1.666666666667e-01 expected 1.666666666667e-01 err 0.000e+00 (tol 1e-08)
+[PASS] E1    diamond: 64 vertices, regular of degree 4
+[PASS] E1    diamond: lambda_max of the Laplacian                                           value 8.000000000000e+00 expected 8.000000000000e+00 err 0.000e+00 (tol 1e-08)
+       diamond       d =  4  lambda_max = 8.000000000  positivity f <= 1/d = 0.250000  l2 stability f <= 2/lambda_max = 0.250000
+[PASS] E1    diamond: stability threshold equals the positivity threshold 1/d (bipartite)   value 2.500000000000e-01 expected 2.500000000000e-01 err 0.000e+00 (tol 1e-08)
+[PASS] E1    body-centred: 128 vertices, regular of degree 8
+[PASS] E1    body-centred: lambda_max of the Laplacian                                      value 1.600000000000e+01 expected 1.600000000000e+01 err 0.000e+00 (tol 1e-08)
+       body-centred  d =  8  lambda_max = 16.000000000  positivity f <= 1/d = 0.125000  l2 stability f <= 2/lambda_max = 0.125000
+[PASS] E1    body-centred: stability threshold equals the positivity threshold 1/d (bipartite) value 1.250000000000e-01 expected 1.250000000000e-01 err 0.000e+00 (tol 1e-08)
+[PASS] E1    face-centred: 256 vertices, regular of degree 12
+[PASS] E1    face-centred: lambda_max of the Laplacian                                      value 1.600000000000e+01 expected 1.600000000000e+01 err 0.000e+00 (tol 1e-08)
+       face-centred  d = 12  lambda_max = 16.000000000  positivity f <= 1/d = 0.083333  l2 stability f <= 2/lambda_max = 0.125000
+[PASS] E1    face-centred: stability threshold 1/8 exceeds the positivity threshold 1/12    value 1.250000000000e-01 expected 1.250000000000e-01 err 0.000e+00 (tol 1e-08)
+
+== E2 positivity and conservation on each graph ==
+[PASS] E2    chain: total content after 200 steps at f = 0.999/d                            value 1.000000000000e+00 expected 1.000000000000e+00 err 1.110e-16 (tol 1e-12)
+[PASS] E2    chain: minimum content >= 0 at every step at f = 0.999/d
+[PASS] E2    chain: minimum after one step at f = 1.2/d equals 1 - 1.2                      value -2.000000000000e-01 expected -2.000000000000e-01 err 0.000e+00 (tol 1e-15)
+[PASS] E2    square: total content after 200 steps at f = 0.999/d                           value 1.000000000000e+00 expected 1.000000000000e+00 err 2.220e-16 (tol 1e-12)
+[PASS] E2    square: minimum content >= 0 at every step at f = 0.999/d
+[PASS] E2    square: minimum after one step at f = 1.2/d equals 1 - 1.2                     value -2.000000000000e-01 expected -2.000000000000e-01 err 0.000e+00 (tol 1e-15)
+[PASS] E2    simple cubic: total content after 200 steps at f = 0.999/d                     value 1.000000000000e+00 expected 1.000000000000e+00 err 1.066e-14 (tol 1e-12)
+[PASS] E2    simple cubic: minimum content >= 0 at every step at f = 0.999/d
+[PASS] E2    simple cubic: minimum after one step at f = 1.2/d equals 1 - 1.2               value -2.000000000000e-01 expected -2.000000000000e-01 err 0.000e+00 (tol 1e-15)
+[PASS] E2    diamond: total content after 200 steps at f = 0.999/d                          value 1.000000000000e+00 expected 1.000000000000e+00 err 1.110e-15 (tol 1e-12)
+[PASS] E2    diamond: minimum content >= 0 at every step at f = 0.999/d
+[PASS] E2    diamond: minimum after one step at f = 1.2/d equals 1 - 1.2                    value -2.000000000000e-01 expected -2.000000000000e-01 err 0.000e+00 (tol 1e-15)
+[PASS] E2    body-centred: total content after 200 steps at f = 0.999/d                     value 1.000000000000e+00 expected 1.000000000000e+00 err 2.220e-16 (tol 1e-12)
+[PASS] E2    body-centred: minimum content >= 0 at every step at f = 0.999/d
+[PASS] E2    body-centred: minimum after one step at f = 1.2/d equals 1 - 1.2               value -2.000000000000e-01 expected -2.000000000000e-01 err 0.000e+00 (tol 1e-15)
+[PASS] E2    face-centred: total content after 200 steps at f = 0.999/d                     value 1.000000000000e+00 expected 1.000000000000e+00 err 7.105e-15 (tol 1e-12)
+[PASS] E2    face-centred: minimum content >= 0 at every step at f = 0.999/d
+[PASS] E2    face-centred: minimum after one step at f = 1.2/d equals 1 - 1.2               value -2.000000000000e-01 expected -2.000000000000e-01 err 0.000e+00 (tol 1e-15)
+
+== E3 the l1 operator norm and non-expansion ==
+[PASS] E3    ||P delta||_1 = max(1, 2fd - 1), simple cubic, fd = 0.5                        value 1.000000000000e+00 expected 1.000000000000e+00 err 2.220e-16 (tol 1e-14)
+[PASS] E3    ||P delta||_1 = max(1, 2fd - 1), simple cubic, fd = 1.0                        value 1.000000000000e+00 expected 1.000000000000e+00 err 1.110e-16 (tol 1e-14)
+[PASS] E3    ||P delta||_1 = max(1, 2fd - 1), simple cubic, fd = 1.5                        value 2.000000000000e+00 expected 2.000000000000e+00 err 0.000e+00 (tol 1e-14)
+[PASS] E3    ||P delta||_1 = max(1, 2fd - 1), simple cubic, fd = 2.0                        value 3.000000000000e+00 expected 3.000000000000e+00 err 0.000e+00 (tol 1e-14)
+[PASS] E3    ||P delta||_1 = max(1, 2fd - 1), simple cubic, fd = 3.0                        value 5.000000000000e+00 expected 5.000000000000e+00 err 0.000e+00 (tol 1e-14)
+       worst ||P^m w||_1 / ||w||_1 over 1000 random signed vectors, m <= 20, f = 1/d and 0.5/d: 0.571090351918
+[PASS] E3    l1 non-expansion for f <= 1/d (worst ratio <= 1 + 1e-14)
+
+== E4 l2 stability against the spectral threshold ==
+       chain         norm ratio after 400 steps: f = 0.95 (2/lambda_max): 6.218726e-02 ; f = 1.05 (2/lambda_max): 1.025341e+15
+[PASS] E4    chain: norm does not grow at f = 0.95 (2/lambda_max)
+[PASS] E4    chain: norm grows by at least 1e6 at f = 1.05 (2/lambda_max)
+       square        norm ratio after 400 steps: f = 0.95 (2/lambda_max): 2.891348e-02 ; f = 1.05 (2/lambda_max): 2.749420e+15
+[PASS] E4    square: norm does not grow at f = 0.95 (2/lambda_max)
+[PASS] E4    square: norm grows by at least 1e6 at f = 1.05 (2/lambda_max)
+       simple cubic  norm ratio after 400 steps: f = 0.95 (2/lambda_max): 6.621433e-02 ; f = 1.05 (2/lambda_max): 9.025868e+14
+[PASS] E4    simple cubic: norm does not grow at f = 0.95 (2/lambda_max)
+[PASS] E4    simple cubic: norm grows by at least 1e6 at f = 1.05 (2/lambda_max)
+       diamond       norm ratio after 400 steps: f = 0.95 (2/lambda_max): 2.155031e-01 ; f = 1.05 (2/lambda_max): 6.293827e+15
+[PASS] E4    diamond: norm does not grow at f = 0.95 (2/lambda_max)
+[PASS] E4    diamond: norm grows by at least 1e6 at f = 1.05 (2/lambda_max)
+       body-centred  norm ratio after 400 steps: f = 0.95 (2/lambda_max): 7.976650e-02 ; f = 1.05 (2/lambda_max): 1.546245e+15
+[PASS] E4    body-centred: norm does not grow at f = 0.95 (2/lambda_max)
+[PASS] E4    body-centred: norm grows by at least 1e6 at f = 1.05 (2/lambda_max)
+       face-centred  norm ratio after 400 steps: f = 0.95 (2/lambda_max): 4.018939e-02 ; f = 1.05 (2/lambda_max): 9.502117e+15
+[PASS] E4    face-centred: norm does not grow at f = 0.95 (2/lambda_max)
+[PASS] E4    face-centred: norm grows by at least 1e6 at f = 1.05 (2/lambda_max)
+       face-centred at f = 1.25/12 = 0.104167: minimum after one step -0.250000; norm ratio after 400 steps 4.018939e-02
+[PASS] E4    face-centred at f = 1.25/12: positivity lost (minimum 1 - 12 f < 0) while the norm does not grow
+
+== E5 relaxation of the slowest mode of a periodic chain ==
+       mu_2 = 0.990392640202 ; mu_2^200 = 0.145037689
+[PASS] E5    slowest mode after 200 steps equals mu_2^200 cos(2 pi i/L) (worst absolute difference) value 3.885780586188e-16 expected 0.000000000000e+00 err 3.886e-16 (tol 1e-13)
+
+== E6 convergence of the relay update to u_t = D u_xx ==
+[SYNTHETIC] D = 1, T = 0.25, initial Gaussian standard deviation 0.25, periodic domain [-6, 6), f = 1/4 and f = 1/6
+       f = 0.250000: max-norm errors n = 8..128: 8.069e-04 2.043e-04 5.125e-05 1.282e-05 3.206e-06
+       f = 0.250000: observed orders 8->16, 16->32, 32->64, 64->128: 1.981 1.995 1.999 2.000
+[PASS] E6    mass conserved at all resolutions, f = 0.250                                   value 1.110223024625e-15 expected 0.000000000000e+00 err 1.110e-15 (tol 1e-12)
+[PASS] E6    f = 1/4: observed order within [1.9, 2.1] for 32->64 and 64->128
+       f = 0.166667: max-norm errors n = 8..128: 5.032e-06 3.161e-07 1.978e-08 1.237e-09 7.732e-11
+       f = 0.166667: observed orders 8->16, 16->32, 32->64, 64->128: 3.992 3.998 4.000 4.000
+[PASS] E6    mass conserved at all resolutions, f = 0.166                                   value 1.110223024625e-15 expected 0.000000000000e+00 err 1.110e-15 (tol 1e-12)
+[PASS] E6    f = 1/6: observed order at least 3.5 for 16->32 and 32->64
+
+== E7 the step across the centre: half-angle form against the law-of-cosines form ==
+       rho = 1e-02, short of the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 2.28e-12 (budget 8u/rho^2 = 8.88e-12)
+       rho = 1e-02, past the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 1.17e-12 (budget 8u/rho^2 = 8.88e-12)
+       rho = 1e-04, short of the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 2.52e-08 (budget 8u/rho^2 = 8.88e-08)
+       rho = 1e-04, past the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 2.52e-08 (budget 8u/rho^2 = 8.88e-08)
+       rho = 1e-06, short of the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 2.89e-04 (budget 8u/rho^2 = 8.88e-04)
+       rho = 1e-06, past the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 1.78e-04 (budget 8u/rho^2 = 8.88e-04)
+       rho = 1e-08, short of the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 1.00e+00 (budget 8u/rho^2 = 8.88e+00)
+       rho = 1e-08, past the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 1.00e+00 (budget 8u/rho^2 = 8.88e+00)
+       rho = 1e-10, short of the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 1.00e+00 (budget 8u/rho^2 = 8.88e+04)
+       rho = 1e-10, past the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 1.00e+00 (budget 8u/rho^2 = 8.88e+04)
+       rho = 1e-12, short of the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 1.00e+00 (budget 8u/rho^2 = 8.88e+08)
+       rho = 1e-12, past the centre: half-angle form relative error 0.00e+00 ; law-of-cosines form 1.00e+00 (budget 8u/rho^2 = 8.88e+08)
+[PASS] E7    half-angle form returns |1 - d| to 4e-16 relative in all 12 cases
+[PASS] E7    law-of-cosines form error within the budget 8u/rho^2 in all 12 cases
+
+ALL CRITERIA MET (101 checks)

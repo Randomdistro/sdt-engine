@@ -1,0 +1,49 @@
+
+== V0 helper validation (known answers) ==
+[PASS] V0    integrate sin over [0, pi] = 2                                                 value 2.000000000000e+00 expected 2.000000000000e+00 err 3.331e-16 (tol 1e-13)
+[PASS] V0    integrate x^7 over [0, 1] = 1/8                                                value 1.250000000000e-01 expected 1.250000000000e-01 err 2.220e-15 (tol 1e-14)
+[PASS] V0    integrate exp over [-1, 1] = e - 1/e                                           value 2.350402387288e+00 expected 2.350402387288e+00 err 5.668e-16 (tol 1e-13)
+[PASS] V0    root of cos x - x = 0.739085133215161                                          value 7.390851332152e-01 expected 7.390851332152e-01 err 2.253e-15 (tol 1e-13)
+[PASS] V0    root of x^2 - 2 on [1, 2] = sqrt 2                                             value 1.414213562373e+00 expected 1.414213562373e+00 err 2.983e-15 (tol 1e-13)
+[PASS] V0    compensated sum 1 + 10^6 x 1e-16 = 1 + 1e-10                                   value 1.000000000100e+00 expected 1.000000000100e+00 err 0.000e+00 (tol 1e-15)
+
+== V1 isotropic angular moments ==
+[PASS] V1    integral dOmega = 4 pi                                                         value 1.256637061436e+01 expected 1.256637061436e+01 err 1.272e-15 (tol 1e-13)
+[PASS] V1    integral n_z dOmega = 0                                                        value 9.690415895346e-17 expected 0.000000000000e+00 err 9.690e-17 (tol 1e-13)
+[PASS] V1    integral n_z squared dOmega = 4 pi / 3                                         value 4.188790204786e+00 expected 4.188790204786e+00 err 1.060e-15 (tol 1e-13)
+
+== E1 momentum of the displaced content ==
+[PASS] E1    proton p / (m v)                                                               value 1.000000000000e+00 expected 1.000000000000e+00 err 6.661e-15 (tol 1e-12)
+[PASS] E1    electron p / (m v)                                                             value 1.000000000000e+00 expected 1.000000000000e+00 err 6.661e-15 (tol 1e-12)
+
+== E2 engaged and wake volumes ==
+[PASS] E2    radial lock integral equals engine engaged volume                              value 5.609986881410e+01 expected 5.609986881410e+01 err 8.866e-16 (tol 1e-12)
+[PASS] E2    engaged volume = 8 pi b^3 / 7                                                  value 5.609986881410e+01 expected 5.609986881410e+01 err 0.000e+00 (tol 1e-14)
+[PASS] E2    wake volume = 4 pi b^3 / 21                                                    value 9.349978135684e+00 expected 9.349978135684e+00 err 0.000e+00 (tol 1e-14)
+[PASS] E2    engaged plus wake equals sphere volume                                         value 6.544984694979e+01 expected 6.544984694979e+01 err 0.000e+00 (tol 1e-14)
+[PASS] E2    engaged fraction equals 6 / 7                                                  value 8.571428571429e-01 expected 8.571428571429e-01 err 1.295e-16 (tol 1e-14)
+       b = 2.5; engaged = 5.609986881410e+01; wake = 9.349978135684e+00; fractions = 6/7 and 1/7
+
+== E3 convergence floor ==
+[PASS] E3    average resistance density = 2 P_conv / (7 c^2)                                value 7.822952538861e+30 expected 7.822952538861e+30 err 0.000e+00 (tol 1e-12)
+[PASS] E3    acceleration = 7 c^2 / (6 R_CMB)                                               value 1.100606390812e-10 expected 1.100606390812e-10 err 2.349e-16 (tol 1e-12)
+[PASS] E3    cosmological acceleration agrees with boundary evaluation                      value 1.100606390812e-10 expected 1.100606390812e-10 err 0.000e+00 (tol 1e-14)
+       R_CMB = 9.527000e+26 m; floor = 1.100606e-10 m/s^2 (COMPUTED)
+
+== E4 exclusion-volume bookkeeping (CONSTRUCTION) ==
+[PASS] E4    deuteron: resistance change = negative binding energy                          value -3.564148213920e-13 expected -3.564148213918e-13 err 4.513e-13 (tol 1e-09)
+[PASS] E4    deuteron: volume fraction equals B / (M c^2)                                   value 1.186047658658e-03 expected 1.186047658658e-03 err 4.516e-13 (tol 1e-09)
+       deuteron: V_joint 3.663488e-58 m^3; V_parts 3.667833e-58 m^3; reduction 4.345071e-61 m^3
+[PASS] E4    triton: resistance change = negative binding energy                            value -1.358933636657e-12 expected -1.358933636657e-12 err 7.698e-14 (tol 1e-09)
+[PASS] E4    triton: volume fraction equals B / (M c^2)                                     value 3.019592296151e-03 expected 3.019592296150e-03 err 7.698e-14 (tol 1e-09)
+       triton: V_joint 5.486445e-58 m^3; V_parts 5.503012e-58 m^3; reduction 1.656683e-60 m^3
+[PASS] E4    helion: resistance change = negative binding energy                            value -1.236558267817e-12 expected -1.236558267817e-12 err 9.570e-14 (tol 1e-09)
+[PASS] E4    helion: volume fraction equals B / (M c^2)                                     value 2.748188542888e-03 expected 2.748188542887e-03 err 9.579e-14 (tol 1e-09)
+       helion: V_joint 5.485411e-58 m^3; V_parts 5.500486e-58 m^3; reduction 1.507494e-60 m^3
+
+== E5 numerical-factor sensitivity ==
+[PASS] E5    factor 6 doubles the factor-3 exclusion volume                                 value 2.000000000000e+00 expected 2.000000000000e+00 err 0.000e+00 (tol 1e-14)
+[PASS] E5    exclusion-radius ratio equals cube root of 2                                   value 1.259921049895e+00 expected 1.259921049895e+00 err 1.762e-16 (tol 1e-14)
+       factor 3: V = 1.832653e-58 m^3, R = 3.523686e-20 m; factor 6: V = 3.665306e-58 m^3, R = 4.439566e-20 m
+
+ALL CRITERIA MET (27 checks)

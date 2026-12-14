@@ -1,0 +1,96 @@
+{
+ "out": "figures/ch09_fig1.svg",
+ "title": "Figure 9.1 - From the arrival of content to the force that a shadow removes",
+ "nodes": [
+  {
+   "id": "dist",
+   "text": "(9.1)–(9.4) directional distribution\nM₁ = 0, Π = (Φ/3) δ",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "tr",
+   "text": "(9.5)–(9.6) tractions of a plane\nProposition 9.1  (T1, T2)",
+   "rank": 1,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "dis",
+   "text": "(9.7)–(9.8) displaced target\nProposition 9.2  (T3, E1)",
+   "rank": 1,
+   "col": 2,
+   "kind": "equation"
+  },
+  {
+   "id": "sph",
+   "text": "Proposition 9.3: sphere in a beam\nq_b σ (1 + 4ρ/9)  (T4)",
+   "rank": 2,
+   "col": 0,
+   "kind": "result"
+  },
+  {
+   "id": "sh",
+   "text": "(9.9)–(9.10) the force a shadow removes\nF = (π/4) U R₁² R₂² / r²",
+   "rank": 2,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "cas",
+   "text": "(9.11)–(9.12) displacement cascade\nTable 9.3: t(r) = V / 4π r²",
+   "rank": 3,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "em",
+   "text": "emitting boundaries and the\noperator-level account",
+   "rank": 4,
+   "col": 1,
+   "kind": "equation"
+  },
+  {
+   "id": "chk",
+   "text": "81 checks, all met",
+   "rank": 5,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "dist",
+   "to": "tr"
+  },
+  {
+   "from": "dist",
+   "to": "dis"
+  },
+  {
+   "from": "tr",
+   "to": "sph"
+  },
+  {
+   "from": "dis",
+   "to": "sh"
+  },
+  {
+   "from": "sph",
+   "to": "cas"
+  },
+  {
+   "from": "sh",
+   "to": "cas"
+  },
+  {
+   "from": "cas",
+   "to": "em"
+  },
+  {
+   "from": "em",
+   "to": "chk"
+  }
+ ]
+}

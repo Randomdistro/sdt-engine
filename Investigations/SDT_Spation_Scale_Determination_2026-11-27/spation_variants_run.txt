@@ -1,0 +1,59 @@
+V3 P_eff form 5.2252e+31 vs stored 5.2270e+31 (True); V4 sqrt(hbar G/c^3)=1.616255e-35 vs l_P (True); V5 algebra (True); r_e=2.8179e-15 m
+
+## Table 1 - closure s = sqrt(Ob w), Ob = G m_p/c^2 = 1.2421e-54 m (OBSERVED)
+| w | value (m) | s (m) | s / l_P |
+|---|---|---|---|
+| R_p/4 | 2.1035e-16 | 1.6164e-35 | 1.00010 |
+| hbar/(m_p c) | 2.1031e-16 | 1.6163e-35 | 1.00000 |
+| R_p/2 | 4.2070e-16 | 2.2860e-35 | 1.41435 |
+| R_p | 8.4140e-16 | 3.2328e-35 | 2.00020 |
+| R_p/(2 pi) | 1.3391e-16 | 1.2897e-35 | 0.79796 |
+R_p/4 vs hbar/(m_p c): ratio 1.00020 ; R_p uncertainty (muonic H) about 0.2%, so the two w are not separable by R_p
+alpha_G = Ob/lam_p = 5.9061e-39 ; s = lam_p sqrt(alpha_G) = 1.6163e-35 m
+
+## Table 2 - jam scale n from P_eff = 5.2270e+31 Pa
+| variant | n (m) | T_jam (K) | octaves above T_CMB |
+|---|---|---|---|
+| Wien (P=u/3) | 4.2947e-15 | 6.7473e+11 | 37.85 |
+| photon-number peak (P=u/3) | 5.4392e-15 | 6.7473e+11 | 37.85 |
+| mean photon 2.701kT (P=u/3) | 7.8947e-15 | 6.7473e+11 | 37.85 |
+| 1 peak photon/n^3 (P=u/3) | 5.9659e-15 | 6.7473e+11 | 37.85 |
+| Wien (P=u) | 5.6522e-15 | 5.1269e+11 | 37.45 |
+| photon-number peak (P=u) | 7.1584e-15 | 5.1269e+11 | 37.45 |
+| mean photon 2.701kT (P=u) | 1.0390e-14 | 5.1269e+11 | 37.45 |
+| 1 peak photon/n^3 (P=u) | 7.8516e-15 | 5.1269e+11 | 37.45 |
+| V_int^(1/3) | 1.1613e-15 | 6.7473e+11 | 37.85 |
+
+## Table 3 - n* required for s = s_A under s = n (n/R)^p, and ratio of each candidate n to n*
+| p | n* (m) | R_p | R_p/4 | hbar/(m_p c) | r_e | hbar/(m_e c) | Wien (P=u/3) | photon-number peak (P=u/3) | mean photon 2.701kT (P=u/3) | 1 peak photon/n^3 (P=u/3) | Wien (P=u) | photon-number peak (P=u) | mean photon 2.701kT (P=u) | 1 peak photon/n^3 (P=u) | V_int^(1/3) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.333 | 4.4787e-20 | 1.88e+04 | 4.7e+03 | 4.7e+03 | 6.29e+04 | 8.62e+06 | 9.59e+04 | 1.21e+05 | 1.76e+05 | 1.33e+05 | 1.26e+05 | 1.6e+05 | 2.32e+05 | 1.75e+05 | 2.59e+04 |
+| 0.500 | 6.2905e-15 | 0.134 | 0.0334 | 0.0334 | 0.448 | 61.4 | 0.683 | 0.865 | 1.26 | 0.948 | 0.899 | 1.14 | 1.65 | 1.25 | 0.185 |
+| 0.667 | 8.2549e-11 | 1.02e-05 | 2.55e-06 | 2.55e-06 | 3.41e-05 | 0.00468 | 5.2e-05 | 6.59e-05 | 9.56e-05 | 7.23e-05 | 6.85e-05 | 8.67e-05 | 0.000126 | 9.51e-05 | 1.41e-05 |
+| 1.000 | 1.2409e-04 | 6.78e-12 | 1.7e-12 | 1.69e-12 | 2.27e-11 | 3.11e-09 | 3.46e-11 | 4.38e-11 | 6.36e-11 | 4.81e-11 | 4.55e-11 | 5.77e-11 | 8.37e-11 | 6.33e-11 | 9.36e-12 |
+| 1.500 | 1.8655e+02 | 4.51e-18 | 1.13e-18 | 1.13e-18 | 1.51e-17 | 2.07e-15 | 2.3e-17 | 2.92e-17 | 4.23e-17 | 3.2e-17 | 3.03e-17 | 3.84e-17 | 5.57e-17 | 4.21e-17 | 6.23e-18 |
+| 2.000 | 2.4481e+06 | 3.44e-22 | 8.59e-23 | 8.59e-23 | 1.15e-21 | 1.58e-19 | 1.75e-21 | 2.22e-21 | 3.22e-21 | 2.44e-21 | 2.31e-21 | 2.92e-21 | 4.24e-21 | 3.21e-21 | 4.74e-22 |
+
+## Table 4 - nearest variants of s = (f n)(f n / R)^p to s_A (588 trials; spread in ln s = 181.3; expected chance hits within 2% = 0.13)
+| rank | candidate n | p | f | s / s_A |
+|---|---|---|---|---|
+| 1 | 1 peak photon/n^3 (P=u/3) | 0.500 | 1 | 0.9236 |
+| 2 | Wien (P=u) | 0.500 | 1 | 0.8517 |
+| 3 | r_e | 0.500 | 2 | 0.8480 |
+| 4 | photon-number peak (P=u) | 0.500 | 1 | 1.2139 |
+| 5 | photon-number peak (P=u/3) | 0.500 | 1 | 0.8040 |
+| 6 | mean photon 2.701kT (P=u) | 0.500 | 1/2 | 0.7505 |
+| 7 | 1 peak photon/n^3 (P=u) | 0.500 | 1 | 1.3945 |
+| 8 | mean photon 2.701kT (P=u/3) | 0.500 | 1 | 1.4060 |
+| 9 | V_int^(1/3) | 0.500 | 4 | 0.6346 |
+| 10 | Wien (P=u/3) | 0.500 | 2 | 1.5956 |
+| 11 | r_e | 0.500 | pi | 1.6695 |
+| 12 | Wien (P=u/3) | 0.500 | 1 | 0.5641 |
+within 2%: 0
+
+## Table 5 - coupled era span on the ladder (T0 = 2.7255 K)
+| z_drag | T_jam (P=u/3) | octaves jam->z_drag | uniform extent per octave (Mpc) | last-octave extent if ruler-weighted (Mpc) |
+|---|---|---|---|---|
+| 1060 | 6.747e+11 | 27.80 | 8.48 | 117.9 |
+| 1090 | 6.747e+11 | 27.76 | 8.49 | 117.9 |
+r_d/(c_s/c) hop-front advance = 235.7 Mpc (r_d = 136.11 Mpc, SN-calibrated, H0 = 72.44)

@@ -1,0 +1,21 @@
+{"out": "figures/ch10_fig1.svg", "title": "Figure 10.1 - From the shadow premise to the exact two-sphere force",
+ "nodes": [
+  {"id": "p9", "text": "P9: a solid form blocks every ray\nthrough its projected outline", "rank": 0, "col": 1, "kind": "premise"},
+  {"id": "lens", "text": "(10.2) overlap of two discs A_ov(d)\nV1: known answers", "rank": 1, "col": 0, "kind": "equation"},
+  {"id": "cap", "text": "(10.6) overlap of two caps\nT1: two independent routes", "rank": 1, "col": 2, "kind": "equation"},
+  {"id": "conv", "text": "(10.3) convolution identity\n∫ A_ov d²x = A₁ A₂", "rank": 2, "col": 0, "kind": "equation"},
+  {"id": "union", "text": "union replaces the sum (Table 10.2)\nT2: bounds on the union", "rank": 2, "col": 2, "kind": "check"},
+  {"id": "int", "text": "(10.4) force integral\n2πq/r² ∫ u A_ov(u) du", "rank": 3, "col": 0, "kind": "equation"},
+  {"id": "far", "text": "(10.7) far field F ≈ q A₁ A₂ / r²\nbodies of any shape", "rank": 3, "col": 2, "kind": "equation"},
+  {"id": "prop", "text": "Proposition 10.1, (10.5)\nF = (π/4)U R₁²R₂²/r²,  r ≥ R₁+R₂", "rank": 4, "col": 0, "kind": "result"},
+  {"id": "disc", "text": "seven-circle discretisation\n(Section 10.7)", "rank": 4, "col": 1, "kind": "equation"},
+  {"id": "cauchy", "text": "Proposition 10.2, (10.8)\n⟨A⟩ = S/4 (Cauchy)", "rank": 4, "col": 2, "kind": "result"},
+  {"id": "t3", "text": "T3: 20 cases to 2.9e-13\nE2: symmetry 4.4e-16", "rank": 5, "col": 0, "kind": "check"},
+  {"id": "t4", "text": "T4: weights 1, coverage 7/9\nerror 6.3e-8 at d = R", "rank": 5, "col": 1, "kind": "check"},
+  {"id": "e1", "text": "E1: cube 3/2, cylinder 3π/2\nsphere π  (to 7e-16)", "rank": 5, "col": 2, "kind": "check"}
+ ],
+ "edges": [
+  {"from": "p9", "to": "lens"}, {"from": "p9", "to": "cap"}, {"from": "lens", "to": "conv"}, {"from": "cap", "to": "union"},
+  {"from": "conv", "to": "int"}, {"from": "conv", "to": "far"}, {"from": "int", "to": "prop"}, {"from": "far", "to": "cauchy"},
+  {"from": "prop", "to": "disc"}, {"from": "prop", "to": "t3"}, {"from": "disc", "to": "t4"}, {"from": "cauchy", "to": "e1"}
+ ]}

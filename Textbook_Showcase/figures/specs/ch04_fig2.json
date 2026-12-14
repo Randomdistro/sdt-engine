@@ -1,0 +1,29 @@
+{
+ "csv": "figures/data/ch04_fig2.csv",
+ "out": "figures/ch04_fig2.svg",
+ "kind": "line",
+ "x": "N",
+ "logx": true,
+ "logy": true,
+ "series": [
+  {
+   "y": "q0",
+   "label": "q = 0:  N^3/3"
+  },
+  {
+   "y": "q1",
+   "label": "q = 1:  N^2/2"
+  },
+  {
+   "y": "q2",
+   "label": "q = 2:  N   (inverse square)"
+  },
+  {
+   "y": "q3",
+   "label": "q = 3:  ln N"
+  }
+ ],
+ "xlabel": "number of shells N",
+ "ylabel": "total content (units of the first shell)",
+ "legend": "upper left"
+}

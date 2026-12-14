@@ -1,0 +1,23 @@
+@@BEFORE ## 8.2 The admissible state space
+![Impression 8.1: content spreading along a chain of solid spheres by exchange between neighbours, with its total unchanged](../figures/ch08_imp1.svg)
+
+*Impression 8.1. Artist's impression: schematic, not to scale, not data. The same chain of solid spheres at three counts of the relay; the glow is the content, which passes between neighbours and spreads while its total stays the same.*
+
+![Figure 8.1: flowchart from the state space to a numerically admissible evolution](../figures/ch08_fig1.svg)
+
+*Figure 8.1. Flowchart of the chapter. Boxes name the premise (blue), the equations (amber), the results (red) and the executed checks of the output of record (green).*
+
+@@AFTER Table 8.1. One-dimensional relay update on either side of
+![Figure 8.2: the largest content after 50 steps of the relay update against the relay fraction f](../figures/ch08_fig2.svg)
+
+*Figure 8.2. The largest content $\max_i|u_i|$ after 50 steps of the update (8.4) from a delta start on the 201-cell chain, for $f=0.05,\dots,0.75$ (71 points, double precision). Below $f=\tfrac12=1/d_{\max}$ the content stays below $0.12$ and nonnegative; above it the amplitude grows geometrically. The values at $f=\tfrac14$, $\tfrac12$ and $0.55$ are those of Table 8.1.*
+
+@@AFTER Table 8.4. Convergence of the relay update to the diffusion equation
+![Figure 8.3: max-norm error against resolution for f = 1/4 and f = 1/6](../figures/ch08_fig3.svg)
+
+*Figure 8.3. The max-norm errors of Table 8.4 against the number of cells per unit length $n$ on logarithmic axes (5 points per curve, parsed from the output of record). The scheme at $f=\tfrac14$ falls with slope $-2$ (observed order $2.000$) and at $f=\tfrac16$ with slope $-4$ (observed order $4.000$), as the truncation error of Proposition 8.4 requires.*
+
+@@AFTER \tag{8.8}
+![Figure 8.4: a place advanced across the centre, with the two algebraic forms of the new radius](../figures/ch08_fig4.svg)
+
+*Figure 8.4. Diagram of (8.8). A place at radius $r_0$ is advanced by $d$ along a direction at angle $\psi$ to the radial direction; the new radius $r$ has two equal algebraic forms. For the antipodal direction the half-angle form gives $|r_0-d|$ exactly, while the law-of-cosines form subtracts nearly equal terms and loses every digit once the end point is within $10^{-8}$ of the centre (Table 8.6).*

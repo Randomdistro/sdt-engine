@@ -1,0 +1,5 @@
+RUN 2 — INTERRUPTED BEFORE OUTPUT FLUSH
+
+Run 2 changed the coordinate-time step to `h = 1e-4 delta`. For the governing equation `delta_dot = -delta^2/(1+delta)^2`, coordinate-time step size must grow as `1/delta` to keep a fixed relative change in delta. The chosen step instead shrank with delta; buffered output did not complete within the review interval. Ctrl-C stopped the process. No numerical output was captured and no reader value was promoted from this run.
+
+Run 3 is registered to use `h = min(1e-4/delta, 0.05)`. Exact antiderivatives and the registered numerical acceptance windows remain unchanged.

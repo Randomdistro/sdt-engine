@@ -1,0 +1,39 @@
+{
+ "csv": "figures/data/ch02_fig3.csv",
+ "out": "figures/ch02_fig3.svg",
+ "kind": "line",
+ "x": "a_over_d",
+ "series": [
+  {
+   "y": "exact_ratio",
+   "label": "exact (2.6)"
+  },
+  {
+   "y": "four_term_series",
+   "label": "four terms of the series"
+  }
+ ],
+ "xlabel": "sphere radius over centre distance, a/d",
+ "ylabel": "cap solid angle / (pi a^2/d^2)",
+ "marks": [
+  {
+   "x": 0.5,
+   "y": 1.0717967697244912,
+   "text": "a/d = 1/2: 1.071797",
+   "offset": [
+    -120,
+    20
+   ]
+  },
+  {
+   "x": 0.75,
+   "y": 1.2037766123870304,
+   "text": "a/d = 3/4: 1.203777",
+   "offset": [
+    -120,
+    20
+   ]
+  }
+ ],
+ "legend": "upper left"
+}

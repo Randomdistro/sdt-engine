@@ -1,0 +1,30 @@
+{
+ "csv": "figures/data/ch03_fig2.csv",
+ "out": "figures/ch03_fig2.svg",
+ "kind": "line",
+ "x": "z",
+ "series": [
+  {
+   "y": "closure_squared",
+   "label": "c(1 - z)^2   (3.5)"
+  },
+  {
+   "y": "shared_form",
+   "label": "c(1 - 2z)   shared form"
+  }
+ ],
+ "xlabel": "depth z = Om / r",
+ "ylabel": "far-frame relay speed / c",
+ "marks": [
+  {
+   "x": 0.1,
+   "y": 0.81,
+   "text": "z = 0.1: 0.81 and 0.80",
+   "offset": [
+    14,
+    12
+   ]
+  }
+ ],
+ "legend": "upper right"
+}

@@ -1,0 +1,16 @@
+C1 koppa_b,obs = G m_p/c^2 = 1.24212e-54 m (OBSERVED via G, torsion balance); wake = R_p_lock/4 = hbar/(m_p c) = 2.10309e-16 m
+   l_P = sqrt(koppa_b,obs * wake) = 1.616255e-35 m ; stored 1.616255e-35 ; ratio 1.000000
+   with measured R_p/4 as wake: 1.616413e-35 m ; ratio 1.000098 (0.2% R_p uncertainty -> 0.1% on l_P)
+C2 P_eff = 5.2273e+31 Pa (laws.hpp:473) ; P_conv(l_P) = N u = 2.4608e+48 Pa ; f = 2.1242e-17 (laws.hpp:485, stored 2.125e-17)
+   UNREGISTERED far-field s = sqrt(lambda^3/R) [Wien b/T0] = 1.1232e-18 m ; P_conv(s) = 3.5411e+31 Pa ; f(s) = P_eff/P_conv = 1.476 ; l_P/s = 1.439e-17
+   UNREGISTERED far-field s = sqrt(lambda^3/R) [photon-number peak] = 1.6009e-18 m ; P_conv(s) = 2.4845e+31 Pa ; f(s) = P_eff/P_conv = 2.104 ; l_P/s = 1.010e-17
+C3 R_excl_e (laws.hpp:838) = 2.8776e-21 m with stored l_P; scaling V_disp ~ s gives 1.1831e-15 m at s = 1.123e-18 m ; r_e = 2.8179e-15 m
+C4 state28d.hpp:174-179: stated candidate S ~ P_conv/R_torus = 2.5e+58 to 8.8e+62 Pa/m for R = 1e-10..2.8e-15 m ; the coded scale is 1e10 Pa/m (gap 2e+48 to 9e+52)
+C5 ln(1+1089)/sigma_0 [Planck 67.4] = 9.5992e+26 m vs laws.hpp:198 R_CMB = 9.527e26 (ratio 1.0076)
+C5 ln(1+1100)/sigma_0 [Planck 67.4] = 9.6129e+26 m vs laws.hpp:198 R_CMB = 9.527e26 (ratio 1.0090)
+C5 ln(1+1089)/sigma_0 [SH0ES 73.04] = 8.8579e+26 m vs laws.hpp:198 R_CMB = 9.527e26 (ratio 0.9298)
+C5 ln(1+1100)/sigma_0 [SH0ES 73.04] = 8.8706e+26 m vs laws.hpp:198 R_CMB = 9.527e26 (ratio 0.9311)
+C6 cosmology.hpp: t_light_travel = R_CMB/c = 100.70 Gyr (line 129-130) ; age_SDT_Gyr = 48.0 (line 135) ; ratio 2.098
+C7 solar surface z = 2.1225e-06 ; first-order rate shift: sqrt(1-z) -> 318.2 m/s ; (1-z) -> 636.3 m/s (measured 633 m/s; laws.hpp:2856-2858)
+C8 laws.hpp:2476 r_electron_body_open = 3.0e-20 m ; laws.hpp:838 R_excl_e = 2.878e-21 m ; ratio 10.43
+C9 N t_hop = R/c at constant s: 1.0e-35 m -> 100.7005 Gyr, 1.0e-30 m -> 100.7005 Gyr, 1.0e-18 m -> 100.7005 Gyr

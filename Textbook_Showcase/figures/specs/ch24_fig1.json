@@ -1,0 +1,74 @@
+{
+ "out": "figures/ch24_fig1.svg",
+ "title": "Figure 24.1 - From rotation-invariant multipoles to symmetry, cancellation and inversion",
+ "nodes": [
+  {
+   "id": "i",
+   "text": "(24.1)–(24.3) invariants I_l\nrotation-invariant content",
+   "rank": 0,
+   "col": 1,
+   "kind": "premise"
+  },
+  {
+   "id": "s",
+   "text": "Table 24.1 symmetric solids\nfirst nonzero rank 3, 4, 4, 6",
+   "rank": 1,
+   "col": 0,
+   "kind": "result"
+  },
+  {
+   "id": "m",
+   "text": "Table 24.2 module sets\nring, pair, bent triton",
+   "rank": 1,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "a",
+   "text": "(24.4) orientation average\n⟨RQRᵀ⟩ = 0",
+   "rank": 2,
+   "col": 0,
+   "kind": "equation"
+  },
+  {
+   "id": "p",
+   "text": "Table 24.3 inversion labels\ninvariant or not",
+   "rank": 2,
+   "col": 2,
+   "kind": "result"
+  },
+  {
+   "id": "k",
+   "text": "checks T1–T4, V1",
+   "rank": 3,
+   "col": 1,
+   "kind": "check"
+  }
+ ],
+ "edges": [
+  {
+   "from": "i",
+   "to": "s"
+  },
+  {
+   "from": "i",
+   "to": "m"
+  },
+  {
+   "from": "s",
+   "to": "a"
+  },
+  {
+   "from": "m",
+   "to": "p"
+  },
+  {
+   "from": "a",
+   "to": "k"
+  },
+  {
+   "from": "p",
+   "to": "k"
+  }
+ ]
+}

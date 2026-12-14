@@ -1,0 +1,28 @@
+{
+ "csv": "figures/data/ch05_fig2.csv",
+ "out": "figures/ch05_fig2.svg",
+ "kind": "line",
+ "x": "n",
+ "logy": true,
+ "series": [
+  {
+   "y": "z_closed",
+   "label": "<z^(2n)> = 1/(2n+1), closed form (5.2)"
+  },
+  {
+   "y": "z_quadrature",
+   "label": "<z^(2n)>, quadrature"
+  },
+  {
+   "y": "xy_closed",
+   "label": "<x^(2n) y^2>, closed form (5.2)"
+  },
+  {
+   "y": "xy_quadrature",
+   "label": "<x^(2n) y^2>, quadrature"
+  }
+ ],
+ "xlabel": "n  (the moment has power 2n)",
+ "ylabel": "moment over the unit sphere",
+ "legend": "upper right"
+}

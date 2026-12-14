@@ -1,0 +1,39 @@
+{
+ "csv": "figures/data/ch04_fig4.csv",
+ "out": "figures/ch04_fig4.svg",
+ "kind": "line",
+ "x": "eps",
+ "series": [
+  {
+   "y": "exact",
+   "label": "exact (4.14)"
+  },
+  {
+   "y": "two_terms",
+   "label": "1 - e^2/3 - e^4/15"
+  }
+ ],
+ "xlabel": "displacement over domain radius, ε = s/R",
+ "ylabel": "scalar content Φ(s) / Φ(0)",
+ "marks": [
+  {
+   "x": 0.5,
+   "y": 0.9119796082505411,
+   "text": "ε = 0.5: 0.911980",
+   "offset": [
+    10,
+    14
+   ]
+  },
+  {
+   "x": 0.9,
+   "y": 0.6554009461226732,
+   "text": "ε = 0.9: 0.655401",
+   "offset": [
+    -120,
+    12
+   ]
+  }
+ ],
+ "legend": "lower left"
+}

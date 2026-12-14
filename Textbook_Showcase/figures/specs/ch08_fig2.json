@@ -1,0 +1,23 @@
+{
+ "csv": "figures/data/ch08_fig2.csv",
+ "out": "figures/ch08_fig2.svg",
+ "kind": "line",
+ "x": "f",
+ "logy": true,
+ "series": [
+  {
+   "y": "max_abs_content",
+   "label": "largest |content| after 50 steps"
+  }
+ ],
+ "xlabel": "relay fraction f",
+ "ylabel": "largest |content|, 201 cells",
+ "vlines": [
+  {
+   "x": 0.5,
+   "text": "f = 1/2 = 1/d_max",
+   "ypos": 0.5
+  }
+ ],
+ "legend": "upper left"
+}
