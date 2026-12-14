@@ -479,24 +479,53 @@
 
     var index = null, loading = false, sel = -1;
 
+    function showMessage(message) {
+      out.textContent = '';
+      out.appendChild(el('div', 'rnone', message));
+      out.classList.add('sdtq-open');
+    }
+
+    function validEntry(p) {
+      return p && typeof p.u === 'string'
+        && /^[a-z0-9][a-z0-9_.-]*\.html$/i.test(p.u)
+        && ['t', 'h', 'b'].every(function (key) { return typeof p[key] === 'string'; });
+    }
+
     function load() {
       if (index || loading) return;
       loading = true;
       fetch('search-index.json')
-        .then(function (r) { return r.json(); })
-        .then(function (j) { index = j; loading = false; if (input.value) run(); })
-        .catch(function () { loading = false; index = []; });
+        .then(function (r) {
+          if (!r.ok) throw new Error('Search index HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (j) {
+          if (!Array.isArray(j) || !j.every(validEntry)) throw new Error('Invalid search index');
+          index = j;
+          loading = false;
+          if (document.activeElement === input && input.value) run();
+        })
+        .catch(function () {
+          loading = false;
+          if (document.activeElement === input && input.value.trim().length >= 2) {
+            showMessage('Search is temporarily unavailable. Edit the query or refocus to retry.');
+          }
+        });
+    }
+
+    function esc(t) {
+      return t.replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
     }
 
     function snippet(text, q) {
       var i = text.toLowerCase().indexOf(q);
-      if (i < 0) return text.slice(0, 120);
+      if (i < 0) return esc(text.slice(0, 120));
       var s = Math.max(0, i - 45), e = Math.min(text.length, i + q.length + 85);
       var pre = (s > 0 ? '...' : '') + text.slice(s, i);
       var hit = text.slice(i, i + q.length);
       var post = text.slice(i + q.length, e) + (e < text.length ? '...' : '');
-      var esc = function (t) { return t.replace(/[&<>]/g, function (c) {
-        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); };
       return esc(pre) + '<mark>' + esc(hit) + '</mark>' + esc(post);
     }
 
@@ -504,7 +533,7 @@
       var q = input.value.toLowerCase().trim();
       sel = -1;
       if (q.length < 2) { out.classList.remove('sdtq-open'); out.innerHTML = ''; return; }
-      if (!index) { load(); return; }
+      if (!index) { showMessage('Loading search index…'); load(); return; }
 
       var hits = [];
       index.forEach(function (p) {
@@ -521,14 +550,17 @@
         out.innerHTML = '<div class="rnone">Nothing on the lattice matches that.</div>';
       } else {
         out.innerHTML = hits.map(function (h) {
-          return '<a href="' + h.p.u + '"><span class="rt">' + h.p.t +
+          return '<a href="' + esc(h.p.u) + '"><span class="rt">' + esc(h.p.t) +
                  '</span><span class="rs">' + snippet(h.where, q) + '</span></a>';
         }).join('');
       }
       out.classList.add('sdtq-open');
     }
 
-    input.addEventListener('focus', load);
+    input.addEventListener('focus', function () {
+      if (input.value.trim().length >= 2) run();
+      else load();
+    });
     input.addEventListener('input', run);
     input.addEventListener('keydown', function (e) {
       var items = out.querySelectorAll('a');
@@ -541,9 +573,9 @@
         if (sel >= items.length) sel = 0;
         for (var i = 0; i < items.length; i++) items[i].classList.toggle('sel', i === sel);
         items[sel].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'Enter' && sel >= 0) {
+      } else if (e.key === 'Enter' && out.classList.contains('sdtq-open')) {
         e.preventDefault();
-        window.location.href = items[sel].getAttribute('href');
+        window.location.href = items[sel >= 0 ? sel : 0].getAttribute('href');
       }
     });
     document.addEventListener('click', function (e) {
