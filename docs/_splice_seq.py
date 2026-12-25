@@ -9,7 +9,7 @@ names_line = [ln for ln in t[start:end].splitlines() if ln.startswith("const NAM
 new = f'''<script src="js/isotopes.js"></script>
 <script>
 {names_line}
-const LAB = "atomicus-lab-subdued.html";
+const LAB = "atomicus-lab.html";
 function labHref(e){{ return LAB + "#Z=" + e.Z + "&A=" + e.A; }}
 const RAW = window.SDT_ISO_RAW || [];
 const ISO = RAW.map(([Z,A,sym,stab,beA,spin,abd])=>{{

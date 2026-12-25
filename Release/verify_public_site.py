@@ -22,14 +22,7 @@ MIRRORED_FILES = (
     "404.html",
     "atomicus-3d.html",
     "atomicus-3d.js",
-    "atomicus-construction-zone.html",
     "atomicus-lab.html",
-    "atomicus-lab-subdued.html",
-    "atomicus-lab-v4-tiers.html",
-    "atomicus-nuclear-model.html",
-    "atomicus-stick.html",
-    "atomicus-stick-v3-polar-caps.html",
-    "atomicus-v1-snapshot.html",
     "benchmarks.html",
     "benchmarks_scroller.html",
     "causal-chain.html",
@@ -41,8 +34,6 @@ MIRRORED_FILES = (
     "index.html",
     "laws_scroller.html",
     "main.js",
-    "monoisotopic-morph.html",
-    "nuclear-packing-sequencer-raw.html",
     "nuclear-packing-sequencer.html",
     "nuclear-packing-walkthrough.html",
     "paper-01-foundations.html",
@@ -76,7 +67,6 @@ MIRRORED_FILES = (
     "sdt-for-people.html",
     "sdt-register.js",
     "sdt-shell.js",
-    "sdt_walkthrough.html",
     "search-index.json",
     "st_00_primitives.html",
     "st_gom_gravity.html",
@@ -90,7 +80,6 @@ MIRRORED_FILES = (
     "walk.js",
     "atlas.html",
     "sitemap.xml",
-    "welcome.html",
     "js/pack-nucleus.js",
     "js/nuclear-inputs.js",
     "js/traction-gear-engine.js",
@@ -112,6 +101,22 @@ SUPERSEDED_INBOUND_ROUTES = (
     "atomicus-nuclear-model.html",
     "monoisotopic-morph.html",
     "nuclear-packing-sequencer-raw.html",
+)
+
+# Pages moved to _archive/Website/2026-12-25/superseded-routes/. Their addresses
+# still work only through the .htaccess redirects, so both facts are checked.
+ARCHIVED_ROUTES = (
+    "welcome",
+    "sdt_walkthrough",
+    "atomicus-lab-subdued",
+    "atomicus-lab-v4-tiers",
+    "atomicus-v1-snapshot",
+    "atomicus-stick",
+    "atomicus-stick-v3-polar-caps",
+    "atomicus-construction-zone",
+    "atomicus-nuclear-model",
+    "monoisotopic-morph",
+    "nuclear-packing-sequencer-raw",
 )
 
 SITEMAP_EXCLUDED_ROUTES = {
@@ -438,18 +443,8 @@ def audit_route_catalogs() -> list[str]:
 def audit_single_path() -> list[str]:
     errors: list[str] = []
     redirect_targets = {
-        "welcome.html": "theory.html",
         "causal-chain.html": "theory.html",
         "atlas.html": "theory.html",
-        "atomicus-lab-subdued.html": "atomicus-lab.html",
-        "atomicus-lab-v4-tiers.html": "atomicus-lab.html",
-        "atomicus-v1-snapshot.html": "atomicus-3d.html",
-        "atomicus-stick.html": "atomicus-3d.html",
-        "atomicus-stick-v3-polar-caps.html": "atomicus-3d.html",
-        "atomicus-construction-zone.html": "atomicus-3d.html",
-        "atomicus-nuclear-model.html": "atomicus-3d.html",
-        "monoisotopic-morph.html": "atomicus-3d.html",
-        "nuclear-packing-sequencer-raw.html": "nuclear-packing-sequencer.html",
     }
     legacy_fragment = re.compile(
         r"""(?:href|src)\s*=\s*["']index\.html#"""
@@ -489,6 +484,27 @@ def audit_single_path() -> list[str]:
                         f"{site.name}/{relative}: missing redirect token {token!r}"
                     )
 
+    return errors
+
+
+def audit_archived_routes() -> list[str]:
+    errors: list[str] = []
+    for site in (RELEASE, DOCS):
+        rules = [
+            re.compile(match)
+            for match in re.findall(
+                r"^\s*RewriteRule\s+(\S+)\s+\S+\s+\[R=301,L\]",
+                (site / ".htaccess").read_text(encoding="utf-8"),
+                re.MULTILINE,
+            )
+            if match != "^(.*)$"
+        ]
+        for route in ARCHIVED_ROUTES:
+            if (site / f"{route}.html").exists():
+                errors.append(f"{site.name}/{route}.html: archived route is back")
+            for address in (route, f"{route}.html"):
+                if not any(rule.search(address) for rule in rules):
+                    errors.append(f"{site.name}/.htaccess: no redirect for {address}")
     return errors
 
 
@@ -699,6 +715,7 @@ def main() -> int:
     errors.extend(audit_sitemap())
     errors.extend(audit_route_catalogs())
     errors.extend(audit_single_path())
+    errors.extend(audit_archived_routes())
     errors.extend(audit_theory_dependencies())
     errors.extend(audit_charge_terminology())
     errors.extend(audit_benchmark_capture())

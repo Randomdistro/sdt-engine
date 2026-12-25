@@ -343,3 +343,14 @@ Final public-site audit after the terminology pass:
 ```text
 PASS  public-site audit: 172 pages, 1642 local references, 0 warnings
 ```
+
+## 2026-12-25 superseded routes archived
+
+The Operator directed: archive rather than delete, except genuine duplicates.
+This closes the 11 PENDING items in the deletion-approval ledger above. Each
+Release page moved to `_archive/Website/2026-12-25/superseded-routes/`; each
+`docs/` twin, verified byte-identical, was removed. Old addresses keep working
+through the `.htaccess` redirects, which `audit_archived_routes()` in
+`Release/verify_public_site.py` now checks.
+
+Compatibility routes still in the site: `atlas.html`, `causal-chain.html`.

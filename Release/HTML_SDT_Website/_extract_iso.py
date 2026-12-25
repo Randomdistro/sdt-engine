@@ -1,7 +1,7 @@
 """Extract the lab isotope RAW table into js/isotopes.js."""
 from pathlib import Path
 
-lab = Path("atomicus-lab-subdued.html").read_text(encoding="utf-8")
+lab = Path("atomicus-lab.html").read_text(encoding="utf-8")
 start = lab.index("const RAW = [")
 end = lab.index("];", start)
 body = lab[start : end + 2]  # includes const RAW = [ ... ];

@@ -6,8 +6,7 @@ const vm = require('vm');
 
 const root = path.resolve(__dirname, '..', '..', '..');
 const pages = [
-  path.join(root, 'Release', 'HTML_SDT_Website', 'nuclear-packing-sequencer-raw.html'),
-  path.join(root, 'docs', 'nuclear-packing-sequencer-raw.html')
+  path.join(root, '_archive', 'Website', '2026-12-25', 'superseded-routes', 'nuclear-packing-sequencer-raw.html')
 ];
 
 for (const page of pages) {

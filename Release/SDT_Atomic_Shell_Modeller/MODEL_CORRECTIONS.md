@@ -22,7 +22,7 @@ The dynamic path uses only `z = kappa/r`, solid angle, `F_occlusion`, and torque
 
 ## Grammar scope and natural catalogue
 
-- The alpha/deuteron/triton algebra is explicitly scoped to `Z >= 3` by `docs/atomicus-nuclear-model.html`; applying it to `1H`, `2H`, or `3He` as though they were failed composites was an audit error.
+- The alpha/deuteron/triton algebra is explicitly scoped to `Z >= 3` by `_archive/Website/2026-12-25/superseded-routes/atomicus-nuclear-model.html`; applying it to `1H`, `2H`, or `3He` as though they were failed composites was an audit error.
 - The natural-abundance filter of `ATOMICUS/tools/_iaea_ground_states.csv` selects `288` entries in the supplied extract. Its three light bases outside the composite rule are rendered directly: proton (`1H`), deuteron (`2H`), and helion mirror (`3He`). The triton primitive is `3H`, not `3He`.
 - `4He` is the alpha base. The lithium constructions are `6Li = alpha + d` and `7Li = alpha + t`; the display makes their cap axis the lobe-axis initial condition.
 - IAEA records supply observed identifiers and measured nuclear properties, not alpha/deuteron/triton positions, packing order, or electronic paths. The app now loads the positive IAEA LiveChart rms charge-radius record for each supported natural isotope as a packing-envelope cap. Those visual coordinates remain Atomicus construction inputs and must not be presented as an observational result.
