@@ -23,7 +23,6 @@ ALLOWED_STATUS = {
     "CALIBRATED",
     "MEASURED-INPUT",
     "OBSERVED",
-    "IDENTITY",
     "CONJECTURE",
     "PENDING",
     "OPEN",
@@ -34,6 +33,7 @@ ALLOWED_STATUS = {
 }
 REQUIRED_SECTIONS = {
     "scope",
+    "foundations",
     "definitions",
     "derivation",
     "dimensional-analysis",

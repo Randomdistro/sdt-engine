@@ -22,9 +22,10 @@ Ruleset.
 
 - The Law-III geometry
   `F = (π/4) P_eff R₁²R₂²/r²` is distinct from the magnitude of `P_eff`.
-- The engine magnitude is `CALIBRATED(1)` at the hydrogen interaction anchor.
-  The electropause closed form is a derivation-basis correspondence with `α`
-  retained. Their coexistence is an open provenance question.
+- The engine magnitude is derived: `P_eff = 4αℏc/(π R_p,lock² r_e²)` with
+  `R_p,lock = 4ℏ/(m_p c)` (class C, resting on the FLM07 premise). Written out it
+  is the electropause form `m_p²m_e²c⁵/(4παℏ³)`; the two agree to 1e-11. The
+  earlier coexistence question is closed (2026-12-28; see `PAPER_FOUNDATIONS.md`).
 - The `6π⁵` tube-volume relation is shared-input, not an independent
   prediction.
 - Nuclear boundary scaling is `√Z` where area is proportional to `Z`; the
