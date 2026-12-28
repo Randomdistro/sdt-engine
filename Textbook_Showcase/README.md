@@ -1,8 +1,16 @@
-# Spation Dynamics Textbook
+# Spation Dynamics Textbook (edition of 18 November 2026)
 
-Edition of 18 November 2026
+A reader edition in 64 chapters, across eight volumes. Each chapter gives:
 
-This reader edition contains Chapters 1–64 in eight volumes. Each chapter presents its premises, derivations, numerical or measured inputs, a provenance ledger, a next-horizon section, and results connected to the adjoining chapters. Executable companions and promoted outputs are collected under `examples/` and `validation/`.
+- its premises and derivations;
+- the numerical and measured inputs it uses;
+- a provenance ledger;
+- a section on the next horizon;
+- its links to the neighbouring chapters.
+
+Each chapter also has a companion program in `examples/` and a promoted output in `validation/`.
+
+**Author:** James Christopher Tyndall, Melbourne.
 
 ## Start here
 
@@ -11,9 +19,7 @@ This reader edition contains Chapters 1–64 in eight volumes. Each chapter pres
 - [Equation and execution index](EQUATION_INDEX.md)
 - [Sources and provenance ledger](SOURCE_LEDGER.md)
 - [Figure index](FIGURE_INDEX.md)
-- [Chapter 64: The Research Programme](volume_08/ch64_open_derivations_and_research_frontier.md)
-
-## Volumes
+- [Chapter 64: the research programme](volume_08/ch64_open_derivations_and_research_frontier.md)
 
 | Volume | Chapters | Subject |
 |---|---:|---|
@@ -28,10 +34,30 @@ This reader edition contains Chapters 1–64 in eight volumes. Each chapter pres
 
 ## Reproducing a chapter
 
-From the repository root, execute the linked companion using the command printed in the chapter’s implementation section. C++ chapters use `Textbook_Showcase/tools/sb_run.ps1`; Python chapters use isolated mode, `python -I`. The promoted output corresponding to each chapter is `validation/chNN_output.txt`. Run captures and pre-registrations are held in the sibling `Textbook_Showcase_Record/` tree.
+From the repository root, run the chapter's companion with the command printed in its
+implementation section:
 
-## Provenance labels
+- C++ companions run through `Textbook_Showcase/tools/sb_run.ps1`.
+- Python companions run in isolated mode, `python -I`.
 
-`MEASURED-INPUT` identifies a measurement used as an input. `DERIVED` identifies an algebraic consequence. `COMPUTED` identifies an executed numerical result. `CALIBRATED(n)` identifies a quantity using the stated number of calibration inputs. `OBSERVED` identifies an external record or compiled observation. `CONSTRUCTION` identifies a declared geometric or synthetic setting. `PENDING` identifies a named acquisition or comparison route.
+Each chapter's promoted output is `validation/chNN_output.txt`. Run captures, pre-registrations,
+the formulation audit of 2026-11-19 and the failed-run manifest are in `../Textbook_Showcase_Record/`.
+The edition was not re-executed on 2026-12-28.
 
-Chapter 6 treats Planck-spectrum integrals as a comparison of thermal quantities and spectra. The occupation-number representation is not used as a causal mechanism in this account.
+## Labels
+
+| Label | Meaning |
+|---|---|
+| `MEASURED-INPUT` | A measurement used as an input |
+| `DERIVED` | An algebraic consequence |
+| `COMPUTED` | An executed numerical result |
+| `CALIBRATED(n)` | Uses the stated number of calibration inputs |
+| `OBSERVED` | An external record or compiled observation |
+| `CONSTRUCTION` | A declared geometric or synthetic setting |
+| `PENDING` | A named route for acquisition or comparison |
+
+Chapter 6 uses Planck-spectrum integrals only to compare thermal quantities and spectra. The
+occupation-number representation is not used as a mechanism.
+
+**Terms.** Koppa is the pure number k = c/v. The Om, Ѻ = v²R/c², is a length. Where a chapter
+written before the separation gives the length as ϟ or calls it koppa, read it as Om.

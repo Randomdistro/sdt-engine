@@ -1,154 +1,76 @@
-# CQ18i — Zone-of-Avoidance / Milky-Way Bulge Lensing Residual Test
+# CR02: Zone-of-Avoidance and bulge foreground residual test (formerly CQ18i)
 
-## Purpose
+**Status: specification only.** This README is the whole investigation so far. There is no
+tool, no data and no assessment. None of the catalogues it needs is in `Datasets/`.
 
-CQ18i is not a Great Attractor existence test.
+## Question
 
-It tests whether redshift / peculiar-velocity residuals contain a geometrically organised error field correlated with:
+After the standard kinematic corrections and H₀-rescaling controls, do redshift and
+peculiar-velocity residuals show a smooth geometric pattern that can be tested by mirroring
+across the Milky Way's disk and bulge? Or are the residuals random, or produced by the
+catalogues?
 
-1. Zone-of-Avoidance survey incompleteness and extinction bias.
-2. Milky-Way bulge / disk foreground structure.
-3. Possible lens-like residual geometry across the Galactic bulge cap.
-4. Null-surface behaviour perpendicular to the nominal Great Attractor vector.
+In SDT terms, the question is whether the local foreground medium adds a path-dependent residual
+to an otherwise isotropic throughput. In conventional terms, it is a foreground and systematics
+audit of the velocity catalogues. This is not a test of whether the Great Attractor exists, and a
+positive result would not establish SDT. It would show only that the residuals contain a
+foreground-linked structure not exhausted by the Great Attractor dipole, dust or survey masks.
 
-The target is not to prove SDT. The target is to find out whether the residual field is random, catalogue-biased, or geometrically structured.
+If no stable geometry survives the catalogue masks, dust maps, bootstrap and shuffled nulls,
+the pathway is removed from the investigation tree.
 
-If no stable geometry survives catalogue masks, dust maps, bootstrap uncertainty, and shuffled nulls, the hypothesis is excised.
+## Data required
 
----
+| Dataset | Use | Fields |
+|---|---|---|
+| Cosmicflows-4 | Primary all-sky peculiar velocities | l, b, CMB-frame velocity or redshift, distance, peculiar velocity or distance modulus |
+| 6dFGSv | Independent southern-sky control | RA, Dec, cz, log distance ratio, peculiar velocity if given |
+| SFD, or Planck/Meisner–Finkbeiner dust map | Test whether a residual is dust or extinction selection | E(B−V) at each source |
+| 2MASS / 2MRS / ZoA redshift coverage | Completeness and selection near \|b\| < 10° | Sky coverage |
 
-## Core Question
+## Hypotheses
 
-After standard kinematic corrections and H0-rescaling controls, do residuals show a smooth, mirror-testable geometric pattern around the Milky Way disk and bulge rather than a purely GA-directed dipole?
+- **N0. Random residuals.** No stable dependence on latitude, longitude, bulge angle, dust column
+  or ring position, once masks and errors are applied.
+- **N1. Ordinary foreground bias.** Residuals track E(B−V), source density or completeness, and
+  vanish once those are controlled.
+- **N2. Great Attractor dipole only.** Residuals follow the projection onto the GA or bulk-flow
+  vector and vanish on the ring 90° from it.
+- **N3. Structured Galactic foreground.** Smooth, mirror-testable geometry remains after the N1 and
+  N2 controls.
 
-In SDT language, this asks whether the local foreground medium introduces a path-dependent residual consistent with an isotropic throughput mechanism being locally disturbed by high-density Galactic structure.
+N3 stands only if it beats N0, N1 and N2 under bootstrap and shuffled-null tests.
 
-In orthodox language, this is a foreground/systematics audit for redshift and peculiar-velocity catalogues.
+## Features per source (l, b)
 
-Both descriptions are acceptable. The data decides.
+- `abs_b = |b|`, and `zoa_kernel = exp(−|b|/b0)`.
+- `ga_cos`: the cosine of the angle to the GA direction. `ga_ring = |angle_to_GA − 90°|`.
+- `bulge_north` and `bulge_south`: Gaussian kernels about (0°, ±b_bulge). Also their sum
+  (`bulge_sym`) and their difference (`bulge_asym`).
+- `dust = E(B−V)`.
 
----
+What decides is whether a coherent residual field remains after dust, mask, distance and
+kinematic projection have been removed. No single coefficient decides it.
 
-## Required Public Datasets
+## Tests and exclusion conditions
 
-### Primary velocity catalogues
+| Test | Measures | Excluded if |
+|---|---|---|
+| T1, latitude profile | Residuals binned by \|b\| | No stable latitude dependence after bootstrap and dust/completeness controls |
+| T2, north–south mirror | +b against −b at matched longitude and distance | The asymmetry is dominated by coverage or dust uncertainty |
+| T3, the 90° ring | Coherent residual where the first-order GA projection is zero | It disappears under H₀ rescaling or shuffled longitudes |
+| T4, bulge-cap kernel | Bulge terms against dust-only and GA-only models | No improvement in AIC, BIC or cross-validation |
+| T5, distance shells | T1–T4 repeated in shells | The signal flips between shells, or appears in only one |
 
-1. **Cosmicflows-4**
-   - Use for broad all-sky/grouped peculiar-velocity structure.
-   - Required fields: Galactic longitude, Galactic latitude, CMB-frame velocity/redshift, distance, peculiar velocity or distance modulus.
+## Outputs the tool must produce
 
-2. **6dFGSv / 6dFGS peculiar velocity catalogue**
-   - Use as an independent Southern-hemisphere control.
-   - Required fields: RA, Dec, cz, distance-ratio/log-distance, peculiar velocity estimate if provided.
+- `count_total` and `count_used`.
+- For each \|b\| bin: mean residual, σ and N.
+- On the 90° ring: mean residual, quadrupole amplitude and N.
+- Regression coefficients: intercept, distance, `ga_cos`, `zoa_kernel`, `bulge_sym`, `bulge_asym`
+  and `dust`.
+- Bootstrap intervals and shuffled-null p-values.
+- The decision: N3 stands or is excluded.
 
-### Foreground/systematic maps
-
-3. **SFD or Planck/Meisner-Finkbeiner dust reddening map**
-   - Required field per object: E(B-V) sampled at the source coordinate.
-   - Used to test whether any residual geometry is merely dust/extinction selection.
-
-4. **2MASS / 2MRS / ZoA redshift coverage**
-   - Used to model catalogue completeness and sky-selection holes near |b| < 10°.
-
----
-
-## Null Hypotheses
-
-### N0 — Random residual field
-Residuals have no stable dependence on Galactic latitude, Galactic longitude, bulge angle, dust column, or GA-perpendicular ring position once survey masks and distance uncertainties are included.
-
-### N1 — Ordinary foreground/systematic bias only
-Residuals correlate with E(B-V), source density, or survey completeness but vanish after those controls.
-
-### N2 — Kinematic GA dipole only
-Residuals are dominated by the projection onto the GA / bulk-flow vector and vanish on the 90° ring.
-
-### N3 — Structured Galactic foreground lens field
-Residuals retain smooth, mirror-testable geometry around the Galactic plane/bulge after N1 and N2 controls.
-
-CQ18i only survives if N3 beats N0, N1, and N2 under bootstrap and shuffled-null testing.
-
----
-
-## Geometry Features
-
-For each source with Galactic coordinates `(l, b)`:
-
-- `abs_b = |b|`
-- `zoa_kernel = exp(-|b| / b0)`
-- `ga_cos = dot(unit(l,b), unit(l_GA,b_GA))`
-- `ga_ring = |angle_to_GA - 90°|`
-- `bulge_north = gaussian angular kernel around (l=0°, b=+b_bulge)`
-- `bulge_south = gaussian angular kernel around (l=0°, b=-b_bulge)`
-- `bulge_sym = bulge_north + bulge_south`
-- `bulge_asym = bulge_north - bulge_south`
-- `dust = E(B-V)` if available
-
-The important discriminator is not a single coefficient. It is whether a coherent residual field remains after dust, survey mask, distance, and kinematic projection controls.
-
----
-
-## Minimum Tests
-
-### T1 — Latitude residual profile
-Bin residuals by `|b|`. A ZoA foreground effect should show a monotonic or smoothly decaying dependence on Galactic latitude.
-
-Kill condition: no stable latitude dependence after bootstrap and dust/completeness controls.
-
-### T2 — North/south mirror test
-Compare residuals at `+b` and `-b` for matched longitude and distance shells.
-
-Kill condition: asymmetry is dominated by catalogue coverage or dust uncertainty.
-
-### T3 — GA-perpendicular ring null test
-At `angle_to_GA = 90° ± Δ`, the first-order GA kinematic projection is zero. Any coherent residual on this ring is not a simple GA dipole.
-
-Kill condition: ring signal disappears under H0 rescaling or shuffled longitudes.
-
-### T4 — Bulge-cap lens kernel
-Fit residuals against north/south bulge kernels and compare against dust-only and GA-only models.
-
-Kill condition: bulge terms do not improve AIC/BIC/cross-validation relative to dust + kinematic controls.
-
-### T5 — Distance-shell coherence
-Repeat all tests in distance/velocity shells. A local Galactic foreground should weaken or stabilise with distance differently than a true external attractor flow.
-
-Kill condition: signal flips chaotically across shells or only appears in one cherry-picked shell.
-
----
-
-## Outputs
-
-The executable should produce:
-
-```text
-count_total
-count_used
-bin(|b|): mean residual, sigma, N
-ring90: mean residual, quadrupole amplitude, N
-regression coefficients:
-  intercept
-  distance
-  ga_cos
-  zoa_kernel
-  bulge_sym
-  bulge_asym
-  dust
-bootstrap confidence intervals
-null-shuffle p-values
-kill/survive decision
-```
-
----
-
-## Interpretation Discipline
-
-Passing CQ18i does not prove SDT.
-
-It only says:
-
-> The residual field contains a foreground-linked geometric structure that is not exhausted by ordinary GA dipole, dust, or survey-mask terms.
-
-That would justify deeper modelling.
-
-Failing CQ18i means the ZoA/bulge-lensing pathway is excised from the active SDT investigation tree.
+A tool and its thresholds must be pre-registered, and validated on synthetic fields with a
+known answer, before any catalogue is loaded.

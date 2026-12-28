@@ -1,5 +1,46 @@
-# Reproduction
-Run commands from the repository root. Preserve SOURCE_FREEZE.json and use a separate directory for a new frozen experiment.
+# Alpha contact-energy phase closure: run of 2026-10-03
+
+One frozen execution of `../PROMPT.md`. It asks whether the alpha particle's contact geometry,
+its circulation phases and its energy close into one physical state without new fitted
+coefficients. This run predates the 2026-10-06 renewal.
+
+## Outcome (from `VERDICT.md`)
+
+**Parent physical class: open.** No new fitted coefficients were added, and the 66 frozen
+canonical and public sources were confirmed unchanged.
+
+**The conditional result that survives.** Radial circulation axes on the equatorial ring of
+unlike contacts satisfy conditional spherical rolling with zero slip. Opposite axes of the same
+species cancel the full calibrated magnetic vector, to 1.3 × 10⁻¹⁵ μ_N. This cancellation follows
+from geometry, needs no alpha-specific coefficient, and was established before any comparison
+with measurement.
+
+| Gate | Standing |
+|---|---|
+| G0, baseline and provenance | consistent |
+| G1, contact and tangency of finite bodies | open: the tested embeddings fail contact or tangency |
+| G2, joint phase response | open |
+| G3, native energy map and selection | open. NP17 gives 4.454 MeV in the point-seat tetrahedron, with no interior equilibrium. |
+| G4, common-state observable | open. The radial proxy cancellation is consistent. |
+| G5, dissociation and stability | open |
+| G6, independent measurement | none |
+
+**Mechanism debt.**
+
+- Identity placement makes the contact cores interpenetrate. Reseating closes the gaps but not
+  strand tangency.
+- Six internal modes remain, and no restoring law selects among them.
+- Taking R_p,lock as the engaged-domain boundary gives 1753 J per sphere, about 1.2 × 10¹³ times
+  the rest-energy scale. That excludes the automatic boundary identification, not Law IV.
+- The wake grid's final change is 4.35%, above the 0.1% convergence gate.
+
+Read `VERDICT.md`, `DERIVATION.md` and `MECHANISM_INTERFACES.md` together. Each label, proxy score,
+kinematic constraint and physical closure keeps its own status.
+
+## Reproduction
+
+Run from the repository root. Keep `SOURCE_FREEZE.json`, and use a new directory for any new
+frozen run.
 
 ```powershell
 $run = 'Investigations/SDT_Alpha_Contact_Energy_Phase_Closure/run_2026-10-03_01'
@@ -23,5 +64,6 @@ node "$run/radial_energy.js"
 py -3 -B "$run/assemble_report.py"
 ```
 
-Toolchain: Python3.13, NumPy2.2.5, SciPy1.16.3; Node22.14.0; CMake/MSVC19.44 C++20 x64 Release. Native compiler flags /fp:strict. The build emitted a nonfatal missing pwsh post-build message; executable and CTest executed successfully. No PowerShell7 dependency was added.
-Read VERDICT.md, DERIVATION.md and MECHANISM_INTERFACES.md together. No source-wide physical absence claim is based solely on a constant namespace: NP06, NP17, FLM15, actual NSEQ implementations and native observable maps were inspected. Source-comment labels, proxy scores, kinematic constraints and physical closure retain separate statuses.
+The toolchain was Python 3.13, NumPy 2.2.5, SciPy 1.16.3, Node 22.14.0, and MSVC 19.44 (C++20, x64
+Release, `/fp:strict`). The build printed a non-fatal message about a missing `pwsh` post-build
+step; the executable and CTest ran. This run was not repeated on 2026-12-28.

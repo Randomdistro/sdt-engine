@@ -1,117 +1,92 @@
-# GOM43 Multibody Seven-Circle Laboratory
+# GOM43 Multibody Seven-Circle Laboratory (browser app)
 
-Production browser application for the GOM43 deterministic dynamics solver.
-The package is self-contained below this directory and does not depend on a
-mutable CDN.
+A browser front end for the GOM43 deterministic dynamics solver. Every computed state comes from
+the C++ solver, compiled to WebAssembly and run in a worker. The page only edits cases, plays
+back recorded states, plots diagnostics and exports results. The package is self-contained and
+does not depend on any CDN.
 
-## Execution boundary
+The solver itself, with its pre-registrations and records, is one level up: `../PROMPT*.md`,
+`../GOM43_ASSESSMENT.md` and `../GOM43_RESET_ASSESSMENT_2026-10-13.md`. The released, standalone
+copy is `Release/SDT_Celestial_Three_Body_Solver/`.
 
-- Certified computation occurs only in `worker/solver-worker.js`, which calls
-  the exported GOM43 C ABI in `wasm/sdt-dynamics-core.{js,wasm}`.
-- The main thread edits cases, renders recorded states, plots diagnostics and
-  exports bundles. `requestAnimationFrame` advances playback and redraws the
-  viewport; it never advances solver state.
-- Contract 3.0 advances caller-selected chunks through the session ABI.
-  Checkpoint/resume retains retarded history and exact ledgers; Pause
-  terminates the worker and discards its WebAssembly memory.
-- `tests/fixtures/ui-only-result.json` is marked and consumed only by unit
-  tests. No application source imports it and it is never a solver fallback.
-- Arbitrary-N seven-circle runs carry `COMPUTED` after their registered gates.
-  Contract 1 point N-body runs remain `VALIDATED` comparison fixtures. The
-  open-chain RATTLE path carries `CONDITIONAL` under its case-declared local
-  acceleration and GOM43 scope.
-- The solver accepts up to 10,000 bodies. Above 64 bodies it bounds returned
-  pair/channel detail while still computing and reporting all
-  `49*N*(N-1)` relations, preventing millions of browser render objects.
+## How computation is separated from display
 
-## Application contents
+- **Only the worker computes.** `worker/solver-worker.js` is the only caller of the exported C ABI
+  in `wasm/sdt-dynamics-core.{js,wasm}`. `requestAnimationFrame` advances playback and never
+  advances solver state.
+- **Sessions.** Contract 3.0 runs in chunks the caller chooses, through the session ABI.
+  Checkpoint and resume keep the retarded history and the exact baryon ledgers. Pause ends the
+  worker and discards its memory.
+- **Labels.** Arbitrary-N seven-circle runs are COMPUTED once their registered gates are
+  consistent. Contract 1 point N-body runs are VALIDATED comparison fixtures. The open-chain
+  RATTLE path is CONDITIONAL on its case-declared local acceleration.
+- **Large N.** The solver accepts up to 10,000 bodies. Above 64 bodies, it computes and reports all
+  49·N(N−1) relations but returns bounded pair detail, so the browser is not asked to draw
+  millions of objects.
+- **Test fixture.** `tests/fixtures/ui-only-result.json` is used only by unit tests. No
+  application source imports it, and it is never a fallback for the solver.
 
-- `index.html`, `styles.css`: accessible three-column laboratory shell.
-- `src/app.js`: scene tree, arbitrary entity editing, presets, timeline,
-  diagnostics, provenance, gates, imports, exports and share payloads.
-- `src/renderer.js`: Three.js scene playback, inertial/rotating views, trails,
-  vectors, joint/constraint overlays and the calculated selected-pair
-  fourteen-circle/forty-nine-link occlusion matrix.
-- `src/case-io.js`: dimensional case checks, portable URL payload and CSV.
-- `src/worker-client.js`, `src/worker-protocol.js`: versioned worker lifecycle,
-  status, cancellation and response validation.
-- `worker/solver-worker.js`: UTF-8 allocation and release across the GOM43 C ABI.
-- `vendor/`: pinned renderer modules, version record and upstream license.
-- `wasm/`: Emscripten loader and binary built from the shared C++ core.
-- `tests/`: Node unit tests, Playwright browser tests and static test server.
+## Contents
 
-## Pinned assets
+| Path | Role |
+|---|---|
+| `index.html`, `styles.css` | Three-column laboratory page |
+| `src/app.js` | Scene tree, entity editing, presets, timeline, diagnostics, provenance, gates, import, export, share payloads |
+| `src/renderer.js` | Three.js playback: inertial and rotating views, trails, vectors, constraint overlays, and the selected pair's 14 occlusion circles with their 49 links |
+| `src/case-io.js` | Dimensional checks on cases, URL payloads, CSV |
+| `src/worker-client.js`, `src/worker-protocol.js` | Versioned worker lifecycle, cancellation, response validation |
+| `worker/solver-worker.js` | Memory allocation across the C ABI |
+| `vendor/` | Three.js 0.185.1 (`three.module.js`, `three.core.js`, MIT licence, `VERSIONS.json`) |
+| `wasm/` | Loader and binary built from the shared C++ core |
+| `tests/`, `scripts/` | Node unit tests, Playwright browser tests, parity harnesses, local server, vendoring script |
 
-- Emscripten **6.0.6**, SDK release
-  `833aa203ba2283fc2b6adb504a79a3a0d692df81`, Apache-2.0 with LLVM
-  exceptions. Provisioned outside the repository at
-  `C:\Users\Jimmi\.cache\emsdk-sdt-gom43`.
-- Ninja **1.13.2**, Apache-2.0. Provisioned in the same external SDK cache.
-- Three.js **0.185.1**, MIT. The deployed `three.module.js` and
-  `three.core.js` plus `THREE-LICENSE.txt` are vendored locally.
-- Playwright Test **1.62.1**, Apache-2.0, development/test dependency only.
+## Toolchain
 
-`package-lock.json` pins the JavaScript dependency graph. `vendor/VERSIONS.json`
-records the deployed renderer version. The SDK cache and `node_modules` are not
-part of the source package.
+- Emscripten 6.0.6 (SDK release `833aa203ba2283fc2b6adb504a79a3a0d692df81`) and Ninja 1.13.2,
+  installed outside the repository.
+- Node ≥ 20. `package-lock.json` pins the JavaScript dependencies. Playwright Test 1.62.1 is a
+  test dependency only.
 
-## Rebuild
+## Rebuild and test
 
-From the repository root in PowerShell:
+Install and activate emsdk 6.0.6 and Ninja 1.13.2, then from the repository root:
 
-```powershell
-cd C:\Users\Jimmi\.cache\emsdk-sdt-gom43
-.\emsdk.bat install 6.0.6
-.\emsdk.bat install ninja-1.13.2-64bit
-.\emsdk.bat activate 6.0.6
-
-$env:EMSDK = "C:/Users/Jimmi/.cache/emsdk-sdt-gom43"
-$env:PATH = "$env:EMSDK/upstream/emscripten;$env:EMSDK/ninja/1.13.2_64bit;$env:PATH"
-cd C:\Users\Jimmi\OneDrive\Desktop\sdt-engine
-cmake -S Investigations/06_Gravitation_and_Orbital_Mechanics/GOM43_Deterministic_Dynamics_Solver `
-  -B build-gom43-wasm-606 -G Ninja -DCMAKE_BUILD_TYPE=Release `
-  "-DCMAKE_MAKE_PROGRAM=$env:EMSDK/ninja/1.13.2_64bit/ninja.exe" `
-  "-DCMAKE_TOOLCHAIN_FILE=$PWD/Investigations/06_Gravitation_and_Orbital_Mechanics/GOM43_Deterministic_Dynamics_Solver/cmake/emscripten-toolchain.cmake"
-cmake --build build-gom43-wasm-606 --parallel
+```bash
+cmake -S Investigations/06_Gravitation_and_Orbital_Mechanics/GOM43_Deterministic_Dynamics_Solver \
+  -B build-gom43-wasm -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_TOOLCHAIN_FILE=$PWD/Investigations/06_Gravitation_and_Orbital_Mechanics/GOM43_Deterministic_Dynamics_Solver/cmake/emscripten-toolchain.cmake
+cmake --build build-gom43-wasm --parallel        # writes the loader and binary into app/wasm/
 
 cd Investigations/06_Gravitation_and_Orbital_Mechanics/GOM43_Deterministic_Dynamics_Solver/app
 npm ci
 npm run vendor
 npx playwright install chromium
-npm test
-npm run test:parity -- C:\path\to\sdt-dynamics-solver.exe
+npm test                                          # unit tests, then browser tests
+npm run test:parity -- <path to native sdt-dynamics-solver>
 ```
 
-CMake writes the deployable loader and binary directly to `app/wasm/`.
-The parity harness runs contract 1 mechanics and contract 3 full 7×7
-occlusion through native and WebAssembly builds, requiring matching
-contracts/hashes and a maximum numeric relative residual of `2e-11`.
+The parity harness runs contract 1 mechanics and contract 3 full 7 × 7 occlusion through both the
+native and the WebAssembly builds. It requires matching contracts and hashes, and a maximum
+relative numeric residual of 2 × 10⁻¹¹. `npm run test:celestial-parity` does the same for the
+celestial cases.
+
+None of these was rerun on 2026-12-28. The reset assessment of 2026-10-13 found that the shipped
+binary carries an earlier `laws.hpp` hash, so it predates later edits to the engine.
 
 ## Local use
 
-Run `npm run serve` and open `http://127.0.0.1:4173`. A web server is required
-because workers and WebAssembly cannot be validated from a `file:` URL.
-
-## Publishing hand-off
-
-Publish these paths unchanged as one directory, for example
-`/dynamics-lab/`:
-
-```text
-index.html
-styles.css
-src/
-worker/
-vendor/
-wasm/
+```bash
+npm run serve        # then open http://127.0.0.1:4173
 ```
 
-Do not publish `node_modules/`, `scripts/`, `tests/`, `package*.json` or this
-README. The final publishing worker can copy that deployable subset into
-`Release/HTML_SDT_Website/dynamics-lab/`, mirror it to `docs/dynamics-lab/`,
-then add the route, shell/search/sitemap entries and Pages build gates. All
-application URLs are relative, so no source rewrite is needed at that path.
+A server is required: workers and WebAssembly do not load from a `file:` URL.
 
-The host must serve `.wasm` as `application/wasm`. Keep
-`sdt-dynamics-core.js` and `sdt-dynamics-core.wasm` from the same build. A
-service worker or immutable cache policy must version them together.
+## Publishing
+
+Publish `index.html`, `styles.css`, `src/`, `worker/`, `vendor/` and `wasm/` unchanged as one
+directory, for example `Release/HTML_SDT_Website/dynamics-lab/`. Do not publish `node_modules/`,
+`scripts/`, `tests/`, `package*.json` or this README. All URLs in the app are relative.
+
+The host must serve `.wasm` as `application/wasm`. `sdt-dynamics-core.js` and
+`sdt-dynamics-core.wasm` must come from the same build, and caching must version them together.
+`docs/` is generated by `Release/build_site.py` and is not edited by hand.

@@ -1,12 +1,52 @@
-# Root `zk2_*.exe` runs — 2026-10-05
+# Runs of the root `zk2_*.exe` files (2026-10-05) and a Linux replay (2026-12-28)
 
-The 18 `zk2_*.exe` files in the repository root (untracked; `.gitignore` has `*.exe`) were each run once from a scratch folder with stdin closed and a 90 s timeout. Outputs are the `*.out.txt` files here.
+This folder holds the output of every `zk2` tool in `../tools/`, captured from the 18 untracked
+`zk2_*.exe` binaries that were in the repository root on James's machine (`.gitignore` excludes
+`*.exe`).
 
-- All 18 are self-contained: none opens a data file, and none created or modified any file. Data tables are hard-coded in the sources (`Hubble/tools/zk2_*.cpp`) and printed.
-- 17 of 18 outputs are identical (trailing whitespace ignored) to the output of a fresh build of the current source (MSVC 19.44, `/O2`). `zk2_mapper` prints its usage text and exits 1 because it needs arguments (`star`, `orbit` or `system`).
-- `zk2_m31`: the old exe (`zk2_m31.exe`, 6 April) ran normally (71 lines). A fresh build of `zk2_m31_stars.cpp` and a copy of it were detected by Microsoft Defender as `Trojan:Win64/Injector.NA!MTB` (a machine-learning-class detection) at 10:44:45 and 10:45:32 on 2026-10-05, and Defender removed both (`Get-MpThreatDetection`: action succeeded, threat inactive). No comparison with the old exe was possible. The detection log names only those two scratch files; none of the other rebuilt binaries, none of the 18 original root exes and none of the scratch copies of them was reported.
-- Checks after the detection (2026-10-05): the source `zk2_m31_stars.cpp` (254 lines) includes only iostream, cmath, string, vector, sstream, iomanip and algorithm and contains no process, memory, network or shell calls (grep for VirtualAlloc, WriteProcessMemory, CreateRemoteThread, LoadLibrary, system(), CreateProcess, sockets, inline asm: no hits). Defender custom scans of the original `zk2_m31.exe` (sha256 prefix 41a061b49bc1809b) and of both scratch folders completed with no new detection. A scan that reports nothing is not proof, and the `!MTB` class is heuristic, so a false positive on a freshly compiled unsigned binary is possible but not established. The 17 other original exes were executed before the detection and nothing was flagged at run time.
-- Name mapping exe → source: allp → all_planets, amptest → amplitude_test, candle → candle_normaliser, epseri → epsilon_eridani, jovint → jovian_integers, jscan → jov_scan, m31 → m31_stars, mapper → system_mapper, spation → spation_profile, spation_deep and spdeep → spation_deep (both give identical output), syscmp → system_compare. `zk2_dark_investigation` and `zk2_flyby_anomaly` have sources but no `zk2_` exe in the root (a `flyby_anomaly.exe` exists there).
+## The run of 2026-10-05 (Windows)
 
-## Second attempt on `zk2_m31` (2026-10-05, at the Operator's instruction, Defender active)
-The source was rebuilt with the same flags into a new scratch folder (build exit 0, 291,328 bytes) and one run was attempted. Defender detected the new binary again at 10:54:14 (same ThreatID 2147954600, `Trojan:Win64/Injector.NA!MTB`) and blocked execution; no output was produced. No exclusion was added and no workaround tried. The detection is therefore reproducible on this source and toolchain, which fits a content-based heuristic but does not establish a false positive. The 17 other rebuilt tools were not flagged. The only record of `zk2_m31` output remains the original exe's run (`zk2_m31.out.txt`, 71 lines).
+- Each exe ran once from a scratch folder, with stdin closed and a 90 s timeout. The outputs are
+  the `*.out.txt` files here.
+- All 18 tools are self-contained. None opens or writes a file: their data tables are hard-coded in
+  `../tools/zk2_*.cpp` and printed.
+- 17 of 18 outputs were identical, ignoring trailing whitespace, to fresh MSVC 19.44 `/O2` builds of
+  the current sources. `zk2_mapper` prints its usage and exits 1, because it needs an argument
+  (`star`, `orbit` or `system`).
+- **`zk2_m31`.** The April exe ran normally (71 lines). Twice, Microsoft Defender flagged a fresh
+  build of `zk2_m31_stars.cpp` as `Trojan:Win64/Injector.NA!MTB`, a heuristic machine-learning
+  class, and removed or blocked it, so no comparison was possible that day. Static inspection
+  found only standard-library includes, and no process, memory, network or shell calls.
+  Defender scans of the original exe and the scratch folders found nothing further. The full
+  record is in [`INVESTIGATION_m31_defender_2026-10-05.md`](INVESTIGATION_m31_defender_2026-10-05.md).
+
+## The replay of 2026-12-28 (Linux)
+
+All 19 `../tools/zk2_*.cpp` sources were rebuilt with g++ (`-std=c++20 -O2 -IEngine/include`)
+and run with stdin closed. All 18 stored outputs are reproduced exactly, ignoring trailing
+whitespace and line endings. **That includes `zk2_m31`**: the current source gives the same 71
+lines as the April exe. This fits the reading of the Defender detection as a heuristic false
+positive on a freshly compiled, unsigned binary. It does not prove that reading.
+
+## Executable to source
+
+| Exe | Source (`../tools/`) |
+|---|---|
+| `allp` | `zk2_all_planets.cpp` |
+| `amptest` | `zk2_amplitude_test.cpp` |
+| `candle` | `zk2_candle_normaliser.cpp` |
+| `epseri` | `zk2_epsilon_eridani.cpp` |
+| `jovint` | `zk2_jovian_integers.cpp` |
+| `jscan` | `zk2_jov_scan.cpp` |
+| `m31` | `zk2_m31_stars.cpp` |
+| `mapper` | `zk2_system_mapper.cpp` |
+| `spation` | `zk2_spation_profile.cpp` |
+| `spation_deep`, `spdeep` | `zk2_spation_deep.cpp` (identical output) |
+| `syscmp` | `zk2_system_compare.cpp` |
+| `exponent_derivation`, `h0_gradient`, `host_mass`, `lattice_inference`, `pantheon`, `pantheon_proof` | the source of the same name |
+
+`zk2_dark_investigation.cpp` and `zk2_flyby_anomaly.cpp` had no `zk2_` exe in the root. A
+`flyby_anomaly.exe` was there instead.
+
+These tools predate the 2026-10-06 renewal. Their outputs are records, not current results (see
+`../README.md`).
