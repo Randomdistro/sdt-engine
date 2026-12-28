@@ -1,7 +1,7 @@
 # Horizons Kinematics Demonstration
 
 A dependency-free C++20 demonstration that reads a NASA/JPL Horizons geometric
-vector table, estimates the central kinematic length `koppa = mu/c²`, propagates
+vector table, estimates the central body's Om, the kinematic length `Ѻ = mu/c²`, propagates
 the first state with a two-body velocity-Verlet kernel, and reports residuals
 against every supplied Horizons state.
 
@@ -15,8 +15,8 @@ The program establishes that a Horizons state history can be consumed and
 re-expressed using:
 
 ```text
-koppa = mu/c²
-a(r)  = -c² koppa r/|r|³
+Ѻ    = mu/c²
+a(r) = -c² Ѻ r/|r|³
 ```
 
 The form is algebraically equivalent to using the central gravitational
@@ -36,14 +36,13 @@ length-valued parameter that never separates `G` and source mass.
 | `examples/jpl_horizons_earth_heliocentric_2002_157_160.csv` | Unedited 397-row DE441 Earth/Sun fixture |
 | `DEMONSTRATION_PROTOCOL.md` | Pre-registered scope, algorithm and pass/fail gates |
 | `RUN_LOG.md` | Preserved first run and gate results |
+| `cq18a_solar_zdecomp.cpp` | Retired CQ18a calibration source, not built here; the maintained copy is in `../NEXSCI_Exoplanet_Solver/` |
 | `sdt/include/laws.hpp` | Complete standalone export of the canonical constants and T17 bridge functions |
 | `CMakeLists.txt` | Standalone build configuration and export-integrity check |
 
 The package compiles against the included `sdt/include/laws.hpp`; it does not
-require the repository's `Engine/` tree. The exported header's SHA-256 is
-`F0E74D150E139AF3534F5FEC4CFD3D90B85A4E9EFA08E36AAD1D1462BFE57942`.
-When configured inside the repository, CMake also verifies that the export is
-byte-identical to `Engine/include/sdt/laws.hpp`.
+require the repository's `Engine/` tree. When configured inside the repository, CMake verifies that the export is
+byte-identical to `Engine/include/sdt/laws.hpp` and prints its SHA-256.
 
 ## Building
 
@@ -86,11 +85,11 @@ For another Horizons table, omit `--fixture-gates`. The parser requires
 The complete bundled DE441 interval produced:
 
 - 397 rows at a nominal 900-second cadence;
-- median `koppa = 1483.389092 m`;
+- median `Ѻ = 1483.389092 m` (printed as `koppa` by the program, which predates the koppa/Om separation);
 - relative median absolute deviation `0.00064297`;
 - maximum two-body position residual `1237.233 km`;
 - maximum velocity residual `0.00563532 km/s`;
-- all registered O0–O5 gates passed.
+- all registered O0–O5 gates consistent within tolerance.
 
 The residual is expected: the demonstration uses one central parameter and does
 not model Earth–Moon motion, planetary perturbations, relativity or DE441's
@@ -102,3 +101,6 @@ Apache 2.0 — free for research and academic use with attribution.
 See [LICENSE](LICENSE).
 
 **Author:** James Christopher Tyndall — Melbourne, Australia
+
+*Revised 2026-12-28: both fixtures rebuilt with g++ and rerun at `8b64c99`; the recorded outputs
+reproduce exactly. The quoted header hash was stale and has been removed; CMake prints the current one.*

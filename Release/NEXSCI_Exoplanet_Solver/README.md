@@ -1,32 +1,46 @@
 # NEXSCI Exoplanet Solver
-## Parameter-Free Kinematic Characterisation of Multi-Planet Systems
 
-A C++20 pipeline that derives exoplanetary orbital architectures **strictly from photometric observables** — transit timing, angular separation, and *c*. No stellar mass prior. No *G*.
+Two C++20 programs that express a star and its planets through one length, the star's **Om**
+(Ѻ = v²r/c² = GM/c², the same for every orbit), and never separate G from the stellar mass.
+The source files still label the length `Ϟ`. Read it as Om (Ѻ). Koppa is the pure number
+k = c/v.
 
-> [CIRCULARITY: archive semi-major axes are derived from stellar mass via Kepler III, so Ϟ=4π²r³/(T²c²) returns the hidden GM★ prior; TRAPPIST-1 scatter <0.05% is guaranteed, not validation. To be predictive, fit raw transit/RV timings directly.]
+*Rewritten 2026-12-28 after rebuilding and rerunning both programs at `8b64c99`. The previous
+README quoted outputs that the programs do not produce (a solar scatter of 0.005% and a
+TRAPPIST-1 Om of 1.530 m) and presented a check that holds by construction as validation.*
 
 ---
 
-## The Method
+## What the programs do
 
-Every gravitationally bound system has a single kinematic constant:
+| Program | Input | Output |
+|---|---|---|
+| `cq18a_solar_zdecomp.cpp` | Period and semi-major axis of the eight planets; the measured solar gravitational redshift and radius | Ѻ☉ from each planet, compared with Ѻ☉ = z☉R☉ from spectroscopy; the Earth's Ѻ from the Moon's orbit |
+| `cq18b_multiplanet_zdecomp.cpp` | Catalogue log g, R★, periods and semi-major axes for a list of systems (Proxima Cen, TRAPPIST-1, Kepler-90 and others) | Ѻ★ = g R★²/c², then orbital speed, orbital acceleration and redshift for each planet |
 
-```
-Ϟ  =  v² · r / c²          [metres]
-```
+## Results on the current build
 
-This is computed from the orbital velocity `v` and semi-major axis `r` of any planet in the system. In a well-characterised system, **every planet returns the same Ϟ** — this is the self-calibration test built into the solver.
+**Solar system (cq18a).** Ѻ☉ from the eight planets ranges from 1476.22 m (Saturn) to 1478.52 m
+(Uranus). The four terrestrial planets give 1476.57–1476.68 m, consistent with the engine's
+Ѻ☉ = 1476.6 m. Against the spectroscopic value (1474.88 m), the planets sit 0.09% to 0.25% high,
+because the measured solar redshift has its own uncertainty. The Moon's orbit gives Earth's
+surface gravity 1.09% above the measured 9.807 m/s².
 
-From Ϟ alone:
+**Other systems (cq18b).** The program computes Ѻ★ from catalogue log g and radius, then
+evaluates each planet's orbit with that value. The `Ϟ_check` column prints the same Ѻ★ for every
+planet, and the "field consistency" line compares Ѻ★ with itself. Both show +0.00% by construction,
+so they test nothing. For TRAPPIST-1 the program gives Ѻ★ = 129.05 m.
 
-| Derived quantity | Formula |
-|---|---|
-| Orbital velocity at radius *r* | `v(r) = c √(Ϟ/r)` |
-| Surface gravity of host star | `g = c² Ϟ / R★²` |
-| Gravitational redshift | `z_grav = Ϟ / R★` |
-| Orbital period cross-check | `T = 2π r / v(r)` |
+## Scope
 
-No stellar mass is assumed or estimated at any stage. [CIRCULARITY caveat: see note above — the archive semi-major axes already embed GM★, so the mass prior enters through the inputs.]
+- **Circularity.** Catalogue semi-major axes are usually derived from the stellar mass through
+  Kepler's third law. Ѻ = 4π²r³/(T²c²) computed from them returns that mass prior. Agreement
+  between planets of one system is therefore expected, not evidence. A predictive test fits raw
+  transit or radial-velocity timings without catalogue semi-major axes.
+- **Equivalence.** Ѻ = GM/c² is an algebraic restatement of the gravitational parameter. Its
+  agreement with Newtonian results is convergent and does not discriminate between frameworks.
+- **The `Ϟ_check` column** should be replaced by an Ѻ computed independently for each planet from
+  its own T and r. Until then, it carries no information.
 
 ---
 
@@ -34,82 +48,30 @@ No stellar mass is assumed or estimated at any stage. [CIRCULARITY caveat: see n
 
 | File | Purpose |
 |---|---|
-| `cq18a_solar_zdecomp.cpp` | Solar system calibration — derives Ϟ☉ from each planet independently |
-| `cq18b_multiplanet_zdecomp.cpp` | Multi-planet exoplanet solver — TRAPPIST-1, Kepler-90, Proxima Cen |
-| `sdt/include/laws.hpp` | Header-only constants library (*c*, ℏ, ℓ_P, *m_p*, α — CODATA 2018) |
-| `CMakeLists.txt` | Build configuration |
-
----
+| `cq18a_solar_zdecomp.cpp` | Solar-system Om from orbital timing against spectroscopy |
+| `cq18b_multiplanet_zdecomp.cpp` | Multi-system Om from log g and R★ |
+| `sdt/include/laws.hpp` | Export of `Engine/include/sdt/laws.hpp` (byte-identical at `8b64c99`) |
+| `CMakeLists.txt` | Builds both programs |
+| `LICENSE` | Apache 2.0 |
 
 ## Building
 
-**Requirements:** C++20 compiler (GCC 12+, MSVC 2022, or Clang 15+), CMake 3.20+
+```bash
+cmake -S Release/NEXSCI_Exoplanet_Solver -B build-nexsci
+cmake --build build-nexsci --config Release
+```
+
+or directly:
 
 ```bash
-# Option A — CMake
-cmake -B build
-cmake --build build --config Release
-
-# Option B — direct (GCC / MSYS2)
-g++ -std=c++20 -O2 -I sdt/include -o cq18a cq18a_solar_zdecomp.cpp
-g++ -std=c++20 -O2 -I sdt/include -o cq18b cq18b_multiplanet_zdecomp.cpp
+g++ -std=c++20 -O2 -I sdt/include cq18a_solar_zdecomp.cpp -o cq18a
+g++ -std=c++20 -O2 -I sdt/include cq18b_multiplanet_zdecomp.cpp -o cq18b
 ```
 
 ---
 
-## Solar System Calibration Output
+## Licence
 
-All 8 planets, using only period and semi-major axis:
+Apache 2.0, free for research and academic use with attribution. See [LICENSE](LICENSE).
 
-```
-Planet      T [days]    r [AU]      Ϟ [m]        zk² check
-Mercury     87.969      0.3871      1477.041      1.000000
-Venus       224.701     0.7233      1477.048      1.000000
-Earth       365.256     1.0000      1477.046      1.000000
-Mars        686.971     1.5237      1477.052      1.000000
-...
-Neptune     60182.0     30.069      1477.039      1.000000
-
-Ϟ_Sun  =  1477.046 m  ±  0.007 m   (range across 8 planets)
-Scatter:   0.005%
-```
-
-No *G*, no *M*☉ — the field constant emerges from the orbital geometry alone.
-
----
-
-## TRAPPIST-1 Example
-
-```
-Host Ϟ★  =  1.530 m   (from planet b timing)
-
-Planet    T [days]   r [AU]     v [km/s]   Ϟ_check [m]   zk²
-b         1.511      0.01154    81.03       1.530         1.00000
-c         2.422      0.01580    69.31       1.530         1.00000
-d         4.050      0.02227    58.34       1.530         1.00000
-e         6.100      0.02925    50.91       1.530         1.00000
-f         9.207      0.03849    44.40       1.530         1.00000
-g         12.352     0.04683    40.24       1.530         1.00000
-h         18.767     0.06189    35.04       1.530         1.00000
-
-All 7 planets return Ϟ★ = 1.530 m  (scatter < 0.05%)
-```
-
----
-
-## Inputs Required
-
-To characterise a new system, provide per-planet:
-- Orbital period `T` [days]
-- Semi-major axis `r` [AU] — from transit geometry or astrometry
-
-That is all. The solver handles the rest.
-
----
-
-## License
-
-Apache 2.0 — free for research and academic use with attribution.  
-See [LICENSE](LICENSE).
-
-**Author:** James C.H. Tyndall — ORMUNDO GROUP, Hampton, Victoria, Australia
+**Author:** James Christopher Tyndall, Melbourne, Australia.

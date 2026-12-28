@@ -20,8 +20,8 @@ Author: James Christopher Tyndall, Melbourne.
 - exact arbitrary-precision baryon GCD/packet ledger;
 - finite cone/sphere intersections and eclipse shielding;
 - retarded history, chunked sessions, checkpoints and resume;
-- baryonic pivots, calculated pressure L1-L5 roots and point-koppa
-  comparison ledger;
+- baryonic pivots, calculated pressure L1-L5 roots and a point-Om
+  comparison ledger (the length `Ѻ = v²r/c²`; the code calls it point-koppa);
 - synchronized NASA/JPL Horizons DE441 Sun-Earth-Moon fixture;
 - twenty-five ordinary-JSON simulations spanning JPL, spacecraft,
   Trojan, figure-eight, Lagrange, hierarchical, covariance, eclipse
@@ -56,9 +56,15 @@ rendering clocks never advance solver state.
 ## Scope
 
 The transported anti-solar tail and stage-8 termination are `PENDING`;
-they do not alter production state. The point-koppa output is an
-`IDENTITY/shared-input` comparison. The
+they do not alter production state. The point-Om output is a
+CONSTRUCTION, shared-input comparison (it restates `GM/c²`). The
 retarded finite-cone route is `COMPUTED` where its registered gates
 pass. JPL values are `OBSERVED` comparisons and are not fitted. This
 numerical IVP instrument is not a closed-form solution of the general
 three-body problem and is not flight software.
+
+The direct-execution record is [`GOM43_ASSESSMENT.md`](GOM43_ASSESSMENT.md); the run history is
+[`RUN_LOG.md`](RUN_LOG.md); the design is [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
+*Revised 2026-12-28: terminology brought into line with the gateway (CONSTRUCTION, not IDENTITY)
+and with koppa = c/v versus Om = v²r/c². Build and results not re-run in this revision.*

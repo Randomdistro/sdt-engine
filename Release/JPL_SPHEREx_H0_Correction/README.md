@@ -40,10 +40,8 @@ applied exactly once.
 | `CMakeLists.txt` | Standalone build configuration and export-integrity check |
 
 The package compiles against the included `sdt/include/laws.hpp`; it does not
-require the repository's `Engine/` tree. The exported header's SHA-256 is
-`F0E74D150E139AF3534F5FEC4CFD3D90B85A4E9EFA08E36AAD1D1462BFE57942`.
-When configured inside the repository, CMake also verifies that the export is
-byte-identical to `Engine/include/sdt/laws.hpp`.
+require the repository's `Engine/` tree. When configured inside the repository, CMake verifies that the export is
+byte-identical to `Engine/include/sdt/laws.hpp` and prints its SHA-256.
 
 ## Building
 
@@ -89,7 +87,7 @@ build-jpl-redshift/Release/redshift_bookkeeping_demo.exe `
 The bundled fixture contains five synthetic records generated to test the
 instrument. Four low-z rows recover the registered synthetic value exactly;
 one `z=0.2` row verifies that the linear `cz/d` diagnostic is suppressed outside
-the declared `z <= 0.1` scope. All R0–R6 gates pass.
+the declared `z <= 0.1` scope. All R0–R6 gates are consistent within tolerance.
 
 ## Outputs
 
@@ -108,3 +106,6 @@ Apache 2.0 — free for research and academic use with attribution.
 See [LICENSE](LICENSE).
 
 **Author:** James Christopher Tyndall — Melbourne, Australia
+
+*Revised 2026-12-28: both fixtures rebuilt with g++ and rerun at `8b64c99`; the recorded outputs
+reproduce exactly. The quoted header hash was stale and has been removed; CMake prints the current one.*
