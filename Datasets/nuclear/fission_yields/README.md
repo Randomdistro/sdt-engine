@@ -41,6 +41,12 @@ the ENDF/JEFF/JENDL FY sublibraries but not on this live endpoint:
   IAEA ENDF mirror. These are ENDF-format and need a parser, not the CSV endpoint. Logged in
   `Datasets/MUST_FETCH_2026-07-23.md` as a BLOCKED-relnsd row.
 
+**Update (recorded 2026-12-28).** The spontaneous-fission part of this owed set is now on disk.
+On 2026-10-05 the ENDF/B-VIII.0 spontaneous-fission yield sublibrary was fetched into
+[`endf_b8_sfy/`](endf_b8_sfy/README.md): nine materials (U-238, Cm-244/246/248, Cf-250, Cf-252,
+Es-253, Fm-254/256), byte-verified against NNDC checksums. It is in ENDF format and still needs a
+parser before any investigation can read it. The neutron-induced rows listed above remain owed.
+
 ## Provenance / integrity
 Extraction date is the last CSV column. sha256(12) + byte counts in `Datasets/MANIFEST.md`.
 Format validated against the pre-existing U-235 cache (identical header/schema, 1229 rows).

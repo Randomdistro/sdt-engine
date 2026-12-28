@@ -1,54 +1,54 @@
-# Hubble Tension — Investigation
+# Hubble — the redshift and H₀ suite (pre-renewal)
 
-Status: **ACTIVE**
+This folder holds the April–July 2026 cosmological work: the Hubble-tension investigation, the
+`zk²` tool suite, and the 21 result notes the tools produced. It predates the 2026-10-06
+renewal, and nothing here is cited as a current result. Current cosmology is in
+[`../Investigations/07_Cosmology_and_Redshift/`](../Investigations/07_Cosmology_and_Redshift/).
 
-## Structure
+*Rewritten 2026-12-28. The previous README marked the investigation ACTIVE and listed fifteen
+claims with statuses ("CONFIRMED", "DERIVED") that the later records overtook. Its links to
+`SDT laws/` and `Experiments/E08` no longer resolved.*
 
-| File | Contents |
-|------|---------|
-| [INVESTIGATION](INVESTIGATION_Hubble_Tension.md) | Main investigation: tension reframing, apparent acceleration, compression coefficient |
-| [data/01_All_H0_Measurements](data/01_All_H0_Measurements.md) | Complete catalogue of H₀ values, Planck parameters, Pantheon+ summary, BAO, KBC void |
-| [data/02_Redshift_Mechanism](data/02_SDT_Redshift_Mechanism.md) | Amplitude-to-wavelength derivation, κ variation, zk²=1 contributions, habitable window |
-| [data/03_Light_And_Neutrino_Timing](data/03_Light_Sample_And_Neutrino_Timing.md) | Sight-line galaxy sample, SN 1987A / GW170817 timing, R_CMB derivation |
-| [data/04_Expansion_Paradox](data/04_Expansion_Paradox_Photon_vs_Neutrino.md) | Photon IS medium vs neutrino passes through; selectivity, invariance, testable prediction |
-| [data/05_Energy_And_Compounding](data/05_Energy_Source_And_Compounding_Problem.md) | Matter persistence energy source, compounding expansion paradox, co-moving CMB problem |
-| [data/06_zk2_Applied_To_SN_Ia](data/06_zk2_Applied_To_SN_Ia.md) | zk²=1 at every SN Ia redshift, k=1 at z=1, virial boundary at z=0.5, JWST contradictions |
+---
 
-## Key Claims
+## Where the questions stand now
 
-| # | Claim | Status |
-|---|-------|--------|
-| 1 | There is no metric expansion | Axiom (R1) |
-| 2 | Redshift = amplitude-to-wavelength conversion in pressurised lattice | POSITED (mechanism; T⁴ realisation falsified by 17) |
-| 3 | H₀ measures local compression coefficient κ, not expansion rate | DEFINITIONAL |
-| 4 | Tension = difference between local and global κ | INDICATED |
-| 5 | Apparent acceleration at z≈0.5 = virial boundary of cosmological gradient | INDICATED |
-| 6 | k=1 at z=1.0 (c-boundary of the cosmological pressure gradient) | DERIVED |
-| 7 | All H₀ measurements ordered by sampled matter density | CONFIRMED (§9.2) |
-| 8 | Required local underdensity δ = −0.077 (within KBC void range) | OUTSIDE the KBC range (see 18_H0_Gradient §4 — honest) |
-| 9 | No dark energy needed | PREDICTION |
-| 10 | Universe age ~46 Gyr (derived from r_s/θ_s) | MODEL-DEPENDENT (rests on Planck ΛCDM r_s=147 Mpc — see data/03 correction) |
-| 11 | JWST "impossible" galaxies explained by longer timeline | CONSISTENT |
-| 12 | Neutrinos experience zero pressure-gradient redshift | PREDICTION |
-| 13 | Amplitude squeeze does NOT slow photons (relay = c, always) | AXIOM |
-| 14 | No evidence neutrinos propagate as waves (any framework) | OBSERVATIONAL |
-| 15 | Matter persists on throughput, not stored energy | DERIVED |
+| Question | Current record | Standing |
+|---|---|---|
+| Does a static-space redshift law track the Pantheon+ magnitudes? | `CR09_Hubble_Tension_and_Dark_Energy/CR09_RESET_ASSESSMENT_2026-10-08.md` | G2, open. The n = 1 law tracks the raw magnitudes with n fitted (CALIBRATED(1)). The lowest-redshift bin (0.010 < z < 0.022) sits about 0.064 mag fainter than the law, at more than 5 standard errors. |
+| The physical T⁴ redshift model | `data/17_Pantheon_Proof.md` (pre-renewal) | Excluded. BIC 271 against 8 for ΛCDM on 16 Hubble-flow points. The note's original title is retracted in the file. |
+| Does the Hubble tension dissolve as a local-density effect? | `INVESTIGATION_Hubble_Tension.md`, `data/18_H0_Gradient.md` (pre-renewal) | Not established. The required local underdensity, δ = −0.077, falls outside the KBC void range. |
+| The universe's age (~46 Gyr from r_s/θ_s) | `data/03_Light_Sample_And_Neutrino_Timing.md` | Rests on the Planck ΛCDM sound horizon r_s = 147 Mpc, so it is not an SDT-native number. |
 
-## Open Calculations
+---
 
-| # | Task | Priority |
-|---|------|----------|
-| 1 | Fit zk²=1 distance model to Pantheon+ data | DONE — SDT lost on the physical model (see 17); native-model fit remains OPEN |
-| 2 | Derive Friedmann-equivalent from throughput cascade | HIGH |
-| 3 | Compute SN Ia residual vs host galaxy density | MEDIUM |
-| 4 | Derive r_s from acoustic physics | MEDIUM |
-| 5 | Test H₀ vs sample volume correlation | MEDIUM |
-| 6 | Calculate lattice energy budget | LOW |
+## Contents
 
-## Related
+**Investigations**
 
-- [SDT Laws](../SDT%20laws/) — Throughput cascade, convergent pressure
-- [Engine/laws.hpp](../Engine/include/sdt/laws.hpp) — zk²=1 implementation
-- [Engine/cosmology.hpp](../Engine/include/sdt/cosmology.hpp) — Strain rate, age, BAO
-- [Experiments/E08](../Experiments/) — Hubble Tension 3-Way Test
-- [Experiments/E11](../Experiments/) — Pressure-Gradient Redshift
+- [`INVESTIGATION_Hubble_Tension.md`](INVESTIGATION_Hubble_Tension.md): tension reframing, apparent
+  acceleration, compression coefficient κ.
+- [`INVESTIGATION_Flyby_Anomaly.md`](INVESTIGATION_Flyby_Anomaly.md): flyby anomaly, close-approach
+  bodies, magnetospheric modulation.
+
+**Result notes (`data/`).** Notes 17–21 are UTF-16 encoded.
+
+| Notes | Subject |
+|---|---|
+| 01–06 | H₀ catalogue; the amplitude-to-wavelength redshift mechanism; sight-line sample and neutrino timing; photon versus neutrino; energy source; zk² = 1 applied to SN Ia |
+| 07–16 | zk² = 1 applied to M31 stellar types, planet hunting, ε Eridani, solar spation profile, system maps and comparisons, Jovian integers, all planets, amplitude test, dark stars |
+| 17–21 | Pantheon+ multi-model fit, H₀ against survey depth, solar opacity exponent, SN Ia host-mass step, lattice-parameter inference |
+
+**Tools (`tools/`).** There are 19 standalone `zk2_*.cpp` programs and a copy of `cq18a_solar_zdecomp.cpp`.
+Each compiles alone (`g++ -std=c++20 -O2 -I../Engine/include tools/<file>.cpp`). The data tables
+are hard-coded in the sources, and no tool opens a data file.
+[`results_root_exe_runs_2026-10-05/`](results_root_exe_runs_2026-10-05/README.md) records a 2026-10-05
+rerun of all of them: 17 of 18 reproduced, and `zk2_m31` was blocked by a Defender heuristic.
+
+## Terms used in these files
+
+These files write the length v²r/c² as ϟ or call it koppa. In current usage, that length is the
+**Om** (Ѻ), and **koppa** is the pure number k = c/v. The relation zk² = 1 holds at a body's
+surface with z = Ѻ/R.
+
+**Author:** James Christopher Tyndall, Melbourne.

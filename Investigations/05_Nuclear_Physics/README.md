@@ -20,8 +20,10 @@ and check the geometry.
 | Does a fragment curve locate a shell? | NP42 correction and round 7 | Equal-Z/A inference withdrawn. Held-out result inconclusive. |
 
 
-Data status: IAEA independent fission yields for eight neutron-induced systems are cached. Cf-252
-spontaneous fission and N ≥ 168 are not yet available (`NP35_Flay_Not_Split/DATA_REQUIREMENTS.md`).
+Data status: IAEA independent fission yields for eight neutron-induced systems are cached
+(`../../Datasets/nuclear/fission_yields/`). Cf-252 spontaneous-fission yields are on disk in ENDF
+format (`../../Datasets/nuclear/fission_yields/endf_b8_sfy/`) and need a parser. For the N ≥ 168
+requirement, see `NP35_Flay_Not_Split/DATA_REQUIREMENTS.md`.
 
 Plain-language accounts: [`NUCLEAR_CASCADE_PLAIN_LANGUAGE_REPORT.md`](NUCLEAR_CASCADE_PLAIN_LANGUAGE_REPORT.md),
 [`NUCLEAR_MODELLING_IN_MOVEMENT.md`](NUCLEAR_MODELLING_IN_MOVEMENT.md).

@@ -56,8 +56,12 @@ not this file.
 - **Discriminating tests.** These are listed in [`Experiments/README.md`](Experiments/README.md).
   None has yet been run to a result that is consistent with SDT and inconsistent with
   the comparison framework. E105 (the sungrazer terminal kick) is pre-registered and not run.
-- **Cosmology.** On the Pantheon+ supernova Hubble diagram, SDT coasting fits worse than ΛCDM.
-  The supernovae are conceded.
+- **Cosmology.** On the Pantheon+ supernova magnitudes, the renewed record
+  (`Investigations/07_Cosmology_and_Redshift/CR09_Hubble_Tension_and_Dark_Energy/`) grades the
+  n = 1 static-space redshift law G2, open. It tracks the raw magnitudes with n fitted, and leaves a
+  residual of about 0.064 mag in the lowest-redshift bin. The physical T⁴ model was excluded before
+  the renewal (`Hubble/data/17_Pantheon_Proof.md`). The Hubble-tension claim of the May release is
+  not established.
 - **Audit record.** [`Audits/SDT_ADVERSARIAL_REFEREE_REPORT.md`](Audits/SDT_ADVERSARIAL_REFEREE_REPORT.md)
   is a hostile reading of the framework against its own files. Read it before submitting anything.
 - **Investigations.** On 2026-10-06 `Investigations/` was renewed from a blank slate
