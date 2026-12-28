@@ -2,7 +2,7 @@
   "schema": "sdt-paper-manifest-1.0.0",
   "id": "paper-06-gravitation",
   "file": "paper-06-gravitation.html",
-  "title": "Paper 06 — Gravitation & Orbital Mechanics",
+  "title": "Gravitation and Orbital Mechanics from a Compounding Depth Field",
   "domain": "koppa celestial mechanics",
   "status": "DERIVED",
   "theory_steps": [
@@ -13,123 +13,295 @@
   "equations": [
     {
       "id": "eq-1",
-      "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "DERIVED",
+      "source": "#derivation"
     },
     {
       "id": "eq-2",
-      "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "DERIVED",
+      "source": "#eq-1"
     },
     {
       "id": "eq-3",
-      "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "DERIVED",
+      "source": "#derivation"
     },
     {
       "id": "eq-4",
-      "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "DERIVED",
+      "source": "#eq-3"
     },
     {
       "id": "eq-5",
-      "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "DERIVED",
+      "source": "#derivation"
     },
     {
       "id": "eq-6",
-      "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "DERIVED",
+      "source": "#eq-5"
     },
     {
       "id": "eq-7",
-      "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "DERIVED",
+      "source": "#eq-5"
     },
     {
       "id": "eq-8",
-      "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "CALIBRATED",
+      "source": "#weak-field"
     },
     {
       "id": "eq-9",
+      "status": "DERIVED",
+      "source": "#eq-6"
+    },
+    {
+      "id": "eq-10",
+      "status": "DERIVED",
+      "source": "#eq-4"
+    },
+    {
+      "id": "eq-11",
+      "status": "DERIVED",
+      "source": "#eq-4"
+    },
+    {
+      "id": "eq-12",
+      "status": "DERIVED",
+      "source": "#eq-4"
+    },
+    {
+      "id": "eq-13",
       "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "source": "#eq-6"
+    },
+    {
+      "id": "eq-14",
+      "status": "PENDING",
+      "source": "#open-sectors"
     }
   ],
   "claims": [
     {
       "id": "claim-1",
-      "status": "DERIVED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "CALIBRATED",
+      "source": "#eq-8"
     },
     {
       "id": "claim-2",
       "status": "DERIVED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "source": "#eq-9"
     },
     {
       "id": "claim-3",
       "status": "DERIVED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "source": "#eq-9"
     },
     {
       "id": "claim-4",
       "status": "DERIVED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "source": "#eq-10"
     },
     {
       "id": "claim-5",
-      "status": "CONSTRUCTION",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "DERIVED",
+      "source": "#eq-11"
     },
     {
       "id": "claim-6",
-      "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "status": "DERIVED",
+      "source": "#eq-12"
     },
     {
       "id": "claim-7",
+      "status": "DERIVED",
+      "source": "#weak-field"
+    },
+    {
+      "id": "claim-8",
       "status": "COMPUTED",
-      "source": "Engine/include/sdt/dynamics.hpp"
+      "source": "#strong-field"
+    },
+    {
+      "id": "claim-9",
+      "status": "PENDING",
+      "source": "#eq-14"
+    },
+    {
+      "id": "claim-10",
+      "status": "OPEN",
+      "source": "#open-sectors"
     }
   ],
   "terms": [
     {
-      "id": "term-domain",
-      "text": "Domain"
+      "id": "term-grav-convergence",
+      "text": "Convergence"
     },
     {
-      "id": "term-authority",
-      "text": "Authority"
+      "id": "term-grav-koppa",
+      "text": "Koppa, ϟ"
     },
     {
-      "id": "term-status",
-      "text": "Document status"
+      "id": "term-grav-depth",
+      "text": "Depth, z"
+    },
+    {
+      "id": "term-grav-closure",
+      "text": "Closure, f"
+    },
+    {
+      "id": "term-grav-far",
+      "text": "Far frame"
     }
   ],
   "references": [
     {
-      "id": "ref-engine",
-      "type": "repo",
-      "path": "Engine/include/sdt/dynamics.hpp",
-      "doi": "",
-      "url": "",
-      "text": "Engine/include/sdt/dynamics.hpp — authority used for the equations and status assignments in this paper."
+      "id": "ref-grav-park2021",
+      "type": "external",
+      "path": "",
+      "doi": "10.3847/1538-3881/abd414",
+      "url": "https://doi.org/10.3847/1538-3881/abd414",
+      "text": "R. S. Park, W. M. Folkner, J. G. Williams, D. H. Boggs, “The JPL planetary and lunar ephemerides DE440 and DE441,” Astron. J. 161, 105 (2021). doi:10.3847/1538-3881/abd414"
     },
     {
-      "id": "ref-rules",
-      "type": "repo",
-      "path": "Theory/00_Ruleset.md",
+      "id": "ref-grav-jpl",
+      "type": "external",
+      "path": "",
       "doi": "",
-      "url": "",
-      "text": "Theory/00_Ruleset.md — axioms, prohibitions and theorem vocabulary used to delimit the derivation."
+      "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+      "text": "Jet Propulsion Laboratory, “Approximate positions of the planets,” Table 1 (elements for 1800–2050). ssd.jpl.nasa.gov"
+    },
+    {
+      "id": "ref-grav-park2017",
+      "type": "external",
+      "path": "",
+      "doi": "10.3847/1538-3881/aa5be2",
+      "url": "https://doi.org/10.3847/1538-3881/aa5be2",
+      "text": "R. S. Park et al., “Precession of Mercury’s perihelion from ranging to the MESSENGER spacecraft,” Astron. J. 153, 121 (2017). doi:10.3847/1538-3881/aa5be2"
+    },
+    {
+      "id": "ref-grav-gravity",
+      "type": "external",
+      "path": "",
+      "doi": "10.1051/0004-6361/202037813",
+      "url": "https://doi.org/10.1051/0004-6361/202037813",
+      "text": "GRAVITY Collaboration, “Detection of the Schwarzschild precession in the orbit of the star S2 near the Galactic centre massive black hole,” Astron. Astrophys. 636, L5 (2020). doi:10.1051/0004-6361/202037813"
+    },
+    {
+      "id": "ref-grav-harps",
+      "type": "external",
+      "path": "",
+      "doi": "10.1051/0004-6361/202038937",
+      "url": "https://doi.org/10.1051/0004-6361/202038937",
+      "text": "J. I. González Hernández et al., “The solar gravitational redshift from HARPS-LFC Moon spectra,” Astron. Astrophys. 643, A146 (2020). doi:10.1051/0004-6361/202038937"
+    },
+    {
+      "id": "ref-grav-bertotti",
+      "type": "external",
+      "path": "",
+      "doi": "10.1038/nature01997",
+      "url": "https://doi.org/10.1038/nature01997",
+      "text": "B. Bertotti, L. Iess, P. Tortora, “A test of general relativity using radio links with the Cassini spacecraft,” Nature 425, 374–376 (2003). doi:10.1038/nature01997"
+    },
+    {
+      "id": "ref-grav-fomalont",
+      "type": "external",
+      "path": "",
+      "doi": "10.1088/0004-637X/699/2/1395",
+      "url": "https://doi.org/10.1088/0004-637X/699/2/1395",
+      "text": "E. Fomalont, S. Kopeikin, G. Lanyi, J. Benson, “Progress in measurements of the gravitational bending of radio waves using the VLBA,” Astrophys. J. 699, 1395–1402 (2009). doi:10.1088/0004-637X/699/2/1395"
+    },
+    {
+      "id": "ref-grav-gpb",
+      "type": "external",
+      "path": "",
+      "doi": "10.1103/PhysRevLett.106.221101",
+      "url": "https://doi.org/10.1103/PhysRevLett.106.221101",
+      "text": "C. W. F. Everitt et al., “Gravity Probe B: Final results of a space experiment to test general relativity,” Phys. Rev. Lett. 106, 221101 (2011). doi:10.1103/PhysRevLett.106.221101"
+    },
+    {
+      "id": "ref-grav-yilmaz",
+      "type": "external",
+      "path": "",
+      "doi": "10.1103/PhysRev.111.1417",
+      "url": "https://doi.org/10.1103/PhysRev.111.1417",
+      "text": "H. Yilmaz, “New approach to general relativity,” Phys. Rev. 111, 1417–1426 (1958). doi:10.1103/PhysRev.111.1417"
+    },
+    {
+      "id": "ref-grav-eht",
+      "type": "external",
+      "path": "",
+      "doi": "10.3847/2041-8213/ac6756",
+      "url": "https://doi.org/10.3847/2041-8213/ac6756",
+      "text": "Event Horizon Telescope Collaboration, “First Sagittarius A* Event Horizon Telescope results. VI. Testing the black hole metric,” Astrophys. J. Lett. 930, L17 (2022). doi:10.3847/2041-8213/ac6756"
+    },
+    {
+      "id": "ref-grav-boonserm",
+      "type": "external",
+      "path": "",
+      "doi": "10.1103/PhysRevD.98.084048",
+      "url": "https://doi.org/10.1103/PhysRevD.98.084048",
+      "text": "P. Boonserm, T. Ngampitipan, A. Simpson, M. Visser, “Exponential metric represents a traversable wormhole,” Phys. Rev. D 98, 084048 (2018). doi:10.1103/PhysRevD.98.084048"
+    },
+    {
+      "id": "ref-grav-gwtc",
+      "type": "external",
+      "path": "",
+      "doi": "10.1103/PhysRevD.112.084080",
+      "url": "https://doi.org/10.1103/PhysRevD.112.084080",
+      "text": "R. Abbott et al., “Tests of general relativity with GWTC-3,” Phys. Rev. D 112, 084080 (2025). doi:10.1103/PhysRevD.112.084080"
+    },
+    {
+      "id": "ref-grav-microscope",
+      "type": "external",
+      "path": "",
+      "doi": "10.1103/PhysRevLett.129.121102",
+      "url": "https://doi.org/10.1103/PhysRevLett.129.121102",
+      "text": "P. Touboul et al., “MICROSCOPE mission: Final results of the test of the equivalence principle,” Phys. Rev. Lett. 129, 121102 (2022). doi:10.1103/PhysRevLett.129.121102"
+    },
+    {
+      "id": "ref-grav-poincare",
+      "type": "external",
+      "path": "",
+      "doi": "",
+      "url": "https://archive.org/details/sciencemethod00poinuoft",
+      "text": "H. Poincaré, Science and Method , trans. F. Maitland (Nelson, London, 1914), Book III. archive.org"
+    },
+    {
+      "id": "ref-grav-weisberg",
+      "type": "external",
+      "path": "",
+      "doi": "10.3847/0004-637X/829/1/55",
+      "url": "https://doi.org/10.3847/0004-637X/829/1/55",
+      "text": "J. M. Weisberg, Y. Huang, “Relativistic measurements from timing the binary pulsar PSR B1913+16,” Astrophys. J. 829, 55 (2016). doi:10.3847/0004-637X/829/1/55"
+    },
+    {
+      "id": "ref-grav-gw",
+      "type": "external",
+      "path": "",
+      "doi": "10.1103/PhysRevLett.116.241102",
+      "url": "https://doi.org/10.1103/PhysRevLett.116.241102",
+      "text": "B. P. Abbott et al., “Properties of the binary black hole merger GW150914,” Phys. Rev. Lett. 116, 241102 (2016). doi:10.1103/PhysRevLett.116.241102"
+    },
+    {
+      "id": "ref-grav-will",
+      "type": "external",
+      "path": "",
+      "doi": "10.12942/lrr-2014-4",
+      "url": "https://doi.org/10.12942/lrr-2014-4",
+      "text": "C. M. Will, “The confrontation between general relativity and experiment,” Living Rev. Relativ. 17, 4 (2014). doi:10.12942/lrr-2014-4"
     }
   ],
   "sections": [
     "scope",
     "definitions",
     "derivation",
+    "weak-field",
+    "strong-field",
+    "equivalence",
+    "open-sectors",
     "dimensional-analysis",
     "certification",
     "falsification",

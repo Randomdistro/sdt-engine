@@ -130,3 +130,9 @@ The `docs/` halves of `2026-08-17/theory-amalgamation/` (4 files) and
 `2026-08-18/paper-corpus-rewrite/` (25 files) were byte-identical to the
 `release/` halves and were deleted. Rows above that name a `docs/` archive path
 are served by the `release/` file of the same name and SHA-256.
+
+## 2026-12-28 gravitation paper predecessor
+
+| Original | Archive | SHA-256 | Reason | Active successor |
+|---|---|---|---|---|
+| `Release/HTML_SDT_Website/paper-06-gravitation.html` | `_archive/Website/2026-12-28/paper-06-rewrite/paper-06-gravitation.html` | `9eb1050151395c58270ec1e379cf6d18f5dbb4bc6ac6e301c18333d2cdfdb98b` | Rewritten after adversarial audit | `Release/HTML_SDT_Website/paper-06-gravitation.html` |
