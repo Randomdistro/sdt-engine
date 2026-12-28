@@ -54,7 +54,7 @@ numerical inputs.
 |---|---|---|---|
 | I | Cosmological relay throughput | Shell multiplicity cancels inverse-square dilution, so every interior point carries the same convergent burden | Φ = Nε, N = R_CMB/ℓ_P, P_conv = Φ/ℓ_P³ |
 | II | Release cascade | The local convergence is the superposed arrival of fronts released at the Clearing | ε = a T₀⁴ ℓ_P³ |
-| III | Convergent boundary pressure | Balanced convergence compresses without net force. Matter occludes part of it, and the remainder pushes toward the occluder. | F = (π/4) P_eff R₁²R₂²/r² **[R3]** |
+| III | Convergent boundary pressure | Balanced convergence compresses without net force. Matter occludes part of it, and the remainder pushes toward the occluder. | F = (π/4) P_eff R₁²R₂²/r², P_eff = 4αℏc/(π R_p,lock² r_e²) |
 | IV | Inertial mass from throughput asymmetry | Acceleration makes the convergence anisotropic; the opposing gradient is inertia. Inertial and gravitational mass are the same V_disp. | m = Φ V_disp/(3 ℓ_P³ c²) |
 | V | Movement budget | One velocity resource, c, shared by circulation and translation. Special relativity follows. | v_circ² + v² = c² **[R4]** |
 | VI | Vortex topology quantisation | Toroidal closure, circulation quantisation, the movement budget and marginal stability fix the allowed vortices | gcd(p,q) = 1; ρ_eff c² = P_conv/3 |
@@ -114,8 +114,7 @@ used to downgrade a result, and it never counts as discrimination.
 
 ## 8. Standing open items every paper inherits
 
-- The magnitude of P_eff: CALIBRATED(1) at the hydrogen anchor in the engine, while the
-  electropause closed form keeps α.
+- P_eff rests on the FLM07 minimum-resistance-path premise for the proton lock radius.
 - A geometric route to α, and the absolute magnitude of the seat.
 - A native H₀ and cosmological distance law (CR05 open; CR09 G2).
 - The neutron lifetime and the trefoil current ratio.
@@ -128,7 +127,7 @@ used to downgrade a result, and it never counts as discrimination.
 |---|---|---|---|
 | R1 | The axiom numbering differs. The Ruleset's R4 is "shell structure N = R_CMB/ℓ_P" and its R6 is "shell cancellation". In Law I, R4 is the Clearing, R6 is contact and R7 is occlusion (the occlusion equation is itself numbered R6 there). Law II lists R6 as occlusion. | `00_Ruleset.md`; Law I §2; Law II §2 | Law I's set, R1–R7 |
 | R2 | M1–M3 mean different things. The Ruleset's are exclusion, circulation and budget; Law V's are speed bound, vortex and orthogonality, with the budget as a theorem. | `00_Ruleset.md`; Law V §1 | Law V's set |
-| R3 | P_eff is CALIBRATED(1) at the hydrogen anchor in the engine and the paper ledger, while EMC04 and derivelist give a closed form 4αℏc/(πR_p²r_e²) | `PAPER_CANON_LEDGER.md`; `laws.hpp:466`; `derivelist` | Geometry stated, magnitude left open |
+| R3 | Settled by the engine. `laws.hpp` derives P_eff = 4αℏc/(π R_p,lock² r_e²) = 5.227 × 10³¹ Pa from the EMC04 balance (provenance: SDT-derived, class C; it inherits the FLM07 minimum-resistance-path premise). `PAPER_CANON_LEDGER.md` still says CALIBRATED(1) and is stale. | `laws.hpp`, P_eff block; `PAPER_CANON_LEDGER.md` | The engine's form |
 | R4 | The movement budget has four terms in the Ruleset (v_T²+v_P²+v_C²+v_t²) and two in Law V and M3 | `00_Ruleset.md` operator 6; Law V | The two-term form |
 | R5 | The Om length has three symbols: ℶ ("c-boundary", `04_Notation.md`, T17), ϟ (engine, `PAPER_CANON_LEDGER.md`), and Ѻ (your definition). Paper 06 uses ϟ for koppa, the pure number. | as listed | ϟ = koppa (pure number), Ѻ = Om |
 | R6 | The Ruleset's admissible basis {ℓ_P, c, ℏ, k_B, T_CMB, α, m_e, m_p} has no a₀. Derivelist lists a₀ as measured and counts five inputs. | `00_Ruleset.md`; `derivelist/README.md` | Includes a₀ |
