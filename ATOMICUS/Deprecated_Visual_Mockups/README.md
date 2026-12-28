@@ -1,29 +1,21 @@
-# ⛔ DEPRECATED VISUAL MOCK-UPS — NOT EVIDENCE ⛔
+# Deprecated visual mock-ups: not evidence
 
-> **These visual models are not evidence. They placed nucleons using electron-shell (Aufbau) geometry and are therefore CONTAMINATED for any nuclear–electronic mirror test (Rule 18 / NP03).**
+`atomicus-stick-v4-CONTAMINATED.html` is an isotope navigator whose default mode places nuclear
+modules in electron-shell fill order (`SUBSHELLS`, square-antiprism Aufbau). Electron-shell order
+is the input, so any match it shows between nuclear and electronic geometry is that input read
+back out. The file cannot support the nuclear–electronic mirror claim, and it is excluded from
+every test that produces a metric (Rule 18; NP03).
 
-## Why these are quarantined
+The navigator's `Equilibrium` toggle uses real packing and is not contaminated. The default path is
+illustration only.
 
-The files here place nuclear blocks in **electron-shell fill order** (`SUBSHELLS` / square-antiprism Aufbau). That bakes the answer in:
+**The valid route** is in
+[`Investigations/05_Nuclear_Physics/NP03_Nuclear_Electronic_Geometry_Mirror_Falsification/`](../../Investigations/05_Nuclear_Physics/NP03_Nuclear_Electronic_Geometry_Mirror_Falsification/)
+(formerly CQ28):
 
-```
-electron-shell order  →  nuclear placement  →  electron/nuclear "match"   ← a STENCIL, not a discovery
-```
+- NP03B generates nuclear geometry blind to the electrons (Tammes/Thomson packing).
+- NP03E scores it against the independent electron geometry, with null models and negative
+  controls.
 
-Any "correspondence" they show is the electron input read straight back out. They **cannot** be cited as support for the mirror claim.
-
-## What replaces them
-
-The valid, non-circular pathway lives in
-[`Investigations/CQ28_Nuclear_Electronic_Geometry_Mirror_Falsification/`](../../Investigations/CQ28_Nuclear_Electronic_Geometry_Mirror_Falsification/):
-
-```
-NP03B  nuclear geometry generated electron-BLIND (Tammes/Thomson packing)
-NP03E  scored against the INDEPENDENT electron geometry, with null models + negative controls
-```
-
-## Files here
-- `atomicus-stick-v4-CONTAMINATED.html` — full isotope navigator. Its **`Equilibrium` toggle** uses real packing and is the *only* non-contaminated path; the **default `SUBSHELLS`/Aufbau path is contaminated** and is illustration-only. Treat the whole file as illustration.
-
-## Rule
-Any code path that places nuclear objects using electron-shell order must be named `contaminated_visual_mockup_only()` and is **barred from every metric-producing test**.
+**Rule.** Any code path that places nuclear objects in electron-shell order must be named
+`contaminated_visual_mockup_only()` and must not feed a metric-producing test.
