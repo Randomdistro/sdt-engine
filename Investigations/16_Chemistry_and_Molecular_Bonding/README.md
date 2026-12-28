@@ -1,81 +1,38 @@
-# Chemistry & Molecular Bonding — SDT electropause chemistry (CH01–CH07)
+# Chemistry and Molecular Bonding (16)
 
-> **Author:** J.C. Harvey, Melbourne. **Status:** SPEC (7 prompts, unstarted).
-> Every prompt inherits the §0 anti-creep protocol and rules R0–R5 verbatim.
+In SDT the electron is held at the Bohr radius by the electropause: the boundary where the
+inward convergence push balances the electron's movement budget (EMC04). These investigations
+ask whether bonding, valence, bond lengths and molecular geometry follow from that one
+atom-scale balance applied between atoms.
 
-## The through-line
+**Author:** James Christopher Tyndall, Melbourne (prompts after July 2026 authored as J. C. Harvey).
 
-In SDT an electron is not a cloud and a bond is not an orbital. An electron is **held at the
-Bohr radius by the electropause** — the pressure-balance boundary where the inward convergence
-push equals the outward movement budget, derived kinematically with **no charge invoked**
-([[project_electropause_peff_derivation]], EMC04). "Charge" is only shorthand for the **handed
-redirection of the convergent phase** ([[project_cq47_repulsion_inverse]]); there is no charge
-substance. From this single atom-scale result, all of chemistry is one move generalised:
+*Rewritten 2026-12-28 from the folders on disk. The previous index gave status lines that the
+records below had overtaken.*
 
-- **Bonds = electropause sharing / transfer / delocalisation.** A covalent bond is two nuclei
-  sharing one merged electropause; an ionic bond is an electropause handed off entirely; a
-  metallic bond is electropauses delocalised into a lattice sea.
-- **Molecular geometry = wake cancellation.** Shape comes from the **period-2 wake-cancel map**
-  ([[project_foundational_ontology_influx_monopole]]): paired fore/aft wakes go silent, lone
-  wakes stay active and repel. VSEPR angles, valence, and the octet rule are *targets* recovered
-  from wake balance — never from sp³ hybridisation or LCAO.
+## How to read this folder
 
-These seven investigations test that claim end to end. Each reproduces a standard chemistry
-result as a **convergence target** (never a borrowed input), narrates the mechanism in SDT
-primitives (electropause, occlusion, movement budget, wake), and flags every gap OPEN rather
-than fitting it.
+Each investigation folder holds its PROMPT (the pre-registration), its tools, and its record.
+The record column shows the latest record on disk:
 
-## Dependency stack (build/run order — bottom feeds top)
+- an `*_ASSESSMENT.md` is a direct-execution record, written after the 2026-10-06 renewal
+  (`../RESET_2026-10-06/STATUS.md`), and is the citable conclusion;
+- a "pre-renewal record" is a `*_VERDICT*.md` from before the renewal. It is kept for history
+  and is not cited as current until the investigation is re-run.
 
-```
-CH01  Covalent bond = shared electropause     ← the CH root (rests on EMC04, EMC03, period-2 map)
-  │
-  ├─ CH02  Ionic & metallic = electropause transfer / delocalisation  (→ conduction CM02)
-  │
-  ├─ CH03  Periodic table & valence from shell wake-cancellation      (octet from period-2 map)
-  │     └─ uses APS01 k-factor core radii; B–O / C–F / N–Ne pairing
-  │
-  ├─ CH04  Molecular geometry (VSEPR) from wake balance               (deepens CH01-H3)
-  │     │     104.5° / 107° / 109.5° / linear / trigonal / octahedral
-  │     │
-  │     ├─ CH05  Reaction energetics & activation from wake reconfiguration  (TS = wake saddle)
-  │     │
-  │     └─ CH06  H-bonding & van der Waals from residual wake         (water anomalies)
-  │
-  └─ CH07  Molecular spectra (vibration / rotation) from bond-wake oscillation  (→ CM04, atomic)
-```
+Agreement with a Standard-Model, GR or Newtonian result is recorded as convergent, and
+discrimination is stated separately (`../../GATEWAY_BEHAVIOURAL.md` §3.8).
 
-## The suite
+## Investigations
 
-| ID | Title | SDT mechanism | Convergence target / falsifier |
-|----|-------|---------------|--------------------------------|
-| **CH01** | Covalent Bond as a Shared Electropause | two nuclei share one merged pressure-balance surface; bond = internuclear electropause well | H₂ R_e=0.741 Å, D_e=4.478 eV; VSEPR ladder; no orbital |
-| **CH02** | Ionic & Metallic Bonding from Electropause Transfer | electropause handed off entirely (ionic) or delocalised into a lattice sea (metallic) | NaCl lattice energy ~787 kJ/mol; Na metallic R; ties conduction CM02 |
-| **CH03** | Periodic Table & Valence from Shell Wake-Cancellation | period-2 wake-cancel map: paired fore/aft silent, lone active → valence = active-wake count | octet rule, valence, B–O/C–F/N–Ne pairing; period lengths 2/8/8 |
-| **CH04** | Molecular Geometry (VSEPR) from Wake Balance | bond angles = wake-torque equilibria; lone-pair wake heavier than bond-pair | 104.5°/107°/109.5°/180°/120°/90° across many molecules; one ratio |
-| **CH05** | Reaction Energetics & Activation from Wake Reconfiguration | ΔH = wake-cost difference; barrier = wake saddle; catalysis = lower-wake path | bond-energy ΔH signs; Eₐ ordering; Hammond/BEP-style correlation |
-| **CH06** | H-Bonding & van der Waals from Residual Wake | weak bonds = residual/fluctuating wake *outside* the electropause | H-bond ~20 kJ/mol; water density max 4 °C; London ∝ 1/r⁶ scaling |
-| **CH07** | Molecular Spectra (Vibration & Rotation) | bond-wake oscillation (vib) + whole-molecule wake rotation (rot) | IR ω(CO)~2143 cm⁻¹; B(CO); ν∝√(k/μ); ties atomic emission APS01 |
-
-## Engine hooks (single source of truth: `Engine/include/sdt/laws.hpp`)
-
-`law_III` occlusion (`F_occlusion`, `solid_angle_occluded`) is the bond/repulsion force law ·
-`law_V` movement budget (`v_circ²+v²=c²`) sets the outward half of every electropause balance ·
-**EMC04** electropause / `P_eff` (centripetal pressure-balance, charge-free) is the root ·
-**EMC03** surplus-deficit sign (handed redirection — both bond signs, no charge substance) ·
-**PPT06 / APS04** wake & multipole structure (ℓ=1/2/3) feeds geometry and spectra · **APS01**
-k-factor core radii set per-element electropause size and group trends · the **period-2
-wake-cancel map** ([[project_foundational_ontology_influx_monopole]]: paired fore/aft silent,
-lone active; B–O / C–F / N–Ne) is the valence/geometry engine.
-
-## Method discipline
-
-Each investigation reports results with certification labels (`DERIVED` / `COMPUTED` /
-`CALIBRATED(n)` / `OBSERVED` / `PENDING`) and the audit-spine class (A–F). The standard-chemistry
-number — bond length/energy, a VSEPR angle, an octet count, a reaction enthalpy, a spectral
-line — is always the thing to **reproduce**, never to borrow. Molecular orbitals, LCAO,
-hybridisation (sp³ etc.), valence-bond wavefunctions, exchange integrals, and electron "clouds"
-are **forbidden inputs** and the very pictures these prompts replace; measured molecular
-properties (geometries, energies, spectra) are legitimate measured-unit targets/tools, like
-spectral lines, but the mechanism must be SDT-native. A correct **novel** prediction beats a fit,
-and a clean kill outranks a forced pass (R4).
+| Folder | Subject | Pre-registration | Latest record |
+|---|---|---|---|
+| `CH01_Covalent_Bond_as_Shared_Electropause` | CH01 — The Covalent Bond as a Shared Electropause | [PROMPT](CH01_Covalent_Bond_as_Shared_Electropause/PROMPT.md) | pre-renewal record: [CH01_VERDICT.md](CH01_Covalent_Bond_as_Shared_Electropause/CH01_VERDICT.md) |
+| `CH02_Ionic_and_Metallic_Bonding_from_Electropause_Transfer` | CH02 — Ionic & Metallic Bonding from Electropause Transfer | [PROMPT](CH02_Ionic_and_Metallic_Bonding_from_Electropause_Transfer/PROMPT.md) | pre-renewal record: [CH02_VERDICT.md](CH02_Ionic_and_Metallic_Bonding_from_Electropause_Transfer/CH02_VERDICT.md) |
+| `CH03_Periodic_Table_and_Valence_from_Shell_Wake_Cancellation` | CH03 — Periodic Table & Valence from Shell Wake-Cancellation | [PROMPT](CH03_Periodic_Table_and_Valence_from_Shell_Wake_Cancellation/PROMPT.md) | pre-renewal record: [CH03_VERDICT.md](CH03_Periodic_Table_and_Valence_from_Shell_Wake_Cancellation/CH03_VERDICT.md) |
+| `CH04_Molecular_Geometry_VSEPR_from_Wake_Balance` | CH04 — Molecular Geometry (VSEPR) from Wake Balance | [PROMPT](CH04_Molecular_Geometry_VSEPR_from_Wake_Balance/PROMPT.md) | pre-renewal record: [CH04_VERDICT.md](CH04_Molecular_Geometry_VSEPR_from_Wake_Balance/CH04_VERDICT.md) |
+| `CH05_Reaction_Energetics_and_Activation_from_Wake_Reconfiguration` | CH05 — Reaction Energetics & Activation from Wake Reconfiguration | [PROMPT](CH05_Reaction_Energetics_and_Activation_from_Wake_Reconfiguration/PROMPT.md) | pre-renewal record: [CH05_VERDICT.md](CH05_Reaction_Energetics_and_Activation_from_Wake_Reconfiguration/CH05_VERDICT.md) |
+| `CH06_Hydrogen_Bonding_and_van_der_Waals_from_Residual_Wake` | CH06 — Hydrogen Bonding & van der Waals from Residual Wake | [PROMPT](CH06_Hydrogen_Bonding_and_van_der_Waals_from_Residual_Wake/PROMPT.md) | pre-renewal record: [CH06_VERDICT.md](CH06_Hydrogen_Bonding_and_van_der_Waals_from_Residual_Wake/CH06_VERDICT.md) |
+| `CH07_Molecular_Spectra_Vibration_and_Rotation` | CH07 — Molecular Spectra (Vibration & Rotation) | [PROMPT](CH07_Molecular_Spectra_Vibration_and_Rotation/PROMPT.md) | pre-renewal record: [CH07_VERDICT.md](CH07_Molecular_Spectra_Vibration_and_Rotation/CH07_VERDICT.md) |
+| `CH08_Electron_Affinity_Trends` | CH08 — Electron Affinity Trends from Void Geometry | [PROMPT](CH08_Electron_Affinity_Trends/PROMPT.md) | [CH08_RESET_ASSESSMENT_2026-10-13.md](CH08_Electron_Affinity_Trends/CH08_RESET_ASSESSMENT_2026-10-13.md) |
+| `CH09_Atomic_Radius_Canonical` | CH09 — Atomic radius, canonical (specification rewritten 2026-10-12) | [PROMPT](CH09_Atomic_Radius_Canonical/PROMPT.md) | [CH09_RESET_ASSESSMENT_2026-10-10.md](CH09_Atomic_Radius_Canonical/CH09_RESET_ASSESSMENT_2026-10-10.md) |

@@ -1,78 +1,37 @@
-# Condensed Matter Physics — collective vortices in the relay lattice (CM01–CM08)
+# Condensed Matter Physics (12)
 
-> **Author:** James Christopher Tyndall, Melbourne. **Status:** 7 prompts · 1 validated material ledger.
-> Every prompt inherits the §0 anti-creep protocol and rules R0–R5 verbatim.
+Condensed matter is treated as the collective behaviour of many vortices sharing one relay
+lattice. No second medium is introduced. A conduction electron is a drifting W = 1 vortex;
+resistance is occlusion drag that converts organised throughput into heat; a phonon is the
+FD05 lattice compression wave; a magnet is aligned wake circulation.
 
-## The through-line
+**Author:** James Christopher Tyndall, Melbourne (prompts after July 2026 authored as J. C. Harvey).
 
-Condensed matter is **the collective behaviour of many vortices co-resident in the granular
-relay lattice**. There is no second medium and no new ontology: the *same* spation lattice that
-relays convergence throughput to give gravity (`g = v²/R`) and Coulomb (occlusion, Law III) also
-carries conduction, magnetism, sound, and the superfluid condensate. A conduction electron is a
-**drifting W=1 vortex**; resistance is **occlusion drag** dumping organised throughput into
-disordered throughput (heat); a "phonon" is the **native FD05 lattice compression wave**; a magnet
-is **aligned wake circulation**. These investigations reproduce the standard solid-state
-catalogue as *convergence targets* — never borrowed inputs — narrating each in SDT primitives and
-flagging every gap OPEN rather than fitting it. The forbidden imports (BCS gap/wavefunction, Bloch
-wavefunction, gauge-symmetry-breaking as ontology, electron "clouds", phonon field-operators) are
-**targets to reproduce**, not machinery to assume.
+*Rewritten 2026-12-28 from the folders on disk. The previous index gave status lines that the
+records below had overtaken.*
 
-## Dependency stack (build/run order — bottom feeds top)
+## How to read this folder
 
-```
-CM04  Crystal lattice & phonons          ← the substrate (FD05 compression wave + mode counting)
-  │     (Debye T³; Dulong–Petit; c_s as relay stiffness)
-  │
-  └─ CM02  Conduction & Ohm's law          ← the NORMAL-STATE ROOT (occlusion drag of drifting W=1)
-        │     (Drude-like; defines the ohm natively; R → heat)
-        │
-        ├─ CM03  Band structure             (conductor/semi/insulator from lattice packing + gaps)
-        │
-        ├─ CM01  Superconductivity          (phase-locked vortex PAIRS; R→0; Φ₀=h/2e; isotope)
-        │     │   [seed, already written]
-        │     │
-        │     ├─ CM05  Superfluidity & BEC   (macroscopic phase-locked wake condensate; κ=h/m)
-        │     │
-        │     ├─ CM06  Quantum Hall & Josephson  (lattice topology → the ohm E86 / the volt E85)
-        │     │
-        │     └─ CM07  Ferromagnetism        (aligned wake circulation; Curie T; hysteresis)
+Each investigation folder holds its PROMPT (the pre-registration), its tools, and its record.
+The record column shows the latest record on disk:
 
-CM08  Material koppa, wake & flux ledger ← measured-density comparison control
-      (Li/U equal resistance and equal radius; alignment remains independent)
-```
+- an `*_ASSESSMENT.md` is a direct-execution record, written after the 2026-10-06 renewal
+  (`../RESET_2026-10-06/STATUS.md`), and is the citable conclusion;
+- a "pre-renewal record" is a `*_VERDICT*.md` from before the renewal. It is kept for history
+  and is not cited as current until the investigation is re-run.
 
-## The suite
+Agreement with a Standard-Model, GR or Newtonian result is recorded as convergent, and
+discrimination is stated separately (`../../GATEWAY_BEHAVIOURAL.md` §3.8).
 
-| ID | Title | SDT mechanism | Convergence target / falsifier |
-|----|-------|---------------|--------------------------------|
-| **CM01** | Superconductivity as Phase-Locked Vortex Pairs *(seed)* | two W=1 vortices lock wakes via the lattice compression wave; defect-blind collective mode | R=0; Meissner; Φ₀=h/2e (native count); T_c ∝ M^{−½} |
-| **CM02** | Electrical Conduction & Ohm's Law from Occlusion Drag | drifting W=1 vortex occluded by lattice disorder; drift = balance of push vs drag | σ = ne²τ/m form; ρ∝T (metal); native ohm; R→Joule heat |
-| **CM03** | Band Structure / Conductor–Insulator from Lattice Packing | occlusion gap set by lattice packing geometry (APS01), not Bloch waves | metal vs semiconductor vs insulator ordering; gap scale; ρ(T) sign |
-| **CM04** | Crystal Lattice & Phonons as Compression Waves | FD05 compression wave on the lattice; mode counting in a Debye box | Dulong–Petit 3R; Debye C∝T³; θ_D from c_s |
-| **CM05** | Superfluidity & BEC from Phase Lock | macroscopic phase-locked wake condensate; one circulation quantum | He-4 T_λ; κ=h/m (FD02, 0.02%); critical velocity; quantised vortices |
-| **CM06** | Quantum Hall & Josephson Metrology | lattice topology (Hall) + relay-phase coupling (Josephson) | R_K=h/e²; K_J=2e/h; ohm (E86) & volt (E85) native |
-| **CM07** | Ferromagnetism as Aligned Vortex Wakes | aligned wake circulation; exchange = wake co-rotation energy | Curie T_C; hysteresis loop; M(T); **native wake-circulation units, NO magnetons** |
-| **CM08** | Material Koppa Density, Helical Wake & Flux Controls | baryon-to-volume ledger plus normalized rotational wake and separately declared circulating-charge alignment | equal-resistance/equal-radius Li–U controls; C0–C6 validated; density does not set magnetic alignment |
+## Investigations
 
-## Engine hooks (single source of truth: `Engine/include/sdt/laws.hpp`)
-
-`law_III` occlusion (`F_occlusion`, `solid_angle_occluded`) = drag/scattering · `law_VI::traction`
-(PPT06: `T = 3(W+1)`, wake ℓ=1/2/3) · `law_VI::topology` / `confinement` (winding = flux count) ·
-`law_VI::mass_ratio` · `bridge` (`koppa`, `k`, `z`, `depth_closure`) · **PPT06** (traction grip) ·
-**APS04** (angular / Lamb) · **EMC03** (handedness ± → both signs, swirl expulsion = Meissner) ·
-**FD02** (`κ = h/m` clean to 0.02% — the circulation quantum) · **FD05** (`c_s` lattice sound =
-relay stiffness, the native "phonon") · **B17** (native `g`). Falsifiable specs: **E59**
-(phase-locked vortices), **E85** (Josephson volt), **E86** (quantum-Hall ohm).
-CM08's reusable comparison functions live in `Engine/include/sdt/materials.hpp` and consume
-only the canonical values exposed by `laws.hpp`.
-
-## Method discipline
-
-Each investigation reports results with certification labels (`DERIVED` / `COMPUTED` /
-`CALIBRATED(n)` / `OBSERVED` / `PENDING`) and the audit-spine class (A–F). The standard
-solid-state number is always the thing to *reproduce*, never to *borrow*; measured material
-properties (lattice spacing, Debye temperature, carrier density, ρ) are legitimate measured-unit
-inputs/tools — like spectral lines — but the mechanism must be SDT-native. **Never quote magnetic
-results in Bohr magnetons or magnetons** — use native wake-circulation units (this is absolute, see
-[[feedback_no_borrowed_units]]). Naming a lattice wave a "phonon" is fine; importing a phonon field
-operator is not. A clean exclusion outranks a forced pass (R4).
+| Folder | Subject | Pre-registration | Latest record |
+|---|---|---|---|
+| `CM01_Superconductivity_as_Phase_Locked_Vortex_Pairs` | CM01 — Superconductivity as Phase-Locked Vortex Pairs | [PROMPT](CM01_Superconductivity_as_Phase_Locked_Vortex_Pairs/PROMPT.md) | pre-renewal record: [CM01_VERDICT.md](CM01_Superconductivity_as_Phase_Locked_Vortex_Pairs/CM01_VERDICT.md) |
+| `CM02_Electrical_Conduction_and_Ohms_Law_from_Occlusion_Drag` | CM02 — Electrical Conduction and Ohm's Law from Occlusion Drag | [PROMPT](CM02_Electrical_Conduction_and_Ohms_Law_from_Occlusion_Drag/PROMPT.md) | pre-renewal record: [CM02_VERDICT.md](CM02_Electrical_Conduction_and_Ohms_Law_from_Occlusion_Drag/CM02_VERDICT.md) |
+| `CM03_Band_Structure_Conductor_Insulator_from_Lattice_Packing` | CM03 — Band Structure / Conductor–Insulator from Lattice Packing | [PROMPT](CM03_Band_Structure_Conductor_Insulator_from_Lattice_Packing/PROMPT.md) | pre-renewal record: [CM03_VERDICT.md](CM03_Band_Structure_Conductor_Insulator_from_Lattice_Packing/CM03_VERDICT.md) |
+| `CM04_Crystal_Lattice_and_Phonons_as_Compression_Waves` | CM04 — Crystal Lattice and Phonons as Compression Waves | [PROMPT](CM04_Crystal_Lattice_and_Phonons_as_Compression_Waves/PROMPT.md) | pre-renewal record: [CM04_VERDICT.md](CM04_Crystal_Lattice_and_Phonons_as_Compression_Waves/CM04_VERDICT.md) |
+| `CM05_Superfluidity_and_BEC_from_Phase_Lock` | CM05 — Superfluidity and BEC from Phase Lock | [PROMPT](CM05_Superfluidity_and_BEC_from_Phase_Lock/PROMPT.md) | pre-renewal record: [CM05_VERDICT.md](CM05_Superfluidity_and_BEC_from_Phase_Lock/CM05_VERDICT.md) |
+| `CM06_Quantum_Hall_and_Josephson_Metrology` | CM06 — Quantum Hall and Josephson Metrology | [PROMPT](CM06_Quantum_Hall_and_Josephson_Metrology/PROMPT.md) | pre-renewal record: [CM06_VERDICT.md](CM06_Quantum_Hall_and_Josephson_Metrology/CM06_VERDICT.md) |
+| `CM07_Ferromagnetism_as_Aligned_Vortex_Wakes` | CM07 — Ferromagnetism as Aligned Vortex Wakes | [PROMPT](CM07_Ferromagnetism_as_Aligned_Vortex_Wakes/PROMPT.md) | pre-renewal record: [CM07_VERDICT.md](CM07_Ferromagnetism_as_Aligned_Vortex_Wakes/CM07_VERDICT.md) |
+| `CM08_Material_Koppa_Wake_Flux` | CM08 — Material koppa and wake flux (specification rewritten 2026-10-12) | [PROMPT](CM08_Material_Koppa_Wake_Flux/PROMPT.md) | [CM08_RESET_ASSESSMENT_2026-10-10.md](CM08_Material_Koppa_Wake_Flux/CM08_RESET_ASSESSMENT_2026-10-10.md) |

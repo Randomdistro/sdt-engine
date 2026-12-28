@@ -1,88 +1,38 @@
-# Thermodynamics & Statistical Mechanics — SDT lattice statistics (TD01–TD09)
+# Thermodynamics and Statistical Mechanics (11)
 
-> **DIRECT RE-RUN 2026-07-26** (see `../DIRECT_RERUN_FD_TD_2026-07-26.md` and each
-> `TD##_VERDICT_DIRECT_2026-07-26.md`): agent-era verdict layer deleted and re-earned in the
-> main loop. **TD09 added (Harvey 2026-07-26): the Freedom Ledger of Binding** — second law
-> restated as freedom-seeking (no math change); gate PASSED: ledger flip T = 0.0624 MeV lands
-> inside the measured BBN deuterium bottleneck (0.06–0.09 MeV), zero fits; Saha-convergent,
-> disclosed. TD01's arrow-of-time debt RE-POSED as the freedom-climb theorem.
->
-> **Author:** J.C. Harvey, Melbourne. **Status:** EXECUTED — TD01 (earlier run, Class C qualified);
-> **TD02–TD08 executed 2026-07-03** (see each `TD##_VERDICT.md`): all land **CONVERGENCE-class**
-> (TD07/TD08 partially NULL-SDT-CONTENT; TD05's count-ledger KILLED at fixed density), capped by the
-> shared cascade roots **TD-ROOT-1** (ε-scale invisibility — the suite's mechanisms are substrate-blind)
-> and **TD-ROOT-3** (ε = hν asserted, not derived) — logged once in `../INVESTIGATION_STACK.md` §3b.
-> The one NATIVE, falsifiable lattice fingerprint: TD03's rank-4 FLM08 observable ([1/9, 7/27] band vs
-> continuum 1/5). Every prompt inherits the §0 anti-creep protocol and rules R0–R5 verbatim.
+These investigations treat thermodynamics as the statistics of the spation lattice: the arrow
+of time, equipartition, entropy, and the ledger of binding (TD09, which restates the second
+law as freedom-seeking). TD09 is the source of benchmark B31, the deuterium-bottleneck
+temperature.
 
-## The through-line
+**Author:** James Christopher Tyndall, Melbourne (prompts after July 2026 authored as J. C. Harvey).
 
-In SDT the only ontology is a **granular relay lattice of spations** passing convergence
-throughput between contacting neighbours at one tick (`c = ℓ_P/t_P`). **Heat is disordered
-convergence throughput** — relay activity not organised into a vortex or a coherent wake. So
-thermodynamics is not an imported theory: it is the **statistics of relay throughput on a lattice
-that is already discrete at ℓ_P**. There is no continuum to coarse-grain, no phase-space to assume,
-and no quantised-oscillator postulate to bolt on — the lattice literally *has* a finite, countable
-set `W` of micro-arrangements for any macrostate. These eight investigations test that claim end to
-end: each reproduces a standard statistical-mechanics result as a *convergence target* (never a
-borrowed input), narrating the mechanism in SDT primitives (occlusion, throughput sharing, relay
-mean-free-path, reconfiguration cost, movement budget) and flagging every gap OPEN rather than
-fitting it. The imposed ensemble, the partition-function-as-axiom, the Liouville continuum, and the
-"entropy = disorder" hand-wave are **forbidden as inputs** — they are exactly the things to derive.
+*Rewritten 2026-12-28 from the folders on disk. The previous index gave status lines that the
+records below had overtaken.*
 
-## Dependency stack (build/run order — bottom feeds top)
+## How to read this folder
 
-```
-TD01  Entropy & arrow of time from lattice microstates   ← the TD root (S=k_B ln W, H-theorem)
-  │       (rests on FLM02/FLM05 relay ticks, SAR02–SAR02 mode counting)
-  │
-  ├─ TD02  Temperature & equipartition from throughput    (k_BT = throughput/DoF; ½k_BT per DoF)
-  │     │
-  │     ├─ TD03  Ideal gas & pressure from occlusion       (PV=Nk_BT from Law III momentum flux)
-  │     ├─ TD07  Information thermodynamics & Landauer      (k_BT ln2 per bit; demon pays relay)
-  │     └─ TD08  Fluctuation–dissipation & Brownian motion  (D=µk_BT; tick noise = dissipation)
-  │
-  ├─ TD04  Heat conduction & diffusion from relay          (q=−k∇T; k from relay mean-free-path)
-  │       (analogue of FD02 viscosity — same λ_mfp v_relay machinery)
-  │
-  ├─ TD05  Phase transitions & latent heat from reconfig   (packing thresholds; L = reorg cost)
-  │
-  └─ TD06  Blackbody thermodynamics from lattice modes     (Planck/SB/Wien; consolidates SAR02–SAR02)
-```
+Each investigation folder holds its PROMPT (the pre-registration), its tools, and its record.
+The record column shows the latest record on disk:
 
-## The suite
+- an `*_ASSESSMENT.md` is a direct-execution record, written after the 2026-10-06 renewal
+  (`../RESET_2026-10-06/STATUS.md`), and is the citable conclusion;
+- a "pre-renewal record" is a `*_VERDICT*.md` from before the renewal. It is kept for history
+  and is not cited as current until the investigation is re-run.
 
-| ID | Title | SDT mechanism | Convergence target / falsifier |
-|----|-------|---------------|--------------------------------|
-| **TD01** | Entropy & Arrow of Time from Lattice | literal count `W` of relay microstates; per-tick neighbour mixing → big basin | `S=k_B ln W` exact; `S(t)` monotone; H-theorem without Stosszahl |
-| **TD02** | Temperature & Equipartition from Throughput | `k_BT` = mean disordered relay throughput per spation DoF; even sharing | `½k_BT` per quadratic DoF; `1/T=∂S/∂E`; Maxwell–Boltzmann emerges |
-| **TD03** | Ideal Gas & Pressure from Occlusion | Law III occlusion momentum-flux of a relay gas on the walls | `PV=Nk_BT` derived (no imposed ensemble); Dalton; `c_v=3/2 k_B` |
-| **TD04** | Heat Conduction & Diffusion from Relay | throughput diffusion down a `∇T`; `k=⅓ c_v v_relay λ_mfp` | Fourier `q=−k∇T`; air/metal `k`; `k∝√T`; Wiedemann–Franz |
-| **TD05** | Phase Transitions & Latent Heat from Reconfiguration | lattice-packing threshold; `L` = Law IV reorganisation cost of repacking | melt/boil `L` order-of-magnitude; Clausius–Clapeyron `dP/dT=L/TΔV` |
-| **TD06** | Blackbody Thermodynamics from Lattice Modes | lattice mode counting (already discrete → no quantised oscillator) | Planck law; Stefan–Boltzmann `σ`; Wien `b`; consolidates SAR02–SAR02 |
-| **TD07** | Information Thermodynamics & Landauer | erasing a bit dumps organised throughput as heat; demon pays to sort | Landauer `k_BT ln2`/bit; demon closes; reversible compute = no relay cost |
-| **TD08** | Fluctuation–Dissipation & Brownian Motion | relay-tick shot noise kicks an immersed body; same statistic as drag | Einstein `D=µk_BT`; FDT `⟨x²⟩=2Dt`; `D∝T/η` cross-check vs FD02 |
+Agreement with a Standard-Model, GR or Newtonian result is recorded as convergent, and
+discrimination is stated separately (`../../GATEWAY_BEHAVIOURAL.md` §3.8).
 
-## Engine hooks (single source of truth: `Engine/include/sdt/laws.hpp`)
+## Investigations
 
-`law_I::P_conv` / `ε` (throughput quantum `ε=u₀ℓ_P³`) · `law_III` occlusion (`F_occlusion`,
-`solid_angle_occluded`) — pressure of the relay gas on a wall · `law_IV` `V_disp` (mass as organised
-throughput cost — the latent-heat reorganisation ledger) · `law_V` movement budget (`v_circ²+v²=c²`)
-· `bridge` (`koppa`, `k`, `z`). **dependency-traced input:** `k_B` — the entropy↔throughput unit-bridge,
-exactly as `e` is the charge unit-bridge (measured, not derived). Prior results leaned on:
-**SAR02–SAR02** (lattice mode counting → Planck, Stefan–Boltzmann, Wien — TD06 consolidates these),
-**FD02** (transport `ν=⅓λ_mfp v_relay`, `ν∝√T` from B16 — TD04/TD08 reuse the same machinery),
-**FLM02/FLM05/ROOT-SIM** (the granular-relay tick root). Heat-death-vs-recharge ties to
-[[project_sdt_cyclic_cosmology]] (the cosmological arrow and the thermodynamic arrow are one relay
-asymmetry).
-
-## Method discipline
-
-Each investigation reports results with certification labels (`DERIVED` / `COMPUTED` /
-`CALIBRATED(n)` / `OBSERVED` / `PENDING`) and the audit-spine class (A–F). The standard
-statistical-mechanics number is always the thing to *reproduce*, never to *borrow*; measured
-material properties (heat capacities, conductivities, latent heats, `σ`) are legitimate
-measured-unit inputs/tools — like spectral lines — but the mechanism must be SDT-native. The
-ensemble, the partition function, and `S=disorder` are **targets, not machinery**: if a result can
-only be obtained by importing one of them, that is a recorded gap, not a pass. A clean kill outranks
-a forced pass (R4).
+| Folder | Subject | Pre-registration | Latest record |
+|---|---|---|---|
+| `TD01_Entropy_and_Arrow_of_Time_from_Lattice` | TD01 — Entropy and the Arrow of Time from Lattice Microstates | [PROMPT](TD01_Entropy_and_Arrow_of_Time_from_Lattice/PROMPT.md) | [TD01_RESET_ASSESSMENT_2026-10-08.md](TD01_Entropy_and_Arrow_of_Time_from_Lattice/TD01_RESET_ASSESSMENT_2026-10-08.md) |
+| `TD02_Temperature_and_Equipartition_from_Throughput` | TD02 — Temperature and Equipartition from Throughput | [PROMPT](TD02_Temperature_and_Equipartition_from_Throughput/PROMPT.md) | pre-renewal record: [TD02_VERDICT_DIRECT_2026-07-26.md](TD02_Temperature_and_Equipartition_from_Throughput/TD02_VERDICT_DIRECT_2026-07-26.md) |
+| `TD03_Ideal_Gas_and_Pressure_from_Occlusion` | TD03 — Ideal Gas and Pressure from Occlusion | [PROMPT](TD03_Ideal_Gas_and_Pressure_from_Occlusion/PROMPT.md) | pre-renewal record: [TD03_VERDICT_DIRECT_2026-07-26.md](TD03_Ideal_Gas_and_Pressure_from_Occlusion/TD03_VERDICT_DIRECT_2026-07-26.md) |
+| `TD04_Heat_Conduction_and_Diffusion_from_Relay` | TD04 — Heat Conduction and Diffusion from Relay | [PROMPT](TD04_Heat_Conduction_and_Diffusion_from_Relay/PROMPT.md) | pre-renewal record: [TD04_VERDICT_DIRECT_2026-07-26.md](TD04_Heat_Conduction_and_Diffusion_from_Relay/TD04_VERDICT_DIRECT_2026-07-26.md) |
+| `TD05_Phase_Transitions_and_Latent_Heat_from_Reconfiguration` | TD05 — Phase Transitions and Latent Heat from Reconfiguration | [PROMPT](TD05_Phase_Transitions_and_Latent_Heat_from_Reconfiguration/PROMPT.md) | pre-renewal record: [TD05_VERDICT_DIRECT_2026-07-26.md](TD05_Phase_Transitions_and_Latent_Heat_from_Reconfiguration/TD05_VERDICT_DIRECT_2026-07-26.md) |
+| `TD06_Blackbody_Thermodynamics_from_Lattice_Modes` | TD06 — Blackbody Thermodynamics from Lattice Modes | [PROMPT](TD06_Blackbody_Thermodynamics_from_Lattice_Modes/PROMPT.md) | pre-renewal record: [TD06_VERDICT_DIRECT_2026-07-26.md](TD06_Blackbody_Thermodynamics_from_Lattice_Modes/TD06_VERDICT_DIRECT_2026-07-26.md) |
+| `TD07_Information_Thermodynamics_and_Landauer` | TD07 — Information Thermodynamics and Landauer | [PROMPT](TD07_Information_Thermodynamics_and_Landauer/PROMPT.md) | pre-renewal record: [TD07_VERDICT_DIRECT_2026-07-26.md](TD07_Information_Thermodynamics_and_Landauer/TD07_VERDICT_DIRECT_2026-07-26.md) |
+| `TD08_Fluctuation_Dissipation_and_Brownian_Motion` | TD08 — Fluctuation–Dissipation and Brownian Motion | [PROMPT](TD08_Fluctuation_Dissipation_and_Brownian_Motion/PROMPT.md) | pre-renewal record: [TD08_VERDICT_DIRECT_2026-07-26.md](TD08_Fluctuation_Dissipation_and_Brownian_Motion/TD08_VERDICT_DIRECT_2026-07-26.md) |
+| `TD09_Freedom_Ledger_of_Binding` | TD09 — The freedom ledger of binding (specification rewritten 2026-10-12) | [PROMPT](TD09_Freedom_Ledger_of_Binding/PROMPT.md) | [TD09_RESET_ASSESSMENT_2026-10-14.md](TD09_Freedom_Ledger_of_Binding/TD09_RESET_ASSESSMENT_2026-10-14.md) |

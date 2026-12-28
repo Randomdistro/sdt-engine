@@ -1,108 +1,89 @@
 # SDT Investigations
 
-Formal research programme derived from SDT's theoretical framework and experimental catalogue.
-Each investigation folder contains a PROMPT.md (detailed methodology and success criteria) and,
-where applicable, a DATA_REQUIREMENTS.md (all constants, databases, and sources needed).
+Every investigation applies SDT's rules (`../Theory/00_Ruleset.md`, `../Engine/include/sdt/laws.hpp`)
+to one question: it derives a prediction, then compares it with measurement. Each folder holds
+a `PROMPT.md` (the pre-registration: thresholds and rejection criteria fixed before any tool
+runs), its tools, its output and its record.
 
-All investigations operate WITHIN SDT as the governing framework. SDT is the ruleset;
-the investigation derives predictions and compares them to measurements.
-
----
-
-## Atmospheric Spallation (consolidated)
-
-| Folder | Subject |
-|--------|---------|
-| Atmospheric_Spallation/ | All spallation-related work: Q01–Q06 (theoretical), A01–A06 (archival) |
+*Rewritten 2026-12-28. The previous index listed the top-level `E##` and `CQ##` folders as the
+active programme. Those were superseded by the numbered categories below, and the index
+predated the 2026-10-06 renewal.*
 
 ---
 
-## Experiment Investigations (from Experiments/ catalogue)
+## What counts as current
 
-### Nuclear Physics
-| Folder | Experiment | Type |
-|--------|-----------|------|
-| E28_Triple_Alpha_Geometric_Packing | Hoyle state from α+4d packing geometry | Calculation |
-| E29_Deuteron_Binding_from_Occlusion | B_d = 2.224 MeV from occlusion force | Calculation |
-| E30_Alpha_Binding_from_Tetrahedral_Occlusion | B_α = 28.296 MeV from tetrahedral geometry | Calculation |
-| E31_Neutron_Lifetime | τ_n ≈ 880 s from topological rearrangement rate | Derivation |
-| E33_Nuclear_Charge_Radius_Scaling | R_ch = Z×R_p vs r₀×A^(1/3) — archival test | Archival |
-| E35_Fe56_vs_Ni62_Grammar_Efficiency | Abundance from grammar symmetry | Archival |
-| E39_Proton_Neutron_Mass_Difference | Δm = 1.293 MeV from topology | Derivation |
-| E40_Nuclear_Magnetic_Moments_from_Vortex | μ for p, n, d, t, He-3 from W=3 trefoil | Derivation |
-
-### Cosmology
-| Folder | Experiment | Type |
-|--------|-----------|------|
-| E07_Primordial_Lithium_Resolution | Li-7 problem via ionisation-suppressed EC | Calculation |
-| E11_E45_Pressure_Gradient_Redshift_and_BAO | Distance-redshift + BAO scale from lattice | Archival |
-| E42_E49_Hubble_Tension_and_Dark_Energy | Pantheon+ fit without Λ | Archival |
-| E46_Galaxy_Rotation_Curves | SPARC rotation curves from eclipse saturation | Archival |
-| E47_Gravitational_Lensing | Lensing as convergence-gradient refraction | Archival |
-
-### Orbital Mechanics / Gravity
-| Folder | Experiment | Type |
-|--------|-----------|------|
-| E24_Mercury_Precession_from_k_Hierarchy | 42.98"/century from k²-gradient | Calculation |
-| E97_Earth_Core_Seismic_Speed | Seismic v vs convergence gradient | Archival |
-| E99_Ocean_Tidal_Analysis | Tidal forcing from convergence differential | Archival |
-| E101_Solar_System_Convergence_Budget | Complete k-hierarchy for solar system | Calculation |
-
-### Radiation / Stellar
-| Folder | Experiment | Type |
-|--------|-----------|------|
-| E09_Le_Sage_Thermal_Budget | Convergence heating rate vs geothermal | Calculation |
-| E61_E63_Blackbody_Radiation_from_Lattice | Planck, Stefan-Boltzmann, Wien from modes | Derivation |
-| E64_Solar_Luminosity | L_Sun from convergence recycling | Calculation |
-| E65_Stellar_Main_Sequence_k_Gradient | HR diagram as k-sequence | Archival |
+- **The renewal.** On 2026-10-06 the programme was restarted from a blank slate:
+  [`RESET_2026-10-06/STATUS.md`](RESET_2026-10-06/STATUS.md) gives the protocol and progress.
+- **Citable conclusions.** Only direct-execution assessments (`*_ASSESSMENT.md`, including
+  `*_RESET_ASSESSMENT_*`) count (`../GATEWAY_PROCEDURAL.md` §1.4).
+- **Older records.** `*_VERDICT*.md` files are pre-renewal and kept for history. The full
+  pre-renewal tree is in `../ARCHIVE_PRE_RESET_2026-10-06/Investigations/`.
+- **Master index.** [`INVESTIGATION_STACK.md`](INVESTIGATION_STACK.md) records what rests on what,
+  and the open-problem cascade.
+- **Labels.** Agreement with a Standard-Model, GR or Newtonian result is recorded as convergent.
+  Whether a result discriminates between frameworks is stated separately
+  (`../GATEWAY_BEHAVIOURAL.md` §3.8).
 
 ---
 
-## Codebase Questions (from engine code review)
+## Categories
 
-| Folder | Question | Source |
-|--------|----------|--------|
-| CQ01_Transfer_Function_Derivation | Is f = 2.125e-17 universal or scale-dependent? | laws.hpp:200 |
-| CQ02_Vortex_Equilibrium_Quantisation | Which R/a values give stable tori? | Theory/03_Open_Problems |
-| CQ03_Fine_Structure_from_Topology | Can α be derived from W=1 geometry? | Theory/03_Open_Problems |
-| CQ04_State28D_Force_Ratio_Constants | Derive the 10³⁰ and 10⁻⁹ magic numbers | state28d.hpp:168 |
-| CQ05_Proton_Electron_Mass_Ratio | m_p/m_e from W=3 vs W=1 equilibrium | Theory/03_Open_Problems |
-| CQ06_Eclipse_Saturation_Model | Missing galactic.hpp — needs implementation | E46 reference |
-| CQ07_Neutrino_Magnetic_Moment | Formalise μ_ν ≡ 0 prediction | neutrino.hpp:9 |
-| CQ15_Spation_Depth_Engine | z(r)=ϟ/r reproduces redshift, Shapiro, bending, cosmological z | laws.hpp:bridge |
+| Folder | Investigations | Index |
+|---|---|---|
+| `00_Master_Cascade` | 4 | — |
+| `01_Foundations_and_Lattice_Mechanics` | 16 | — |
+| `02_Particle_Physics_and_Topology` | 16 | — |
+| `03_Electromagnetism` | 4 | — |
+| `04_Atomic_Physics_and_Spectroscopy` | 17 | — |
+| `04_Atomic_and_Spectroscopy` | 2 | — |
+| `05_Nuclear_Physics` | 70 | [README](05_Nuclear_Physics/README.md) |
+| `06_Gravitation_and_Orbital_Mechanics` | 57 | — |
+| `07_Cosmology_and_Redshift` | 17 | — |
+| `08_Galactic_Dynamics` | 14 | — |
+| `09_Particle_Physics_and_Topology` | 2 | — |
+| `09_Stellar_Astrophysics_and_Radiation` | 10 | — |
+| `10_Fluid_Dynamics` | 12 | [README](10_Fluid_Dynamics/README.md) |
+| `11_Thermodynamics_and_Statistical_Mechanics` | 9 | [README](11_Thermodynamics_and_Statistical_Mechanics/README.md) |
+| `12_Condensed_Matter_Physics` | 8 | [README](12_Condensed_Matter_Physics/README.md) |
+| `13_Quantum_Foundations_and_Measurement` | 8 | [README](13_Quantum_Foundations_and_Measurement/README.md) |
+| `14_Plasma_Physics_and_Magnetism` | 8 | [README](14_Plasma_Physics_and_Magnetism/README.md) |
+| `15_Optics_and_Photonics` | 10 | [README](15_Optics_and_Photonics/README.md) |
+| `16_Chemistry_and_Molecular_Bonding` | 9 | [README](16_Chemistry_and_Molecular_Bonding/README.md) |
+| `17_Reactions_and_Thrust_Mechanics` | 2 | [README](17_Reactions_and_Thrust_Mechanics/README.md) |
+
+Two numbers are used twice: `04` (`04_Atomic_Physics_and_Spectroscopy` and
+`04_Atomic_and_Spectroscopy`) and `09` (`09_Particle_Physics_and_Topology` and
+`09_Stellar_Astrophysics_and_Radiation`). The smaller folder of each pair is a split that has
+not been merged.
 
 ---
 
-## Nuclear construction (NSEQ) — numbered folders under `05_Nuclear_Physics/`
+## Other folders at this level
 
-| Folder | Question |
-|--------|----------|
-| NSEQ16_Perfect_Traction_Gear_Engine | Do the live engine's geometric gates hold, and does its nucleon fit as a solid? (G8 canon consistency NOT MET: envelope 1.0848 R_p) |
-| NSEQ18_Universal_Interstitial_Sequencer | Do all 253 stable nuclides build under the three-slot rule; binding and moment gates (O1, O2 NOT MET) |
-| NSEQ19_Contact_Closure_Stacker | Hard spheres under the three-slot rule: do all 296 nuclides pack, and does a triton shell open and close as ruled? (all pack; opening yes, closing no) |
-
-Field-by-field review of the whole programme: `FIELD_ADVERSARIAL_REVIEW_2026-10-16.md`. Incorporation record: `../Audits/INCORPORATION_2026-10-16.md`.
+| Folder or file | Role |
+|---|---|
+| `RESET_2026-10-06/` | Blank-slate renewal: protocol, status, shadow analyses, solar-lens and solar-renormalisation records |
+| `AUDIT_ALL_INVESTIGATIONS_2026-10-05/`, `CORRECTIONS_2026-10-05/`, `REOPEN_2026-10-05/` | The October audit (138 errored investigations, dependency graph), the correction pass, and the reopen protocol that the renewal superseded |
+| `HUNTER_SCOUR_2026-07-02/`, `HUNTER_REPAIR_2026-07-02/`, `HUNTER_PROTOCOL.md` | The July audit that found and withdrew fabricated results, and the protocol it established |
+| `PV_canon/` | Canonical outline and subject volumes; its `QUARANTINE_2026-07-03/` subfolder holds material withdrawn in the July repair |
+| `_QUARANTINE_strict_blade_2026-07-23/` | Quarantined material, kept as a record |
+| `E##_*` (e.g. `E29_Deuteron_Binding_from_Occlusion`) | Superseded first homes of investigations that graduated from `../Experiments/` into the numbered categories. See `../Experiments/README.md` for where each went. |
+| `CQ##_*`, `CQ/` | Superseded codebase-question folders from the May 2026 programme. The CQ scheme is retired; for example, CQ18's redshift decomposition continues as `07_Cosmology_and_Redshift/CR01_Redshift_Decomposition`. |
+| `Atmospheric_Spallation/` | Consolidated spallation work (Q01–Q06 theoretical, A01–A06 archival) |
+| `SDT_Deep_Dive_2026-11-27/`, `SDT_Spation_Scale_Determination_2026-11-27/`, `SDT_Emission_Depth_Rotation_Audit_2026-10-07/`, `SDT_Alpha_Contact_Energy_Phase_Closure/`, `SDT_Loading_EC_Reseating_Neutrino_Coupling/` | Dated standalone studies |
+| `GalacticCalculator/`, `tools/` | Shared tools |
+| `ADJUDICATION_REGISTER.md` | Rulings on contested labels |
+| `TERMINOLOGY.md` | Investigation vocabulary. The gateway's §1 terms control where the two differ. |
+| `PERFECT_PROMPT_TEMPLATE.md`, `PROMPT_EXECUTION_PROTOCOL.md`, `OPERATING_PROTOCOL.md` | How a PROMPT is written and run |
+| `EXTERNAL_AUDIT_2026-10-16_ASSESSMENT.md`, `FIELD_ADVERSARIAL_REVIEW_2026-10-16.md` | The October external audit and the field-by-field adversarial review |
+| Other dated `.md` files (`DIRECT_RERUN_*`, `RECONCILIATION_*`, `REOPENED_FAILURES_*`, `REPAIR_LEDGER.md` and similar) | Dated records of passes over the programme |
 
 ---
 
-## Dependency Map
+## Adding an investigation
 
-```
-CQ02 (R/a quantisation)
-  ├── CQ03 (α from topology — needs W=1 equilibrium)
-  ├── CQ05 (m_p/m_e — needs W=3 vs W=1 ratio)
-  └── E40 (magnetic moments — needs circulation modes)
-
-E29 (deuteron binding)
-  └── E30 (alpha binding — needs bond energy from E29)
-       └── E28 (triple alpha — needs packing energy)
-
-CQ06 (eclipse saturation model)
-  └── E46 (galaxy rotation curves — needs the model)
-
-E42+E49 (Hubble + dark energy)
-  └── E11+E45 (redshift model + BAO — shared cosmology)
-
-CQ01 (transfer function)
-  └── E09 (Le Sage thermal — needs f universality)
-```
+- Place it in the numbered category it belongs to, and continue that category's sequence.
+- Write the `PROMPT.md` first. Thresholds and rejection criteria are registered before any tool exists.
+- Validate the instrument on known answers before it touches the object of study.
+- Record the conclusion as `<ID>_ASSESSMENT.md`, and add a row to the category README where there is one.
