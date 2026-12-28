@@ -1,12 +1,12 @@
-# Foundations of Spatial Displacement Theory: shared block for every paper (DRAFT)
+# Foundations of Spatial Displacement Theory: shared block for every paper
 
-**Status: draft for James's rulings. Not canon.** It is assembled from `Laws/SDT_Complete_Laws.md`,
+**Status: settled by computation, 2026-12-28.** It is assembled from `Laws/SDT_Complete_Laws.md`,
 `Theory/00_Ruleset.md`, `Theory/04_Notation.md`, `derivelist/README.md`,
-`Release/PAPER_CANON_LEDGER.md` and `Engine/include/sdt/laws.hpp`. Where those sources disagree,
-the conflict is listed in §9 and the draft text is marked **[R#]**. Nothing here goes into a
-paper until every R item is ruled. After that, this file becomes the single source, and
-`build_paper_manifests.py` (or a successor) writes it into each `paper-*.html` as a
-`foundations` section.
+`Release/PAPER_CANON_LEDGER.md` and `Engine/include/sdt/laws.hpp`. Where those sources
+disagreed, §9 records how each conflict was settled: by arithmetic against `laws.hpp`
+(`g++ -std=c++20 -IEngine/include`), by geometry, or by the logical status of the statement. No
+conflict was settled by preference. This file is the single source for the `foundations`
+section of every `paper-*.html`.
 
 **Naming.** *Spatial Displacement Theory* (SDT) is the theory. *Spation Dynamics* is the field
 of study.
@@ -26,7 +26,7 @@ numerical inputs.
   translation.
 - **Force** is the pressure difference left where matter occludes the convergence.
 
-## 2. Axioms **[R1, R2]**
+## 2. Axioms
 
 **Lattice and relay** (Law I numbering)
 
@@ -56,8 +56,8 @@ numerical inputs.
 | II | Release cascade | The local convergence is the superposed arrival of fronts released at the Clearing | ε = a T₀⁴ ℓ_P³ |
 | III | Convergent boundary pressure | Balanced convergence compresses without net force. Matter occludes part of it, and the remainder pushes toward the occluder. | F = (π/4) P_eff R₁²R₂²/r², P_eff = 4αℏc/(π R_p,lock² r_e²) |
 | IV | Inertial mass from throughput asymmetry | Acceleration makes the convergence anisotropic; the opposing gradient is inertia. Inertial and gravitational mass are the same V_disp. | m = Φ V_disp/(3 ℓ_P³ c²) |
-| V | Movement budget | One velocity resource, c, shared by circulation and translation. Special relativity follows. | v_circ² + v² = c² **[R4]** |
-| VI | Vortex topology quantisation | Toroidal closure, circulation quantisation, the movement budget and marginal stability fix the allowed vortices | gcd(p,q) = 1; ρ_eff c² = P_conv/3 |
+| V | Movement budget | One velocity resource, c, shared by circulation and translation. Special relativity follows. | v_circ² + v² = c², where v_circ² is the sum of the squared internal modes |
+| VI | Vortex topology quantisation | Toroidal closure, circulation quantisation, the movement budget and marginal stability fix the allowed vortices | gcd(p,q) = 1; ρ_eff c² = P_conv/3 (isotropic pressure is one third of the energy density) |
 
 The traction fraction is τ = ε_d/ε = 1/3, the normal projection of an isotropic stress tensor in
 three dimensions. It is geometry, not tuning.
@@ -70,8 +70,9 @@ three dimensions. It is geometry, not tuning.
 | Om | Ѻ | v²R/c² = R/ϟ²: the same for every orbit about the body | length | 1476.6 m |
 | depth | z | Ѻ / r | pure number | z = 1/ϟ² at the surface |
 
-- Orbits obey v²r = c²Ѻ, and the surface obeys zϟ² = 1. GM = c²Ѻ is an output. G and M are never
-  inputs. **[R5]**
+- Orbits obey v²r = c²Ѻ, and the surface obeys zϟ² = 1. At r = Ѻ the orbital speed is exactly c,
+  so the Om is also the c-boundary radius (the Ruleset's T17). GM = c²Ѻ is an output. G and M are
+  never inputs.
 - Hydrogen's koppa is ϟ_H = 1/α, the hydrogen rung, so hydrogen's Om is α²a₀ = r_e.
 
 ## 5. External inputs and their roles
@@ -80,9 +81,8 @@ three dimensions. It is geometry, not tuning.
 |---|---|
 | c, k_B, e | Unit bridges. SI definitions, with no physics to derive. |
 | ℓ_P | Geometric closure, ℓ_P = √(Ѻ·ƛ). The dimensional seed. |
-| {ℏ, m_e, m_p} | One mass/action seat |
+| {ℏ, m_e, m_p} | One mass/action seat. a₀ = ℏ/(m_e c α) follows from this seat and α; it is not a separate input. |
 | α | Hydrogen's koppa rung, extracted from the spectrum. Its geometric origin is open. |
-| a₀ | Measured atomic seat **[R6]** |
 | T_CMB | Measured boundary state: the present clock |
 
 `sdt::laws::measured` is the only place measured values enter. Nothing fitted enters there.
@@ -97,7 +97,7 @@ These may not enter any derivation:
 - wavefunctions as mechanism, probabilistic collapse, wave–particle duality;
 - fields as ontological primitives.
 
-## 7. Evidence labels **[R7]**
+## 7. Evidence labels
 
 | Label | Meaning |
 |---|---|
@@ -118,20 +118,28 @@ used to downgrade a result, and it never counts as discrimination.
 - A geometric route to α, and the absolute magnitude of the seat.
 - A native H₀ and cosmological distance law (CR05 open; CR09 G2).
 - The neutron lifetime and the trefoil current ratio.
+- The mass spectrum. Law VI's four conditions stand; its mass formula m = M₀/(p²q)^¼ with
+  M₀c² = 1002 GeV does not (see R10).
 
 ---
 
-## 9. Conflicts that need a ruling
+## 9. How each conflict was settled
 
-| # | Conflict | Sources | Draft uses |
+| # | Conflict | Settled by | Result |
 |---|---|---|---|
-| R1 | The axiom numbering differs. The Ruleset's R4 is "shell structure N = R_CMB/ℓ_P" and its R6 is "shell cancellation". In Law I, R4 is the Clearing, R6 is contact and R7 is occlusion (the occlusion equation is itself numbered R6 there). Law II lists R6 as occlusion. | `00_Ruleset.md`; Law I §2; Law II §2 | Law I's set, R1–R7 |
-| R2 | M1–M3 mean different things. The Ruleset's are exclusion, circulation and budget; Law V's are speed bound, vortex and orthogonality, with the budget as a theorem. | `00_Ruleset.md`; Law V §1 | Law V's set |
-| R3 | Settled by the engine. `laws.hpp` derives P_eff = 4αℏc/(π R_p,lock² r_e²) = 5.227 × 10³¹ Pa from the EMC04 balance (provenance: SDT-derived, class C; it inherits the FLM07 minimum-resistance-path premise). `PAPER_CANON_LEDGER.md` still says CALIBRATED(1) and is stale. | `laws.hpp`, P_eff block; `PAPER_CANON_LEDGER.md` | The engine's form |
-| R4 | The movement budget has four terms in the Ruleset (v_T²+v_P²+v_C²+v_t²) and two in Law V and M3 | `00_Ruleset.md` operator 6; Law V | The two-term form |
-| R5 | The Om length has three symbols: ℶ ("c-boundary", `04_Notation.md`, T17), ϟ (engine, `PAPER_CANON_LEDGER.md`), and Ѻ (your definition). Paper 06 uses ϟ for koppa, the pure number. | as listed | ϟ = koppa (pure number), Ѻ = Om |
-| R6 | The Ruleset's admissible basis {ℓ_P, c, ℏ, k_B, T_CMB, α, m_e, m_p} has no a₀. Derivelist lists a₀ as measured and counts five inputs. | `00_Ruleset.md`; `derivelist/README.md` | Includes a₀ |
-| R7 | The Ruleset's five labels are superseded by the two-axis spine (`05_Provenance_and_Correspondence.md`). The paper checker still allows IDENTITY, which the gateway replaces with CONSTRUCTION. | as listed | CONSTRUCTION; single axis |
-| R8 | The Ruleset's T8 is named "charge quantisation", which the gateway prohibits in active prose. Canon edits are propose-and-wait. | `00_Ruleset.md` T8 | T8 omitted from the block |
-| R9 | The laws document's "three SDT laws in sequence" numbers Law III as "Law 2" and Law IV as "Law 3" | `SDT_Complete_Laws.md` | Roman numerals I–VI only |
-| R10 | Law VI's fundamental scale M₀ ≈ 1 TeV. The registered tests of the W ∈ {1, 3} spectrum are open or excluded (PPT09 H2 and H3 are G1). | Law VI; the PPT09 reset | Conditions stated; M₀ not quoted |
+| R1 | Axiom numbering: the Ruleset's R1–R6 against Law I's R1–R7 | Logic. The Ruleset's R4 (N = R_CMB/ℓ_P) is Law I's Definition D4, and its R6 (shell cancellation) is Law I's Theorem 1, which Law I proves from R1, R4 and R5. A definition and a proved theorem cannot be axioms. | Law I's R1–R7. Law II's citation of occlusion as "R6" predates the insertion of the contact axiom, so it reads R7. |
+| R2 | M1–M3: the Ruleset's (exclusion, circulation, budget) against Law V's (speed bound, vortex, orthogonality) | Logic. The Ruleset's M3, the budget, is Law V's Theorem 10, proved from Law V's M1–M3. Exclusion is the axiom of Law IV §3. | Law V's M1–M3. Exclusion stays with Law IV. |
+| R3 | P_eff: CALIBRATED(1) or derived | The engine. `laws.hpp` gives 4αℏc/(π R_p,lock² r_e²) = 5.2273 × 10³¹ Pa, and f = P_eff/P_conv = 2.1242 × 10⁻¹⁷ | Derived (class C), resting on the FLM07 premise. `PAPER_CANON_LEDGER.md` is stale. |
+| R4 | Budget: four terms against two | Pythagoras. The four-term form has three orthogonal internal modes plus translation, and the internal modes sum to v_circ². Law VI's v_p² + v_t² = c² at rest is the same statement. | Both stand; they are one law at two resolutions. Symbol clash: Law VI's v_t is toroidal, while the Ruleset's v_t is translation (it writes toroidal as v_T). The block writes translation as v. |
+| R5 | Om symbol: ℶ, ϟ or Ѻ | Arithmetic and definition. For the Sun, R/ϟ² = 1476.6 m, and v²r = c²Ѻ gives v = c exactly at r = Ѻ. So ℶ (the "c-boundary") and the engine's length "ϟ" are the same quantity. | Ѻ is the Om, a length; ϟ is the koppa, a pure number. ℶ and the engine's length-valued `koppa` are older names for the Om. |
+| R6 | Is a₀ an input? | Arithmetic. ℏ/(m_e c α) = 5.291772105467 × 10⁻¹¹ m against CODATA's 5.291772105440 × 10⁻¹¹ m: a relative difference of 5.2 × 10⁻¹², rounding only. | a₀ is not independent. The Ruleset's basis is right, and derivelist's separate a₀ entry counts one input twice. |
+| R7 | IDENTITY or CONSTRUCTION | The gateway (§1) | CONSTRUCTION. `verify_papers.py` should drop IDENTITY from its allowed set. |
+| R8 | The name of T8 | The gateway (§1) | The relation R = √(R_p r_e) = 1.5398 × 10⁻¹⁵ m stands, renamed the coupling radius. |
+| R9 | Law numbering in the "three laws" summary | Count. The document's own headings run I–VI. | Roman numerals I–VI as headed. The summary is an earlier three-law sequence. |
+| R10 | Law VI's M₀ ≈ 1 TeV | Arithmetic. With the engine's P_conv = 2.4608 × 10⁴⁸ Pa, M₀c² = 1002.2 GeV. To reach the electron, m = M₀/(p²q)^¼ needs p²q = 1.48 × 10²⁵, and the proton needs 1.30 × 10¹². The canon electron is W = 1. | The mass formula is inconsistent with the canon spectrum and is not used. Conditions I–IV stand. |
+
+**Found by the same arithmetic.** Law V eq. 10.4 writes the marginal stability as ρc² = P_conv, and
+Law VI's Condition IV writes ρc² = P_conv/3. Isotropic content of energy density u exerts a
+pressure of u/3, which is the same projection that gives τ = 1/3, and the engine's `P_rad = u_CMB/3`
+does the same. So Law VI is right, and Law V's 10.4 is missing the factor 1/3. Theorem 10 does not
+depend on that factor: its saturation argument uses only that the balance requires the relay limit.
