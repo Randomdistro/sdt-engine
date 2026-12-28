@@ -391,7 +391,10 @@ withdrawn from `koppa-ladder.html` and `paper-experiments.html`, because c e^-2z
 has no wall. Paper 06 gains Table 2, koppa and Om for the Sun and eight planets.
 
 APS05, APS12, APS12a and APS13 were tested and left alone. Their sqrt(1 - v^2/c^2)
-is a motion budget, not depth: 1 - e^-z gives 27.20 eV for hydrogen against 13.60
-measured. The Textbook chapters still teach 1 - z. Checks in ch03 (Showcase),
+is a motion budget, not depth. It gives the net cost of removing the electron,
+which is half the depth when z is small; 1 - e^-z gives the full depth, 27.20 eV
+for hydrogen, so the two are not rivals. The reason to keep the square root is
+one-electron uranium, z = 0.45: it gives 132.3 keV against 131.8 measured, while
+Paper 06's orbit rule leaves that electron unbound. The Textbook chapters still teach 1 - z. Checks in ch03 (Showcase),
 ch13, ch45 and ch57 (both copies where present) fail against the new rule, as does
 one GOM25 audit check that expects zero light speed at z = 1.
