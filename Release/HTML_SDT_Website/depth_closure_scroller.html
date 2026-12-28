@@ -117,14 +117,14 @@
   <p>SDT space is a relay lattice. Matter crushes the volume it displaces, tightening the
   local spation closure ℓ_P. Light advances one spation per tick, so a tighter closure means
   locally slower light and a slower clock. Define the <strong>convergence depth</strong>:</p>
-  <div class="eq">z(r) = <span class="h">ϟ/r</span> = (v/c)² = 1/k² &nbsp;·&nbsp; <span class="h2">ϟ = v²R/c²</span> (koppa)</div>
+  <div class="eq">z(r) = <span class="h">Om/r</span> = (v/c)² = 1/k² &nbsp;·&nbsp; <span class="h2">Om = v²R/c²</span></div>
   <p>Four things turn out to be one quantity — three readings of the same closure deficit,
   plus the colour shift it imprints on light:</p>
   <div class="eq">
-ℓ_P(r) = ℓ_P,∞(1−z)   <span style="color:var(--dim)">closure</span>
-c_far = c_∞(1−z)²    <span style="color:var(--dim)">light speed</span>
-dτ/dt = 1−z           <span style="color:var(--dim)">clock rate</span>
-z_spectral = z_emit − z_obs   <span style="color:var(--dim)">redshift</span></div>
+ℓ_P(r) = ℓ_P,∞ e<sup>−z</sup>   <span style="color:var(--dim)">closure</span>
+c_far = c_∞ e<sup>−2z</sup>    <span style="color:var(--dim)">light speed</span>
+dτ/dt = e<sup>−z</sup>           <span style="color:var(--dim)">clock rate</span>
+1 + z_spectral = e<sup>z_emit − z_obs</sup>   <span style="color:var(--dim)">redshift</span></div>
   <p>No attraction anywhere in this. Nothing is pulled — the convergence pushes, and matter
   takes the path of least resistance through the gradient. A closed least-resistance path is
   an orbit.</p>
@@ -139,13 +139,13 @@ z_spectral = z_emit − z_obs   <span style="color:var(--dim)">redshift</span></
   gravitational redshift:</p>
   <table>
     <tr><th>quantity</th><th>value</th></tr>
-    <tr><td>SDT depth at emission, z = ϟ_⊙/R_⊙</td><td class="mono" id="k-zsdt"></td></tr>
+    <tr><td>SDT depth at emission, z = Om_⊙/R_⊙</td><td class="mono" id="k-zsdt"></td></tr>
     <tr><td>observed solar redshift, GM/(c²R_⊙)</td><td class="mono" id="k-zobs"></td></tr>
     <tr class="hl"><td><b>ratio</b></td><td class="mono" id="k-ratio"></td></tr>
   </table>
   <p><span class="tag ok" id="k-verdict"></span> The shift is the displacement depth at
   emission. Lab hydrogen emits its line in Earth's shallow regime; solar hydrogen in the
-  Sun's deeper one; we record the difference as z. A satellite's clock rate carries 1−z at
+  Sun's deeper one; we record the difference as z. A satellite's clock rate carries e<sup>−z</sup> at
   its altitude; with its speed term that is the GPS correction, already applied every day.</p>
   <figure>
     <svg id="svg-well" viewBox="0 0 600 230" role="img" aria-label="Two light sources at different lattice depths emit the same line; the deeper one is read redshifted.">
@@ -167,12 +167,12 @@ z_spectral = z_emit − z_obs   <span style="color:var(--dim)">redshift</span></
 <section id="s3"><div class="reveal">
   <h3>Act III — one law</h3>
   <h2>v = c√z, from the atom to 292 AU</h2>
-  <p>Displacement pressure provides the centripetal force: v²/r = c²ϟ/r². Solve it and the
+  <p>Displacement pressure provides the centripetal force: v²/r = c² Om/r². Solve it and the
   bound-motion law is just the square root of the depth:</p>
-  <div class="eq"><span class="h">v(r) = c√(ϟ/r) = c√z</span></div>
+  <div class="eq"><span class="h">v(r) = c√(Om/r) = c√z</span></div>
   <p>One relation, validated forward — no fitting — across fifteen orders of magnitude:</p>
   <table>
-    <tr><th>system</th><th>radius</th><th>v = c√(ϟ/r)</th><th>reference</th></tr>
+    <tr><th>system</th><th>radius</th><th>v = c√(Om/r)</th><th>reference</th></tr>
     <tr><td>heliocentric orbit</td><td class="mono">292 AU</td><td class="mono" id="r-292"></td><td>—</td></tr>
     <tr><td>Earth orbit</td><td class="mono">1 AU</td><td class="mono" id="r-earth"></td><td>29.78 km/s</td></tr>
     <tr><td>hydrogen ground state</td><td class="mono">a₀</td><td class="mono">v = αc</td><td id="r-kh"></td></tr>
@@ -187,7 +187,7 @@ z_spectral = z_emit − z_obs   <span style="color:var(--dim)">redshift</span></
     <div class="sub">Pick any radius around the Sun; read the depth and the orbital speed. The hydrogen rung is the same law at atomic scale.</div>
     <label class="ctl">heliocentric radius <span id="o-r" class="pill"></span></label>
     <input id="r-slider" type="range" min="-1" max="4.5" step="0.01" value="0">
-    <div class="readout"><span>z = ϟ/r = <b id="o-z" style="color:var(--b)"></b></span>
+    <div class="readout"><span>z = Om/r = <b id="o-z" style="color:var(--b)"></b></span>
       <span>v = c√z = <b id="o-v" style="color:var(--a)"></b></span></div>
     <div class="readout" style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px">
       <span>local clock dτ/dt = <b id="o-clock" style="color:var(--pass)"></b></span>
@@ -199,7 +199,7 @@ z_spectral = z_emit − z_obs   <span style="color:var(--dim)">redshift</span></
 <section id="s4"><div class="reveal">
   <h3>Act IV — the countdown</h3>
   <h2>k is a clock; 137 is how far hydrogen is from the edge</h2>
-  <p>From the movement budget v_circ²+v²=c², the clock rate is dτ/dt = √(1−1/k²). As k falls
+  <p>From the movement budget v_circ²+v²=c², the clock slowing from motion alone is √(1−1/k²). As k falls
   toward 1 (v→c) the clock halts and bound matter dissolves at the c-boundary. The hydrogen
   ground state sits exactly <span class="mono">1/α = 137</span> steps from that edge. So
   α = v/c = 1/k is at once a speed ratio, a clock rate, and a position in a countdown.</p>
@@ -220,7 +220,7 @@ z_spectral = z_emit − z_obs   <span style="color:var(--dim)">redshift</span></
   <p>If c tracks the local closure, then <span class="mono">299,792,458 m/s</span> is just
   Earth's value. We sit in the Milky Way's own depth floor, z_gal ≈ 3.5×10⁻⁷, so the
   absolute relay ceiling is higher:</p>
-  <div class="eq">c_∞ = c/(1−z_gal) = <span class="n" id="cinf"></span> &nbsp;≈&nbsp; c + <span class="n" id="cdiff"></span></div>
+  <div class="eq">c_∞ = c·e<sup>z_gal</sup> = <span class="n" id="cinf"></span> &nbsp;≈&nbsp; c + <span class="n" id="cdiff"></span></div>
   <p>That ~105 m/s isotropic deficit, present even in empty interstellar space, is a prediction
   with no counterpart in metric gravity — and one of the three falsifiers below.</p>
 </div></section>
@@ -231,7 +231,7 @@ z_spectral = z_emit − z_obs   <span style="color:var(--dim)">redshift</span></
   <h2>Three things curved spacetime does not predict</h2>
   <div class="grid2">
     <div class="card"><span class="tag">P1 · feasible now</span><strong>Orbital emitter gradient</strong>
-      <p style="margin:.4em 0 0">A calibrated emitter on a solar descent shows Δλ/λ = ϟ_⊙(1/r−1/r_obs):
+      <p style="margin:.4em 0 0">A calibrated emitter on a solar descent shows Δλ/λ = Om_⊙(1/r−1/r_obs):
       <b class="ok">+2.05×10⁻⁷ at 0.046 AU</b>. GPS-anchored; 5–6 orders above comb precision.</p></div>
     <div class="card"><span class="tag">P2 · deep space</span><strong>Galactic relay floor</strong>
       <p style="margin:.4em 0 0">A constant, isotropic <b class="ok">~105 m/s</b> deficit below c_∞ in field-free
@@ -256,9 +256,9 @@ z_spectral = z_emit − z_obs   <span style="color:var(--dim)">redshift</span></
   <h2>What is proven, and what is on loan</h2>
   <div class="grid2">
     <div class="card"><span class="tag ok">proven</span>
-      <p style="margin:0">Redshift equals depth, matched to the measured solar value at 0.03%. The one centripetal law v=c√z, forward-validated atom→292 AU. k_H=137, koppa=r_e from that law. ℓ_P=√(ϟ·ƛ) reproduces the Planck length, mass-independent.</p></div>
+      <p style="margin:0">Redshift equals depth, matched to the measured solar value at 0.03%. The one centripetal law v=c√z, forward-validated atom→292 AU. k_H=137, Om=r_e from that law. ℓ_P=√(Om·ƛ) reproduces the Planck length, mass-independent.</p></div>
     <div class="card"><span class="tag warn">on loan / future work</span>
-      <p style="margin:0">ϟ ≡ GM/c², so the first-order redshift shares its algebraic form with the standard result — the novelty is the interpretation + the 2nd-order predictions, not new 1st-order numbers. The absolute ℓ_P,∞ needs one scale-seed. The galactic floor carries the MW-mass ±20%. The proton/electron internal radii are measured, not yet derived.</p></div>
+      <p style="margin:0">Om ≡ GM/c², so the first-order redshift shares its algebraic form with the standard result — the novelty is the interpretation + the 2nd-order predictions, not new 1st-order numbers. The absolute ℓ_P,∞ needs one scale-seed. The galactic floor carries the MW-mass ±20%. The proton/electron internal radii are measured, not yet derived.</p></div>
   </div>
   <div class="callout"><strong>The claim, precisely.</strong> This does not supersede general
   relativity. It is an empirically equivalent first-order reading — the redshift as a medium
@@ -323,7 +323,7 @@ const fmt=(x,d=4)=>x.toExponential(d);
     or.textContent=rAU.toExponential(2)+' AU';
     oz.textContent=fmt(z,3);
     ov.textContent=(v>=1000?(v/1e3).toFixed(2)+' km/s':v.toFixed(1)+' m/s');
-    ock.textContent=(1-z).toFixed(9);
+    ock.textContent=Math.exp(-z).toFixed(9);
     ok.textContent=(C.c/v).toExponential(3);
   }
   sl.addEventListener('input',up);up();
@@ -331,7 +331,7 @@ const fmt=(x,d=4)=>x.toExponential(d);
 
 /* c_inf */
 (()=>{
-  const cinf=C.c/(1-z_gal);
+  const cinf=C.c*Math.exp(z_gal);
   document.getElementById('cinf').textContent=cinf.toFixed(1)+' m/s';
   document.getElementById('cdiff').textContent=(cinf-C.c).toFixed(1)+' m/s';
 })();

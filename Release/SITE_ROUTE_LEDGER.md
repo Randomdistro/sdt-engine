@@ -378,3 +378,20 @@ Same day: section 5.6 added on the Operator's direction that frame dragging is
 shell dragging. The shell is derived as a partial drag, u = 4 sum(z v), and gives
 39.1 mas/yr against 37.2 +/- 7.2. A shell locked to the ground is excluded by the
 1925 Michelson-Gale loop.
+
+## 2026-12-28 one depth rule and one naming across engine and site
+
+Approved by the Operator. Koppa is now c/v at a body's surface, a pure number.
+The length v^2 r/c^2 is called Om, with Om = R/koppa^2 and surface depth
+z = 1/koppa^2. `laws.hpp` and its five copies use e^-z for clock and ruler and
+c e^-2z for far light speed. The old `koppa_*` names remain as aliases, and
+struct fields in `dynamics.hpp` and `galactic.hpp` keep their names with a note.
+Benchmark B39 moves from 636.312 to 636.311 m/s. The 58 ms echo prediction is
+withdrawn from `koppa-ladder.html` and `paper-experiments.html`, because c e^-2z
+has no wall. Paper 06 gains Table 2, koppa and Om for the Sun and eight planets.
+
+APS05, APS12, APS12a and APS13 were tested and left alone. Their sqrt(1 - v^2/c^2)
+is a motion budget, not depth: 1 - e^-z gives 27.20 eV for hydrogen against 13.60
+measured. The Textbook chapters still teach 1 - z. Checks in ch03 (Showcase),
+ch13, ch45 and ch57 (both copies where present) fail against the new rule, as does
+one GOM25 audit check that expects zero light speed at z = 1.

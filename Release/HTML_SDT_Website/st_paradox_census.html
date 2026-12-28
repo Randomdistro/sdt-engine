@@ -962,13 +962,13 @@ body{background:var(--cream);overflow-x:hidden}
       <p class="fade" data-fade>None fell out. There was never one there to remove.</p>
 
       <div class="oneline fade" data-fade>
-        <h5>One formula, across the whole range · v²r = c²ϟ</h5>
+        <h5>One formula, across the whole range · v²r = c² Om</h5>
         <table>
           <tr><td>proton boundary</td><td>the seat the electron rides</td><td>1.83 c</td></tr>
           <tr><td>hydrogen ground state</td><td>v = αc — the 137th gear</td><td>k = 1/α = 137.036</td></tr>
           <tr><td>Earth's surface</td><td>g = v²/R, no G written</td><td>9.81 m/s²</td></tr>
           <tr><td>Sun ↔ Jupiter</td><td>one two-body ledger</td><td>0.4 %</td></tr>
-          <tr><td>Sgr A*</td><td>same length, same law</td><td>ϟ = R/k²</td></tr>
+          <tr><td>Sgr A*</td><td>same length, same law</td><td>Om = R/k²</td></tr>
         </table>
         <p class="note" style="margin-top:.5rem">Twenty-plus orders of magnitude, one relation, no mass term
           anywhere in the chain. No rival framework on this page owns that column — each of them writes a
@@ -1074,12 +1074,10 @@ body{background:var(--cream);overflow-x:hidden}
       <div class="debt">
         <div class="tagline">Debt · narrowing</div>
         <h5>Black holes</h5>
-        <p>The horizon sits at r_s = 2ϟ, and the velocity law puts it there: the orbit at that radius runs
-          c/√2 — 0.707 of light — so escape costs exactly c, and nothing inside comes out. Behind it
-          there is no singularity — nothing in this
-          framework runs to infinity anywhere. Owed from that structure: the EHT shadow, the ISCO, and the
-          LIGO ringdown. The interior profile is a second-order question with a neutron-star measurement
-          waiting on it.</p>
+        <p>There is no horizon. Light speed in far units falls as e<sup>−2z</sup>, which is never zero at any
+          finite depth, so nothing is sealed in, and nothing in this framework runs to infinity. Two sizes now
+          follow from the law: the dark disc is 4.6% wider than general relativity's, and the innermost stable
+          orbit sits at 5.236 Om. Owed from that structure: the LIGO ringdown and the interior profile.</p>
       </div>
     </div>
 
@@ -2651,7 +2649,7 @@ function (g, w, h, t, S) {
     lab(x, w - 14, h - 14, 'drag the small body', FAINT, 'right');
   });
 },
-/* 2 · one ledger, twenty orders — ϟ = v²r/c², computed live */
+/* 2 · one ledger, twenty orders — Om = v²r/c², computed live */
 function (g, w, h, t, S) {
   var C = COL.sdt, c = choreo(t);
   var OBJ = [
@@ -2692,8 +2690,8 @@ function (g, w, h, t, S) {
     x.fillText('v = ' + (o[1] / 1e3).toFixed(o[1] > 1e6 ? 0 : 2) + ' km/s    r = ' + fmt(o[2]), 16, h - 56);
     x.fillStyle = C;
     mono(x, 15);
-    x.fillText('ϟ = v²r/c² = ' + fmt(kop), 16, h - 32);
-    lab(x, 16, h - 14, sel < 2 ? 'proton and atom land on the SAME length — the electron wake, r_e' : 'no G written · no mass weighed · v and r are measured, ϟ follows', SOFT);
+    x.fillText('Om = v²r/c² = ' + fmt(kop), 16, h - 32);
+    lab(x, 16, h - 14, sel < 2 ? 'proton and atom land on the SAME length — the electron wake, r_e' : 'no G written · no mass weighed · v and r are measured, Om follows', SOFT);
     lab(x, w - 14, 22, 'drag — walk the ladder', FAINT, 'right');
   });
 },
@@ -2762,7 +2760,7 @@ var CAPS = {
        'Two measurements of one number. Drag to improve the data — the error bars shrink and the gap refuses to close.',
        'Forty years underground, sensitivity a million times better. Drag through the decades. Events: zero.'],
   sdt: ['The whole mechanism: convergent throughput, occlusion, shadow, push. One law, three domains. Drag the small body.',
-        'One ledger, twenty orders of magnitude. Drag along it: ϟ = v²r/c² lands on every rung, and no mass is ever weighed.',
+        'One ledger, twenty orders of magnitude. Drag along it: Om = v²r/c² lands on every rung, and no mass is ever weighed.',
         'Law V: one speed, spent two ways. Drag the split — time dilation falls out as arithmetic, not postulate.']
 };
 </script>

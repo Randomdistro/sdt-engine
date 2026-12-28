@@ -1,5 +1,9 @@
 #pragma once
 
+// Naming: fields called koppa_* here hold the Om length (v^2 r / c^2, metres).
+// Koppa itself is the pure number c / v at a body's surface. The field names are
+// kept so that existing solvers and saved cases still build.
+
 #include <sdt/laws.hpp>
 
 #include <cmath>

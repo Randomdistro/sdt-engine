@@ -193,7 +193,7 @@
     <div class="chapter__inner chapter__inner--wide reveal">
       <div class="chapter__num">Act III — Gravity &amp; orbits</div>
       <h2 class="chapter__title">Newton, Einstein, and a pulsar — with no G and no M</h2>
-      <p class="chapter__lead">SDT replaces GM with the koppa length <em>ϟ = v²R/c²</em>. These rows
+      <p class="chapter__lead">SDT replaces GM with the Om length <em>Om = v²R/c²</em>. These rows
       recover orbital velocity, Mercury's precession, light deflection and the Hulse–Taylor decay
       from <em>v</em> and <em>R</em> alone.</p>
       <div id="benches-gravity"></div>
@@ -242,7 +242,7 @@
       <h2 class="chapter__title">Where the CQ investigations became benchmarks</h2>
       <p class="chapter__lead">The newest rows are earned results folded back from the CQ
       investigations: the trefoil's topology, c reconstructed from orbital geometry, the
-      depth-closure keystone <em>z=ϟ/r</em>, and a gravitational-wave chirp read as a length.</p>
+      depth-closure keystone <em>z=Om/r</em>, and a gravitational-wave chirp read as a length.</p>
       <div id="benches-capstone"></div>
     </div>
   </section>
@@ -375,7 +375,7 @@ const BENCH = [
   applied:'Underwrites <b>law_I::u_CMB</b> and the CMB-pressure chain (P_conv) used by gravity and cosmology.'}},
 {id:'B08',dom:'Gravity',cert:'DERIVED',title:'Orbital mechanics without G or M',
  facets:{
-  was:'Earth’s orbital velocity and the solar <b>GM</b>, from the koppa law.',
+  was:'Earth’s orbital velocity and the solar <b>GM</b>, from the Om law.',
   for:'To show gravity needs only <b>v</b> and <b>R</b>: <b>v(r)=(c/k)√(R/r)</b>.',
   showed:'29 789 m/s (0.02%) and GM_Sun to <b>0.04%</b> — with GM appearing only as an output.',
   learned:'<b>GM ≡ c²R/k²</b> is a derived convenience, not a fundamental product.',
@@ -428,7 +428,7 @@ const BENCH = [
   showed:'All four within <b>4.2%</b> (against a 12% bar; under the registered 1% bar three of the four fail).',
   learned:'The ratio 2.5 has no derivation on record, so the rows are CALIBRATED and not earned. The onset radius is geometric; GD05/M4 computes the SPARC comparison at RMS 23.8%, a coarse whole-sample result rather than a precision rotation-curve fit.',
   meant:'The registered comparison tests convergence geometry without importing dark matter; its residual remains explicit.',
-  applied:'The full mechanism lives in <b>galactic.hpp</b> (interior/exterior koppa, bar streak, CMB self-lensing).'}},
+  applied:'The full mechanism lives in <b>galactic.hpp</b> (interior/exterior Om, bar streak, CMB self-lensing).'}},
 {id:'B15',dom:'Cosmology',cert:'COMPUTED',title:'BAO standing-equilibrium ruler',
  facets:{
   was:'The ~147 Mpc large-scale correlation ruler.',
@@ -530,24 +530,24 @@ const BENCH = [
   was:'The Sun’s speed ratio k from Mercury’s precession, and c reconstructed from it.',
   for:'The headline closure: derive the speed of light as an <em>output</em>, with no c or GM fed in.',
   showed:'k_Sun=686.4 (0.02%) and <b>c=2.99795×10⁸ m/s</b> — within <b>0.001%</b>.',
-  learned:'Precession encodes the koppa geometry; running it backward yields c from pure orbital observables.',
+  learned:'Precession encodes the Om geometry; running it backward yields c from pure orbital observables.',
   meant:'The speed of light is not assumed — it is recoverable from a planet’s slow turn.',
   applied:'<b>bridge::c_from_closure</b> — a self-consistency keystone of the k-hierarchy.'}},
 {id:'B28',dom:'Gravity',cert:'MIXED',title:'The depth-closure theorem (GOM01 · GOM05)',
  facets:{
   was:'The solar gravitational redshift as displacement depth, and the one bound-motion law.',
-  for:'To test the keystone <b>z=ϟ/r</b>: redshift, clock rate and light speed are one quantity.',
-  showed:'Solar redshift ≡ depth z_Sun to <b>0.03%</b>; Earth v=c√(ϟ/r) to 0.02%.',
+  for:'To test the keystone <b>z=Om/r</b>: redshift, clock rate and light speed are one quantity.',
+  showed:'Solar redshift ≡ depth z_Sun to <b>0.03%</b>; Earth v=c√(Om/r) to 0.02%.',
   learned:'Gravitational redshift is depth at emission, not slowing in a well — one law spans ~15 orders.',
   meant:'Depth = closure deficit = light-speed deficit: a single field behind redshift, Shapiro delay and orbits.',
   applied:'<b>depth_closure</b> — the capstone namespace unifying GOM01/16/24/26/42/43.'}},
 {id:'B29',dom:'Gravity',cert:'COMPUTED',title:'Gravitational-wave chirp as a length (GOM06)',
  facets:{
   was:'The GW150914 inspiral frequency at the innermost stable orbit.',
-  for:'To read a chirp as a koppa length, with no G or M in the dynamics.',
+  for:'To read a chirp as an Om length, with no G or M in the dynamics.',
   showed:'<b>f_isco = 67.6 Hz</b> vs ~68 — within <b>0.54%</b> (a ±15% gate).',
-  learned:'The combined c-boundary ϟ_tot ≈ 96 km sets the frequency: <b>f=c/(π·6^{3/2}·ϟ_tot)</b>.',
-  meant:'LIGO is a koppa-meter; the chirp is geometry, not a mass measurement.',
+  learned:'The combined c-boundary Om_tot ≈ 96 km sets the frequency: <b>f=c/(π·6^{3/2}·Om_tot)</b>.',
+  meant:'LIGO is an Om-meter; the chirp is geometry, not a mass measurement.',
   applied:'<b>bridge::f_GW_isco</b> — the GOM06 gravitational-wave investigation, benchmarked.'}},
 ];
 
@@ -607,7 +607,7 @@ const CHECKS = {
  B25:[['He total electron binding [eV]',79.9682,79.005,1.2191,2.0]],
  B26:[['(2,3) budget vT²+vP²=c²',1,1,0.0000,0.001],['v_phase [c]',1.83006,1.83,0.0031,0.5],['m_p/m_e = 6π⁵',1836.12,1836.15,0.0019,0.01]],
  B27:[['k_Sun from precession',686.404,686.3,0.0151,0.5],['c from closure [m/s]',2.99795e8,2.99792e8,0.0009,0.01]],
- B28:[['Solar redshift = depth',2.12311e-6,2.1225e-6,0.0286,0.1],['Earth v=c√(ϟ/r) [m/s]',29788.9,29783,0.0199,0.08]],
+ B28:[['Solar redshift = depth',2.12311e-6,2.1225e-6,0.0286,0.1],['Earth v=c√(Om/r) [m/s]',29788.9,29783,0.0199,0.08]],
  B29:[['GW150914 f_isco [Hz]',67.6352,68,0.5365,5.0]],
 };
 

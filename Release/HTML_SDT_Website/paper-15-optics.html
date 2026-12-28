@@ -34,13 +34,13 @@
 <body>
 <main data-paper-id="paper-15-optics" data-domain="optical propagation programme" data-status="SPECIFICATION" data-theory-steps="L1 L7 L11 L15 L20">
 <p class="series">Spatial Displacement Theory · Paper 15 · Scientific working paper · revised August 2026</p>
-<h1>Emission Optics: The Closure Index n = 1/(1−z), Refraction–Lensing Unification, and the Solar Fold Falsifier</h1>
+<h1>Emission Optics: The Closure Index n = e²ᶻ, Refraction–Lensing Unification, and the Solar Fold Falsifier</h1>
 <p class="byline">James Christopher Tyndall</p>
 <p class="affil">Melbourne, Australia · July 2026 · Domain 15 — Optics &amp; Photonics</p>
 <ul class="paper-status"><li>SPECIFICATION</li><li>optical propagation programme</li><li>Dependencies: L1 · L7 · L11 · L15 · L20</li></ul>
 
 <div class="abstract">
-<p><strong>Abstract.</strong> Light is an emission — a propagating relay phase-impulse handed spation to spation at one tick — not a point quantum with intrinsic mass. Its local speed is fixed entirely by local closure, c<sub>local</sub> = c(1−z) with z = ϟ/r, so the refractive index is the closure ratio n = 1/(1−z) and one formula governs glass, water, and the mass-graded vacuum at the solar limb: optical refraction and gravitational lensing are one calculation, with the 1.750″ limb deflection as the vacuum case. Rays follow least-relay-time paths down the closure gradient; dispersion originates in the ℓ<sub>P</sub> granularity of the substrate, giving the frequency-dependent γ-ray group-velocity test (E100). Threshold ejection and wavelength-shift scattering are specified as emission↔vortex exchange with no photon-particle (E55/E56); polarisation is transverse wake orientation with its cos² transmission law as target. The domain's capstone is a dated, falsifiable claim: multi-wavelength solar imagery samples one dispersive surface, and a false-colour wavelength scan of the limb must show the disk grow, partially vanish in a caustic fold at the 4400–5000 K temperature-minimum band, and reappear. The standard many-layer reading predicts no such fold. Programme status is SPEC with the capstone protocol concrete.</p>
+<p><strong>Abstract.</strong> Light is an emission — a propagating relay phase-impulse handed spation to spation at one tick — not a point quantum with intrinsic mass. Its speed, reckoned in far units, is fixed entirely by local closure, c<sub>far</sub> = c·e<sup>−2z</sup> with z = Om/r, so the refractive index is n = e<sup>2z</sup> and one formula governs glass, water, and the mass-graded vacuum at the solar limb: optical refraction and gravitational lensing are one calculation, with the 1.750″ limb deflection as the vacuum case. Rays follow least-relay-time paths down the closure gradient; dispersion originates in the ℓ<sub>P</sub> granularity of the substrate, giving the frequency-dependent γ-ray group-velocity test (E100). Threshold ejection and wavelength-shift scattering are specified as emission↔vortex exchange with no photon-particle (E55/E56); polarisation is transverse wake orientation with its cos² transmission law as target. The domain's capstone is a dated, falsifiable claim: multi-wavelength solar imagery samples one dispersive surface, and a false-colour wavelength scan of the limb must show the disk grow, partially vanish in a caustic fold at the 4400–5000 K temperature-minimum band, and reappear. The standard many-layer reading predicts no such fold. Programme status is SPEC with the capstone protocol concrete.</p>
 </div>
 <p><strong>Keywords:</strong> emission · closure index · least relay time · lattice dispersion · exchange thresholds · caustic fold falsifier</p>
 
@@ -49,7 +49,7 @@
 <section id="definitions"><h2>Definitions and dependency surface</h2><dl class="definition-ledger"><dt><dfn id="term-domain">Domain</dfn></dt><dd>optical propagation programme.</dd><dt><dfn id="term-authority">Authority</dfn></dt><dd>Engine/include/sdt/laws.hpp; engine symbols and direct assessments outrank narrative summaries.</dd><dt><dfn id="term-status">Document status</dfn></dt><dd>SPECIFICATION; this label limits what the paper claims.</dd></dl></section>
 <section id="derivation"><h2>Derivation protocol</h2><p>Each displayed relation identifies its source. Identities carry no empirical weight; measurements remain inputs; calibrations name their anchor; and computations inherit every upstream dependency.</p>
 <h2>1. The closure index</h2>
-<div class="eq" id="eq-1" data-status="SPECIFICATION" data-source="Engine/include/sdt/laws.hpp"><span>c<sub>local</sub> = c(1−z),&nbsp;&nbsp;z = ϟ/r&nbsp;&nbsp;⟹&nbsp;&nbsp;n = c/c<sub>local</sub> = 1/(1−z)</span><span class="no">(1)</span></div>
+<div class="eq" id="eq-1" data-status="SPECIFICATION" data-source="Engine/include/sdt/laws.hpp"><span>c<sub>far</sub> = c·e<sup>−2z</sup>,&nbsp;&nbsp;z = Om/r&nbsp;&nbsp;⟹&nbsp;&nbsp;n = c/c<sub>far</sub> = e<sup>2z</sup></span><span class="no">(1)</span></div>
 <p>One index formula for condensed media (z from the medium's displacement content) and for the graded vacuum near a mass (z from the depth field of Paper 06). The interface law, total internal reflection, and thin-lens behaviour follow from least-relay-time paths; the solar-limb case returns the 1.750″ deflection of Paper 06 as ordinary gradient-index optics. Refraction and lensing are not analogous — they are the same computation.</p>
 
 <h2>2. Dispersion from granularity; the extreme-energy test</h2>
@@ -72,7 +72,7 @@
 <section id="certification"><h2>6. Certification</h2>
 <table>
 <tr><th>Item</th><th>Target / value</th><th>Status</th></tr>
-<tr data-claim="claim-1" data-status="DERIVED" data-source="Engine/include/sdt/laws.hpp"><td>Closure index n = 1/(1−z)</td><td>eq. (1); limb 1.750″ as vacuum case</td><td>ROOT relation (GOM05-derived); optical suite SPEC</td></tr>
+<tr data-claim="claim-1" data-status="DERIVED" data-source="Engine/include/sdt/laws.hpp"><td>Closure index n = e<sup>2z</sup></td><td>eq. (1); limb 1.750″ as vacuum case</td><td>ROOT relation (GOM05-derived); optical suite SPEC</td></tr>
 <tr data-claim="claim-2" data-status="SPECIFICATION" data-source="Engine/include/sdt/laws.hpp"><td>Granular dispersion</td><td>γ-ray arrival spread</td><td>SPEC — two-sided rejection criterion (E100)</td></tr>
 <tr data-claim="claim-3" data-status="SPECIFICATION" data-source="Engine/include/sdt/laws.hpp"><td>Exchange thresholds</td><td>eq. (3)</td><td>SPEC — targets E55/E56, no photon-particle</td></tr>
 <tr data-claim="claim-4" data-status="SPECIFICATION" data-source="Engine/include/sdt/laws.hpp"><td>Polarisation as wake orientation</td><td>cos² law; activity; birefringence sign</td><td>SPEC — pre-registered</td></tr>

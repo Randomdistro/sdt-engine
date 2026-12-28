@@ -7,17 +7,17 @@
 #include <quadmath.h>
 
 using Q = __float128;
-using Profile = std::function<Q(Q)>;      // function of u = koppa/r
+using Profile = std::function<Q(Q)>;      // function of u = Om/r
 
 constexpr double pi = 3.14159265358979323846;
 constexpr double c = 299792458.0;                     // SI
-constexpr double koppa_sun = 1.32712440041279419e20 / (c * c); // DE440 a^3 n^2 product
+constexpr double Om_sun = 1.32712440041279419e20 / (c * c); // DE440 a^3 n^2 product
 constexpr double R_sun = 6.957e8;                     // IAU 2015 nominal
 constexpr double au = 1.495978707e11;                 // IAU 2012
 constexpr double arcsec = pi / 648000.0;
 
-// Apsidal advance per orbit over 6 pi koppa/(a(1-e^2)), for clock^2 = A, ruler^2 = B.
-// Units koppa = c = 1; the apsides fix both constants of the motion.
+// Apsidal advance per orbit over 6 pi Om/(a(1-e^2)), for clock^2 = A, ruler^2 = B.
+// Units Om = c = 1; the apsides fix both constants of the motion.
 Q advance_ratio(const Profile& A, const Profile& B, Q a, Q e) {
     const Q u1 = 1 / (a * (1 + e)), u2 = 1 / (a * (1 - e)), p = M_PIq;
     const Q a1 = B(u1) / A(u1), b1 = B(u1), a2 = B(u2) / A(u2), b2 = B(u2);
@@ -51,30 +51,30 @@ int main() {
     const Profile Al = [](Q u) { return (1 - u) * (1 - u); }, Bl = [](Q u) { return 1 / ((1 - u) * (1 - u)); };
     const Profile As = [](Q u) { const Q q = (1 - u / 2) / (1 + u / 2); return q * q; };
     const Profile Bs = [](Q u) { const Q q = 1 + u / 2; return q * q * q * q; };
-    std::printf("koppa_sun = %.3f m\n", koppa_sun);
+    std::printf("Om_sun = %.3f m\n", Om_sun);
 
-    // JPL approximate elements 1800-2050: a [au], mean-longitude rate [deg/cy], own/solar koppa share (DE440 inverse ratios)
+    // JPL approximate elements 1800-2050: a [au], mean-longitude rate [deg/cy], own/solar Om share (DE440 inverse ratios)
     struct P { const char* n; double a, L, inv; } ps[] = {
         {"Mercury", 0.38709927, 149472.67411175, 6023682}, {"Venus", 0.72333566, 58517.81538729, 408523.72},
         {"Earth-Moon", 1.00000261, 35999.37244981, 328900.56}, {"Mars", 1.52371034, 19140.30268499, 3098703.6},
         {"Jupiter", 5.20288700, 3034.74612775, 1047.3486}, {"Saturn", 9.53667594, 1222.49362201, 3497.9018}};
-    std::puts("\nplanet: koppa_pair = a^3 n^2/c^2, minus own share, vs solar");
+    std::puts("\nplanet: Om_pair = a^3 n^2/c^2, minus own share, vs solar");
     for (auto& p : ps) {
         const double n = p.L * pi / 180 / (36525 * 86400.0), k = std::pow(p.a * au, 3) * n * n / (c * c);
         const double s = k / (1 + 1 / p.inv);
-        std::printf("%-11s v=%.3f km/s  pair %.3f  solar %.3f m  %+.4f%%\n", p.n, n * p.a * au / 1e3, k, s, 100 * (s / koppa_sun - 1));
+        std::printf("%-11s v=%.3f km/s  pair %.3f  solar %.3f m  %+.4f%%\n", p.n, n * p.a * au / 1e3, k, s, 100 * (s / Om_sun - 1));
     }
 
     const double am = 0.38709927 * au, em = 0.20563593, orbits = 149472.67411175 / 360;
-    const double per = 6 * pi * koppa_sun / (am * (1 - em * em)), cy = per * orbits / arcsec;
-    const Q x = am / koppa_sun;
+    const double per = 6 * pi * Om_sun / (am * (1 - em * em)), cy = per * orbits / arcsec;
+    const Q x = am / Om_sun;
     std::printf("\nMercury closed form %.4f\"/cy\n", cy);
     std::printf("  instrument check, Schwarzschild ratio %.7f\n", (double)advance_ratio(As, Bs, x, em));
     std::printf("  exponential ratio %.7f -> %.4f\"\n", (double)advance_ratio(A, B, x, em), cy * (double)advance_ratio(A, B, x, em));
     std::printf("  linear ratio      %.7f -> %.4f\"\n", (double)advance_ratio(Al, Bl, x, em), cy * (double)advance_ratio(Al, Bl, x, em));
 
-    const double z = koppa_sun / R_sun;
-    std::printf("\nlimb depth %.6e  c z = %.2f m/s; to 1 au %.2f m/s\n", z, c * z, c * (z - koppa_sun / au));
+    const double z = Om_sun / R_sun;
+    std::printf("\nlimb depth %.6e  c z = %.2f m/s; to 1 au %.2f m/s\n", z, c * z, c * (z - Om_sun / au));
     std::printf("limb bending 4z = %.5f\"\n", 4 * z / arcsec);
     const Q b = 1e4;
     const Profile ne = [](Q u) { return expq(2 * u); };
@@ -82,11 +82,11 @@ int main() {
     const double ce = (double)((bending(ne, b) - 4 / b) * b * b), cs = (double)((bending(ns, b) - 4 / b) * b * b);
     std::printf("second-order coefficients: exponential %.4f (4pi=%.4f), Schwarzschild %.4f (15pi/4=%.4f); limb gap %.3f uas\n",
                 ce, 4 * pi, cs, 15 * pi / 4, (ce - cs) * z * z / arcsec * 1e6);
-    std::printf("Earth-Mars grazing round trip %.2f us\n", 2e6 * 2 * koppa_sun / c * std::log(4 * au * 1.52371034 * au / (R_sun * R_sun)));
+    std::printf("Earth-Mars grazing round trip %.2f us\n", 2e6 * 2 * Om_sun / c * std::log(4 * au * 1.52371034 * au / (R_sun * R_sun)));
 
     // Gravity Probe B: 642 km polar orbit
     const double kE = 3.986004418e14 / (c * c), r = 7.0274e6;
-    std::printf("GP-B geodetic %.1f mas/yr (koppa_earth %.4f mm)\n",
+    std::printf("GP-B geodetic %.1f mas/yr (Om_earth %.4f mm)\n",
                 1.5 * std::pow(kE / r, 1.5) * c / r * 365.25 * 86400 / arcsec * 1e3, kE * 1e3);
 
     // Dragged shell: u = 4 sum z_i v_i; q from NASA Earth fact sheet
@@ -102,14 +102,14 @@ int main() {
                 2 * q0 * kE * RE * RE * W / std::pow(12.270e6, 3) * yr / mas,
                 2 * q0 * kE * RE * RE * W / std::pow(12.163e6, 3) * yr / mas);
 
-    // Strong field, units koppa=c=1
+    // Strong field, units Om=c=1
     const double ri = 3 + std::sqrt(5.0), w = std::exp(-2 / ri) / (ri * std::sqrt(ri - 1)), sch = std::pow(6, -1.5);
-    std::printf("\ninnermost orbit r=%.4f  koppa*Omega/c=%.6f  vs GR %.6f (%.2f%%)\n", ri, w, sch, 100 * (w / sch - 1));
+    std::printf("\ninnermost orbit r=%.4f  Om*Omega/c=%.6f  vs GR %.6f (%.2f%%)\n", ri, w, sch, 100 * (w / sch - 1));
     std::printf("critical impact 2e=%.4f vs 3sqrt3=%.4f (%+.2f%%)\n", 2 * M_E, 3 * std::sqrt(3.0), 100 * (2 * M_E / (3 * std::sqrt(3.0)) - 1));
     for (double d : {0.10, 0.17, 0.25})
         std::printf("surface depth %.2f: 1+shift exp %.4f, GR (areal radius of same surface) %.4f\n", d, std::exp(d), 1 / std::sqrt(1 - 2 * d * std::exp(-d)));
-    std::printf("innermost-orbit wave frequency, 70.6 suns: koppa %.1f km, %.1f Hz (GR form %.1f Hz)\n",
-                70.6 * koppa_sun / 1e3, c * w / (pi * 70.6 * koppa_sun), c * sch / (pi * 70.6 * koppa_sun));
+    std::printf("innermost-orbit wave frequency, 70.6 suns: Om %.1f km, %.1f Hz (GR form %.1f Hz)\n",
+                70.6 * Om_sun / 1e3, c * w / (pi * 70.6 * Om_sun), c * sch / (pi * 70.6 * Om_sun));
 
     // B1913+16 (Weisberg & Huang 2016): timing-only chain
     const double Pb = 0.322997448918 * 86400, e = 0.6171340, wd = 4.226585, g = 4.307e-3;

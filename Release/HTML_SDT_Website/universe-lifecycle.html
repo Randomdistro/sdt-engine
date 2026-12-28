@@ -71,7 +71,7 @@
     <div class="chapter__num">01 · the delay</div>
     <h2 class="chapter__title">Shapiro measures a speed gradient, not extra path</h2>
     <p>Light past the Sun is late because it ran slower. There is no curved emptiness here to lengthen the road. The delay is the integral of the far-frame deficit:</p>
-    <p class="m">Δt = ∫ dl/c<sub>far</sub> − ∫ dl/c &nbsp;·&nbsp; c<sub>far</sub> = c (1 − z)² &nbsp;·&nbsp; z = ϟ/r</p>
+    <p class="m">Δt = ∫ dl/c<sub>far</sub> − ∫ dl/c &nbsp;·&nbsp; c<sub>far</sub> = c·e<sup>−2z</sup> &nbsp;·&nbsp; z = Om/r</p>
     <p>Half that law — hop closing, tick left alone — gives exactly half the delay. That form is falsified. Hop and tick both close, so the factor is two, derived, not inserted. The same z is the solar redshift to 0.03%.</p>
     <p>The Sun is baryons excluding Planck-length spheres, shell by shell. The reverse-map takes the photosphere as through-going speed <strong>zero</strong> and Earth orbit as the match to <strong>c</strong> — the rung we occupy. Weak-field arithmetic on that well is a crawl: c minus 1 273 m/s at the surface, c minus 6 m/s at 1 AU. The identities, taken to cosmological depth, are the rest of this page.</p>
     <p class="ev">Evidence · <a href="paper-06-gravitation.html">Paper 06</a> · <a href="depth_closure_scroller.html">depth-closure scroller</a> · <a href="st_gom_gravity.html">why a ball</a> · GOM22 in the engine header</p>
@@ -82,7 +82,7 @@
   <div class="chapter__inner">
     <div class="chapter__num">02 · one ladder</div>
     <h2 class="chapter__title">Temperature, pressure, and speed are the same identities</h2>
-    <p class="m">1+z = T/T<sub>0</sub> = (P/P<sub>0</sub>)<sup>1/4</sup> = 1/(1 − z<sub>depth</sub>)<br>N = T/T<sub>0</sub> = λ<sub>0</sub>/λ &nbsp;·&nbsp; c<sub>far</sub> = c/N² &nbsp;·&nbsp; P = N⁴ P<sub>0</sub></p>
+    <p class="m">1+z = T/T<sub>0</sub> = (P/P<sub>0</sub>)<sup>1/4</sup> = e<sup>z<sub>depth</sub></sup><br>N = T/T<sub>0</sub> = λ<sub>0</sub>/λ &nbsp;·&nbsp; c<sub>far</sub> = c/N² &nbsp;·&nbsp; P = N⁴ P<sub>0</sub></p>
     <p>Earth’s measured c is a rung, not the ceiling. The galaxy’s floor sits about 105 m/s above it. You always measure “c” locally because rods and ticks close together.</p>
     <p class="ev">Evidence · B07 Wien in <a href="benchmarks.html">benchmarks</a> · C4 in depth closure · <a href="theoretical-model.html">theoretical model §5</a></p>
   </div>
@@ -132,7 +132,7 @@
   <div class="chapter__inner">
     <div class="chapter__num">06 · heat death</div>
     <h2 class="chapter__title">Pressure gone, gravity off, matter expands</h2>
-    <p>Take the cold direction all the way. T → 0, P → 0. Gravity is occlusion of that pressure. The push shuts off. Koppa wells flatten. Displacement volumes are no longer held. Matter expands. Seated structure breaks. That is not space stretching. The cells are still Planck-length. What spreads is what was seated.</p>
+    <p>Take the cold direction all the way. T → 0, P → 0. Gravity is occlusion of that pressure. The push shuts off. Om wells flatten. Displacement volumes are no longer held. Matter expands. Seated structure breaks. That is not space stretching. The cells are still Planck-length. What spreads is what was seated.</p>
     <p class="slogan">Heat death is Law III at empty influx — not a story that movement ends.</p>
     <p class="ev">Evidence · Law III in <a href="laws_scroller.html">the six laws</a> · the ladder in §02 · cycle file Theory/07</p>
   </div>
@@ -169,11 +169,11 @@
   <article id="reg-technical" class="sdt-reg-panel sdt-reg-panel--tech" data-level="technical">
     <h2>For scientists and physicists</h2>
     <p>SoT: <code>Engine/include/sdt/laws.hpp</code>. Cycle arithmetic: <code>Theory/07_Cyclic_Reiteration.md</code>. Chain status: COMPUTED. Fire-time amplitude: PENDING. Do not relabel the chain as ontology.</p>
-    <p class="eq">Δt = ∫ dl/c<sub>far</sub> − ∫ dl/c<sub>∞</sub> &nbsp;·&nbsp; c<sub>far</sub> = c<sub>∞</sub>(1 − z)² &nbsp;·&nbsp; z = ϟ/r</p>
-    <p><code>c(1−z)</code> alone is falsified (exactly half Shapiro). Factor 2 is DERIVED (hop and tick both close). Same <code>z</code> is solar C1, <code>z = ϟ/R = 2.123×10⁻⁶</code>, 0.03%.</p>
-    <p class="eq">1+z = T/T<sub>CMB</sub> = (P/P<sub>now</sub>)<sup>1/4</sup> = 1/(1 − z<sub>depth</sub>)<br>N = T/T<sub>CMB</sub> = λ<sub>now</sub>/λ &nbsp;·&nbsp; P = N⁴ P<sub>now</sub> &nbsp;·&nbsp; c<sub>far</sub> = c/N²</p>
-    <p>Radiative wall: λ = 750 nm (solid red → IR). <code>N = λ_MW/λ = 1418</code>, <code>Δn = log₂ 1418 = 10.47</code>, <code>T_release = 3864 K</code>, <code>T_now = T_release/N = 2.7255 K</code> COMPUTED. Wien <code>b</code> DERIVED (B07). Matter followed the wall. FIRAS 975 nm / N = 1090 is a later rung, not the Clearing. Do not insert FIRAS <code>z = 1089</code> into <code>(1−z)²</code>; <code>z_depth</code> at the red–IR wall is <code>1417/1418 ≈ 0.9993</code>.</p>
-    <p>Reverse-map: photosphere as through-going speed 0, Earth orbit as match to local <code>c</code>. Weak-field SI: <code>c_far(R_☉) = c − 1273 m/s</code>, <code>c_far(1 AU) = c − 6 m/s</code> because <code>ϟ_☉ ≪ R_☉</code>. Cosmological N is the same identities at depth.</p>
+    <p class="eq">Δt = ∫ dl/c<sub>far</sub> − ∫ dl/c<sub>∞</sub> &nbsp;·&nbsp; c<sub>far</sub> = c<sub>∞</sub>e<sup>−2z</sup> &nbsp;·&nbsp; z = Om/r</p>
+    <p><code>c·e<sup>−z</sup></code> alone is falsified (exactly half Shapiro). Factor 2 is DERIVED (hop and tick both close). Same <code>z</code> is solar C1, <code>z = Om/R = 2.123×10⁻⁶</code>, 0.03%.</p>
+    <p class="eq">1+z = T/T<sub>CMB</sub> = (P/P<sub>now</sub>)<sup>1/4</sup> = e<sup>z<sub>depth</sub></sup><br>N = T/T<sub>CMB</sub> = λ<sub>now</sub>/λ &nbsp;·&nbsp; P = N⁴ P<sub>now</sub> &nbsp;·&nbsp; c<sub>far</sub> = c/N²</p>
+    <p>Radiative wall: λ = 750 nm (solid red → IR). <code>N = λ_MW/λ = 1418</code>, <code>Δn = log₂ 1418 = 10.47</code>, <code>T_release = 3864 K</code>, <code>T_now = T_release/N = 2.7255 K</code> COMPUTED. Wien <code>b</code> DERIVED (B07). Matter followed the wall. FIRAS 975 nm / N = 1090 is a later rung, not the Clearing. Do not insert FIRAS <code>z = 1089</code> into <code>e<sup>−2z</sup></code>; <code>z_depth</code> at the red–IR wall is <code>ln 1418 = 7.257</code>.</p>
+    <p>Reverse-map: photosphere as through-going speed 0, Earth orbit as match to local <code>c</code>. Weak-field SI: <code>c_far(R_☉) = c − 1273 m/s</code>, <code>c_far(1 AU) = c − 6 m/s</code> because <code>Om_☉ ≪ R_☉</code>. Cosmological N is the same identities at depth.</p>
     <p>Wall N = 1418 → λ = 750 nm (red→IR), <code>c_far = 149 m/s</code> — EM vibration needs more speed than that for solid colour. FIRAS 975 nm / 1090 and CR17b R=1 at 1571 nm are slower vibrations, this side. Shorter than 750 nm is too slow to run. Pair threshold: λ = 1.21 pm, N = 8.76×10⁸. Bath P = P<sub>eff</sub>: λ = 4.30 fm, N = 2.48×10¹¹, <code>c_far ≈ 4.9×10⁻¹⁵ m/s</code>.</p>
     <p>Heat death: N → 0 ⇒ P → 0 ⇒ Law III gravity off ⇒ gravitational seats empty (not metric expansion). Recharge climbs until <code>c_far → 0</code>. <code>c/√3</code> (FD05) is the fluid ceiling on the way down, not the recharge target. Locally measured <code>c</code> is never zero. <code>c_∞ ≈ c + 105 m/s</code> (galactic floor). <code>R_CMB</code> class X. FIRAS distortion &lt; 50 ppm is the CMB gate.</p>
   </article>

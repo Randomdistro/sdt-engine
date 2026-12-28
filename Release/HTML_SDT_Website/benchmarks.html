@@ -199,16 +199,16 @@
   B26  Point electron v(a0) [m/s]                SDT=2.18769e+06       EXP=2.18769e+06       ERR=  0.0000%  TOL=  0.00%  [CONSTRUCTION] PASS
   B26  Torus/electron tube volume ratio          SDT=1836.12           EXP=1836.12           ERR=  0.0000%  TOL=  0.00%  [CONSTRUCTION] PASS
 
-══ B27: c FROM GEOMETRY (koppa closure) ══
+══ B27: c FROM GEOMETRY (Om closure) ══
   B27  k_Sun from precession                     SDT=686.404           EXP=686.3             ERR=  0.0151%  TOL=  0.50%  [CONSTRUCTION] PASS
   B27  c from precession closure [m/s]           SDT=2.99795e+08       EXP=2.99792e+08       ERR=  0.0009%  TOL=  0.01%  [CONSTRUCTION] PASS
   B27  c closed form, R_Sun and v_surf cancelled [m/s]  SDT=2.99795e+08       EXP=2.99795e+08       ERR=  0.0001%  TOL=  0.00%  [CONSTRUCTION] PASS
 
 ══ B28: DEPTH-CLOSURE THEOREM ══
   B28  Solar redshift = depth z_Sun              SDT=2.12311e-06       EXP=2.1225e-06        ERR=  0.0286%  TOL=  0.10%  [COMPUTED] PASS
-  B28  Earth v = c sqrt(koppa/r) [m/s]           SDT=29788.9           EXP=29783             ERR=  0.0199%  TOL=  0.08%  [DERIVED] PASS
+  B28  Earth v = c sqrt(Om/r) [m/s]              SDT=29788.9           EXP=29783             ERR=  0.0199%  TOL=  0.08%  [DERIVED] PASS
 
-══ B29: GW CHIRP FROM KOPPA ══
+══ B29: GW CHIRP FROM OM ══
   B29  GW150914 f_isco [Hz]                      SDT=67.6352           EXP=68                ERR=  0.5365%  TOL=  5.00%  [COMPUTED] PASS
 
 ══ B30: DEUTERON BINDING ══
@@ -230,7 +230,7 @@
 ══ B35: ALPHA FROM THE SEAT ══
   B35  1/alpha from H ionisation                 SDT=137.073           EXP=137.036           ERR=  0.0267%  TOL=  0.20%  [COMPUTED] PASS
 
-══ B36: KOPPA INVARIANCE (JUPITER) ══
+══ B36: OM INVARIANCE (JUPITER) ══
   B36  Moon-to-moon 8/8 ratio (1=exact)          SDT=1.00033           EXP=1                 ERR=  0.0330%  TOL=  0.20%  [DERIVED] PASS
 
 ══ B37: RANK-4 LATTICE BAND (PREDICTION) ══
@@ -250,10 +250,10 @@
 
 ══ B39: RELAY-SPEED PROFILE (GOM22 canon repair) ══
   B39  Shapiro round-trip, grazing (Viking/Cassini)  SDT=247.244           EXP=247.24            ERR=  0.0016%  TOL=  0.50%  [DERIVED] PASS us
-  B39  Solar gravitational redshift              SDT=636.312           EXP=633               ERR=  0.5232%  TOL=  1.00%  [DERIVED] PASS m/s
-  B39  OPEN FORK (second-order): c(1-z)^2 [adopted, wall at r=koppa]
-       vs c(1-2z) [Schwarzschild form, horizon at r_s]. A 1.4 Msun
-       NS surface splits them by 8.6% — the named discriminator.
+  B39  Solar gravitational redshift              SDT=636.311           EXP=633               ERR=  0.5231%  TOL=  1.00%  [DERIVED] PASS m/s
+  B39  FORM: c_far = c*exp(-2z). No wall, no horizon, no echo train.
+       The linear form c(1-z)^2 is dropped: 50.14 arcsec/cy for Mercury against 42.98.
+       Strong-depth test: critical ray 4.6% wider than the Schwarzschild form.
 
 ══ CANONICAL FORMULA CONSTRUCTIONS ══
   I40  Proton-surface k from stated formula      SDT=0.546431          EXP=0.546431          ERR=  0.0000%  TOL=  0.00%  [CONSTRUCTION] PASS

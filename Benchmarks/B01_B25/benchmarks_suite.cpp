@@ -1251,7 +1251,7 @@ static void B26_trefoil_topology()
 
 static void B27_koppa_closure()
 {
-    std::puts("\n══ B27: c FROM GEOMETRY (koppa closure) ══");
+    std::puts("\n══ B27: c FROM GEOMETRY (Om closure) ══");
     using namespace sdt::laws;
 
     // Sun's speed ratio k = c/v from Mercury's precession. Same statement as the
@@ -1294,7 +1294,7 @@ static void B28_depth_closure()
            depth_closure::z_spectral_Sun, 2.1225e-6, 0.1, Certification::COMPUTED);
 
     // C2 one law v=c√(ϟ/r): Earth orbital velocity at 1 AU (spans ~15 orders)
-    report("B28", "Earth v = c sqrt(koppa/r) [m/s]", "Gravity",
+    report("B28", "Earth v = c sqrt(Om/r) [m/s]", "Gravity",
            depth_closure::v_bound(bridge::koppa_Sun, measured::AU), 29783.0, 0.08,
            Certification::DERIVED);
 }
@@ -1305,7 +1305,7 @@ static void B28_depth_closure()
 
 static void B29_gw_chirp()
 {
-    std::puts("\n══ B29: GW CHIRP FROM KOPPA ══");
+    std::puts("\n══ B29: GW CHIRP FROM OM ══");
     using namespace sdt::laws;
 
     // GW150914: combined c-boundary ϟ_tot ≈ 96 km (from the measured 65 M_sun
@@ -1447,7 +1447,7 @@ static void B35_alpha_extraction()
 
 static void B36_koppa_invariance()
 {
-    std::puts("\n══ B36: KOPPA INVARIANCE (JUPITER) ══");
+    std::puts("\n══ B36: OM INVARIANCE (JUPITER) ══");
     using namespace sdt::laws;
     // Four moons, one Jupiter, one length: ϟ = v²r/c² must agree moon to moon.
     // v, r OBSERVED (JPL); the spread is the test. No kilogram anywhere.
@@ -1560,20 +1560,20 @@ static void B39_relay_speed_profile()
 {
     using namespace sdt::laws;
     std::puts("\n══ B39: RELAY-SPEED PROFILE (GOM22 canon repair) ══");
-    const double koppa = 1476.625;                 // ϟ_Sun = GM/c² [m]
+    const double Om = 1476.625;                    // Om_Sun = GM/c² [m]
     const double R_Sun = 6.957e8, AU = 1.495'978'707e11;
-    const double z = koppa / R_Sun;
+    const double z = Om / R_Sun;
     // (i) Shapiro delay, grazing Earth–Mars superior conjunction
-    const double dt = 2.0 * depth_closure::shapiro_delay(koppa, AU, 1.524 * AU, R_Sun);
+    const double dt = 2.0 * depth_closure::shapiro_delay(Om, AU, 1.524 * AU, R_Sun);
     report("B39", "Shapiro round-trip, grazing (Viking/Cassini)", "Gravitation",
            1e6 * dt, 247.24, 0.5, Certification::DERIVED, "us");
     // (ii) the same profile must return the solar gravitational redshift
     const double v_grav = measured::c * (1.0 / depth_closure::clock_rate(z) - 1.0);
     report("B39", "Solar gravitational redshift", "Gravitation",
            v_grav, 633.0, 1.0, Certification::DERIVED, "m/s");
-    std::puts("  B39  OPEN FORK (second-order): c(1-z)^2 [adopted, wall at r=koppa]");
-    std::puts("       vs c(1-2z) [Schwarzschild form, horizon at r_s]. A 1.4 Msun");
-    std::puts("       NS surface splits them by 8.6% — the named discriminator.");
+    std::puts("  B39  FORM: c_far = c*exp(-2z). No wall, no horizon, no echo train.");
+    std::puts("       The linear form c(1-z)^2 is dropped: 50.14 arcsec/cy for Mercury against 42.98.");
+    std::puts("       Strong-depth test: critical ray 4.6% wider than the Schwarzschild form.");
 }
 
 static void canonical_construction_checks()

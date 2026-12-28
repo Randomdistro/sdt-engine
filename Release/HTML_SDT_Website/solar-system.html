@@ -120,11 +120,11 @@
       <h4>Eight orbits, one length</h4>
       <p>
         For every planet the pair (a, T) returns the same length:
-        <span class="m">ϟ = 4π²a³ / T²c² ≈ 1477 m</span>. No gravitational constant and no
+        <span class="m">Om = 4π²a³ / T²c² ≈ 1477 m</span>. No gravitational constant and no
         kilogram enters the computation — click the planets above and watch the last row of the
         card not move. Standard physics writes this same number GM<sub>☉</sub>/c²; the orbit
         ledger cannot discriminate between the two readings. SDT reads it as a <em>length</em> —
-        the Sun's displacement, the koppa — and the
+        the Sun's displacement, the Om — and the
         <a href="depth_closure_scroller.html">depth-closure scroller</a> shows the same 1477
         metres read a second way, in the Sun's own spectrum.
       </p>
@@ -156,7 +156,7 @@
   ];
   var SUN = { n:'The Sun', R:696000, col:'#d9a441' };
 
-  /* koppa from (a, T) only — the whole point */
+  /* Om from (a, T) only — the whole point */
   function koppa(p) {
     var a = p.a * AU, T = p.T * YR;
     return 4 * Math.PI * Math.PI * a * a * a / (T * T * C * C);
@@ -361,7 +361,7 @@
         '<table>' +
         '<tr><td>planets drawn</td><td>8</td></tr>' +
         '<tr><td>measured inputs each</td><td>a, T</td></tr>' +
-        '<tr><td>ϟ across all eight</td><td>' + fmt(kmin, 0) + '–' + fmt(kmax, 0) + ' m</td></tr>' +
+        '<tr><td>Om across all eight</td><td>' + fmt(kmin, 0) + '–' + fmt(kmax, 0) + ' m</td></tr>' +
         '<tr class="kop"><td>one length</td><td>≈ 1477 m</td></tr>' +
         '</table>' +
         '<p class="or__hint">Click any planet. Drag to turn the sheet, scroll to come closer.</p>';
@@ -378,7 +378,7 @@
       '<tr><td>inclination i</td><td>' + fmt(p.i, 2) + '°</td></tr>' +
       '<tr><td>mean speed v</td><td>' + fmt(p.v, 2) + ' km/s</td></tr>' +
       '<tr><td>speed rung k = c/v</td><td>' + fmt(C / (p.v * 1000), 0) + '</td></tr>' +
-      '<tr class="kop"><td>ϟ = 4π²a³/T²c²</td><td>' + fmt(k, 1) + ' m</td></tr>' +
+      '<tr class="kop"><td>Om = 4π²a³/T²c²</td><td>' + fmt(k, 1) + ' m</td></tr>' +
       '</table>' +
       '<p class="or__hint">Two measured numbers in — a and T. The same 1477 m out, planet after planet.</p>';
   }

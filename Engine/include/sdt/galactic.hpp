@@ -5,6 +5,10 @@
  * @file galactic.hpp
  * @brief SDT Galactic Module — CMB-Powered Galaxy Formulation
  *
+ * Naming: names containing koppa here hold the Om length (v^2 r / c^2, metres).
+ * Koppa itself is the pure number c / v at a body's surface. Names kept for
+ * compatibility.
+ *
  * ╔══════════════════════════════════════════════════════════════════════════╗
  * ║  THE MECHANISM (Law III — Convergent Boundary Pressure)                ║
  * ║                                                                        ║

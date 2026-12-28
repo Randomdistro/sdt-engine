@@ -21,7 +21,7 @@
  * One medium. One tick. One budget.
  *
  * Dependency contract:
- *   ℓ_P follows the exact koppa–wake geometric closure; its numerical scale is supplied. c, k_B and e are unit bridges.
+ *   ℓ_P follows the exact Om–wake geometric closure; its numerical scale is supplied. c, k_B and e are unit bridges.
  *   {ℏ,m_e,m_p} occupy one mass/action seat. α is the hydrogen-spectroscopy
  *   koppa rung recorded by APS05/PPT02, a₀ is an atomic seat, and T_CMB is the
  *   measured mechanical boundary state of present convergence. Other measured
@@ -97,12 +97,12 @@ namespace measured {
     inline constexpr double c           = 299'792'458.0;                // [m/s]    Speed of light (SI exact)
     inline constexpr double hbar        = 1.054'571'817'646'156e-34;    // [J·s]    Reduced Planck constant = h/2π (SI exact; was truncated at 10 digits, 6.1e-10 low)
     inline constexpr double l_P         = 1.616'255e-35;                // [m]      Planck length
-    // provenance_status:     geometric closure — ℓ_P = √(ϟ·ƛ), mass-independent
+    // provenance_status:     geometric closure — ℓ_P = √(Om·ƛ), mass-independent
     // correspondence_status: known-match
-    // input_dependency:      SDT koppa/wake length scale; W+1 in the proton form
+    // input_dependency:      SDT Om/wake length scale; W+1 in the proton form
     // class:                 DERIVED RELATION; stored numerical reference
-    // implementation_scope: closure_floor(koppa, wake) implements the exact relation.
-    //                        The current bridge::koppa_per_baryon uses stored l_P,
+    // implementation_scope: closure_floor(Om, wake) implements the exact relation.
+    //                        The current bridge::Om_per_baryon uses stored l_P,
     //                        so lP_from_closure_floor is a consistency check of that
     //                        bridge, not an independent numerical determination.
     //                        FLM06's failed Clearing route is route-specific;
@@ -113,7 +113,7 @@ namespace measured {
     //                        (2.612280e-70 m² × 2.694400e25 m³/s³) / 1.054572e-34 J·s
     //                        = 7.03853e-45 / 1.054572e-34 = 6.6743e-11 m³ kg⁻¹ s⁻². G therefore
     //                        enters this header numerically through ℓ_P, N, P_conv and
-    //                        koppa_per_baryon even though no G symbol exists. Tier of the STORED
+    //                        Om_per_baryon even though no G symbol exists. Tier of the STORED
     //                        NUMBER: CALIBRATED(1) (Axiom R1; the FLM06 Clearing derivation failed;
     //                        the closure relation above is a consistency check). Record:
     //                        Investigations/FIELD_ADVERSARIAL_REVIEW_2026-10-16.md (H4).
@@ -266,7 +266,7 @@ namespace law_I {
     //
     // FLM06: the tested Clearing subdivision reaches ~10³, not ~10⁶¹.
     // This excludes that route only. The exact geometric closure is
-    // ℓ_P = √(ϟ·ƛ); N follows after the koppa/wake scale is supplied.
+    // ℓ_P = √(Om·ƛ); N follows after the Om/wake scale is supplied.
     // The stored numerical l_P remains the reference used by this implementation.
 
     /// Elementary relay content per shell: ε = u_CMB × l_P³  [J]
@@ -977,6 +977,17 @@ namespace bridge {
         return c / v;
     }
 
+    /// KOPPA of a body: c / (circular orbital speed at its surface). A pure number:
+    /// Sun 686.4, Jupiter 7122, Earth 37901. At the surface z = 1/koppa² and
+    /// Om = R/koppa². The engine's k_* constants are koppas.
+    [[nodiscard]] constexpr auto koppa(double v_surface) noexcept -> double {
+        return c / v_surface;
+    }
+    /// Om [m] of a body from its koppa and radius: Om = R/koppa².
+    [[nodiscard]] constexpr auto Om_from_koppa(double koppa_value, double R) noexcept -> double {
+        return R / (koppa_value * koppa_value);
+    }
+
     /// Bridge law: z = (v/c)² = 1/k²
     [[nodiscard]] constexpr auto z_from_k(double k) noexcept -> double {
         return 1.0 / (k * k);
@@ -1024,35 +1035,35 @@ namespace bridge {
     inline const double k_proton_surface =
         alpha_inv * std::sqrt(R_p / a_0);
 
-    /// c-boundary of hydrogen: ϟ = α²a₀ = r_e ≈ 2.818 fm
-    inline constexpr double koppa_hydrogen = r_e;
+    /// c-boundary of hydrogen: Om = α²a₀ = r_e ≈ 2.818 fm
+    inline constexpr double Om_hydrogen = r_e;
     // = r_e = 2.818e-15 m
 
-    /// c-boundary of the Sun: ϟ_Sun = R_Sun / k_Sun²
+    /// c-boundary of the Sun: Om_Sun = R_Sun / k_Sun²
     /// k_Sun ≈ 686 (from solar surface escape velocity)
     inline constexpr double k_Sun = 686.3;
-    inline constexpr double koppa_Sun = R_Sun / (k_Sun * k_Sun);
+    inline constexpr double Om_Sun = R_Sun / (k_Sun * k_Sun);
     // ≈ 1477 m
 
-    // ─── General koppa functions ───
+    // ─── General Om functions ───
 
-    /// c-boundary (koppa): ϟ = R/k² = v²R/c²  [m]
+    /// c-boundary (Om): Om = R/k² = v²R/c²  [m]
     /// This single number encodes the entire gravitational field.
     // provenance_status:     SDT-posited
     // correspondence_status: known-match            // = GM/c² as a consequence, not an input
     // input_dependency:      measured-observable    // v_surface, R of the body
     // class:                 A
-    // circularity_assertion: definition of the koppa observable
+    // circularity_assertion: definition of the Om observable
     // risk_flag:             none
-    [[nodiscard]] constexpr auto koppa(double v_surface, double R) noexcept -> double {
+    [[nodiscard]] constexpr auto Om(double v_surface, double R) noexcept -> double {
         return v_surface * v_surface * R / (c * c);
     }
 
-    /// T17 circular-orbit bridge: ϟ = 4π²r³/(T²c²).
-    /// This is the period form of koppa(v, r) with v = 2πr/T. It is an
+    /// T17 circular-orbit bridge: Om = 4π²r³/(T²c²).
+    /// This is the period form of Om(v, r) with v = 2πr/T. It is an
     /// algebraic identity / shared-input reparameterisation, not an independent
     /// ephemeris prediction.
-    [[nodiscard]] constexpr auto koppa_from_circular_period(
+    [[nodiscard]] constexpr auto Om_from_circular_period(
         double orbital_radius, double orbital_period
     ) noexcept -> double {
         return 4.0 * std::numbers::pi * std::numbers::pi
@@ -1060,21 +1071,21 @@ namespace bridge {
              / (orbital_period * orbital_period * c * c);
     }
 
-    /// T17 circular speed from a supplied koppa and radius.
-    [[nodiscard]] inline auto circular_speed_from_koppa(
-        double koppa_length, double orbital_radius
+    /// T17 circular speed from a supplied Om and radius.
+    [[nodiscard]] inline auto circular_speed_from_Om(
+        double Om_length, double orbital_radius
     ) noexcept -> double {
-        return c * std::sqrt(koppa_length / orbital_radius);
+        return c * std::sqrt(Om_length / orbital_radius);
     }
 
-    /// T17 radial acceleration magnitude: a = c²ϟ/r².
-    [[nodiscard]] constexpr auto radial_acceleration_from_koppa(
-        double koppa_length, double radius
+    /// T17 radial acceleration magnitude: a = c²·Om/r².
+    [[nodiscard]] constexpr auto radial_acceleration_from_Om(
+        double Om_length, double radius
     ) noexcept -> double {
-        return c * c * koppa_length / (radius * radius);
+        return c * c * Om_length / (radius * radius);
     }
 
-    /// Surface gravitational acceleration: g = v²/R = c²ϟ/R²  [m/s²]
+    /// Surface gravitational acceleration: g = v²/R = c²·Om/R²  [m/s²]
     /// No G. No M. Just v and R.
     // provenance_status:     SDT-derived
     // correspondence_status: known-match
@@ -1100,24 +1111,24 @@ namespace bridge {
     inline constexpr double v_Earth   = 7909.0;     // [m/s]
     inline constexpr double R_Earth   = 6.371e6;    // [m]
     inline constexpr double k_Earth   = c / v_Earth; // ≈ 37905
-    inline constexpr double koppa_Earth = v_Earth * v_Earth * R_Earth / (c * c);
+    inline constexpr double Om_Earth = v_Earth * v_Earth * R_Earth / (c * c);
     // = 4.434e-3 m = 4.43 mm
 
     inline constexpr double v_Moon    = 1680.0;
     inline constexpr double R_Moon    = 1.7374e6;
     inline constexpr double k_Moon    = c / v_Moon;  // ≈ 178448
-    inline constexpr double koppa_Moon = v_Moon * v_Moon * R_Moon / (c * c);
+    inline constexpr double Om_Moon = v_Moon * v_Moon * R_Moon / (c * c);
     // = 5.46e-5 m = 0.055 mm
 
-    // Baryon koppa from the exact koppa–wake relation:
-    //   ℓ_P² = ϟ_b ƛ_p; ƛ_p = R_p/(W+1), W=3 for the proton trefoil.
+    // Baryon Om from the exact Om–wake relation:
+    //   ℓ_P² = Om_b ƛ_p; ƛ_p = R_p/(W+1), W=3 for the proton trefoil.
     // Inputs are lengths and an integer. No hbar, mass, G or speed is used.
     // The stored measured proton boundary supplies the wake; its measurement
-    // uncertainty propagates into koppa. This differs slightly from the legacy
+    // uncertainty propagates into Om. This differs slightly from the legacy
     // Compton-wake substitution hbar/(m_p*c), which is comparison-only.
     inline constexpr int proton_wake_seats = 3 + 1;
     inline constexpr double proton_wake = R_p / proton_wake_seats;
-    inline constexpr double koppa_per_baryon = l_P * l_P / proton_wake;
+    inline constexpr double Om_per_baryon = l_P * l_P / proton_wake;
     // provenance_status:     SDT geometric closure
     // input_dependency:      l_P, measured R_p, topological W+1=4
     // class:                 COMPUTED from supplied lengths
@@ -1127,22 +1138,22 @@ namespace bridge {
     /// Baryon count from zk²=1
     ///
     /// For any body with observed orbital velocity v at radius R:
-    ///   Ϟ_body = v² R / c²           [bridge law — no G, no M]
-    ///   N_bar  = Ϟ_body / Ϟ_per_baryon
+    ///   Om_body = v² R / c²           [bridge law — no G, no M]
+    ///   N_bar  = Om_body / Om_per_baryon
     ///
     /// This is the pure SDT baryon census. M_Sun in kg is NEVER needed.
     /// The only inputs are: v [m/s], R [m], and the base invariants.
     ///
-    [[nodiscard]] constexpr auto N_baryons_from_koppa(
+    [[nodiscard]] constexpr auto N_baryons_from_Om(
         double v_orbital_ms, double R_orbit_m
     ) noexcept -> double {
-        double koppa_body = v_orbital_ms * v_orbital_ms * R_orbit_m / (c * c);
-        return koppa_body / koppa_per_baryon;
+        double Om_body = v_orbital_ms * v_orbital_ms * R_orbit_m / (c * c);
+        return Om_body / Om_per_baryon;
     }
 
-    /// Baryon count from pre-computed koppa
-    [[nodiscard]] constexpr auto N_baryons(double koppa_body) noexcept -> double {
-        return koppa_body / koppa_per_baryon;
+    /// Baryon count from pre-computed Om
+    [[nodiscard]] constexpr auto N_baryons(double Om_body) noexcept -> double {
+        return Om_body / Om_per_baryon;
     }
 
     // ─── CR17 / CR08 / B15 — release standing-equilibrium scale ────────
@@ -1150,12 +1161,12 @@ namespace bridge {
     // At baryon/radiation resistance equality, Prop 13 gives the local
     // obstacle count n_b = n_b,0 N^3 without metric expansion. Integrating
     // the per-baryon phase-resistance length over a uniform sphere gives
-    //   v_orb/r = c sqrt[(4 pi/3) koppa_b n_b].
-    // Radial Law-III work to infinity is c^2 koppa/r per unit resistance;
+    //   v_orb/r = c sqrt[(4 pi/3) Om_b n_b].
+    // Radial Law-III work to infinity is c^2 Om/r per unit resistance;
     // equating it to v^2/2 gives bridge::v_escape and its factor two without
     // importing a source parameter. A standing relay
     // mode makes one acoustic round trip in that escape-response time:
-    //   Gamma_esc = c sqrt[(8 pi/3) koppa_b n_b],
+    //   Gamma_esc = c sqrt[(8 pi/3) Om_b n_b],
     //   L_eq = c_s/(2 Gamma_esc),  L_present = N_eq L_eq.
     //
     // T2/T3/T10 + Prop 13. No BAO ruler, H_0, R_CMB, metric history, G,
@@ -1217,7 +1228,7 @@ namespace bridge {
         ) noexcept -> double {
             return c * std::sqrt(
                 (8.0 * std::numbers::pi / 3.0)
-                * koppa_per_baryon
+                * Om_per_baryon
                 * baryon_count_m3
             );
         }
@@ -1285,14 +1296,14 @@ namespace bridge {
     //  input uncertainty. R_Sun and v_surface_Sun cancel identically (see
     //  c_from_perihelion_advance); v_surface_Sun = v_Mercury √(a/R_Sun) to 0.64 ppm.
     //  Algebra: c is not an input to the closure below; it follows from δφ.
-    //  NOTE on names: the precession fixes the speed-RATIO k = c/v (dimensionless,
-    //  ≈686.4 for the Sun), NOT koppa-the-length (ϟ = R/k² = 1477 m). The GOM04
-    //  write-up calls 686.4 "koppa"; by engine convention that quantity is k.
+    //  NOTE on names: the precession fixes koppa k = c/v (dimensionless, ≈686.4
+    //  for the Sun). The length R/k² = 1477 m is the Om. The GOM04 write-up uses
+    //  koppa for 686.4, as here.
     //  The GR-analogue precession per orbit, δφ = 6πR / (k²·a·(1−e²)) [since
-    //  ϟ=R/k²], inverts to give k from pure orbital observables — no c, no GM:
+    //  Om=R/k²], inverts to give k from pure orbital observables — no c, no GM:
     //      k_Sun = √( 6π R_Sun / (δφ · a · (1−e²)) ) = 686.4
     //  then  c = k_Sun · v_surface  recovers 2.998e8 m/s to +0.0009%, and the
-    //  length koppa_Sun = R_Sun / k_Sun² = 1477 m follows (matches bridge::koppa_Sun).
+    //  length Om_Sun = R_Sun / k_Sun² = 1477 m follows (matches bridge::Om_Sun).
     //
     // provenance_status:     SDT-derived
     // correspondence_status: known-match            // recovers SI c to 0.0009%
@@ -1316,7 +1327,7 @@ namespace bridge {
     // ≈ 5.019e-7 rad/orbit
 
     /// Speed ratio k = c/v of a star from a planet's anomalous precession
-    /// (NO c, NO GM): k = √( 6π R_star / (δφ · a · (1−e²)) ).  ϟ = R_star/k².
+    /// (NO c, NO GM): k = √( 6π R_star / (δφ · a · (1−e²)) ).  Om = R_star/k².
     [[nodiscard]] inline auto k_from_precession(
         double R_star, double a_orbit, double e_orbit, double delta_phi
     ) noexcept -> double {
@@ -1331,8 +1342,8 @@ namespace bridge {
     inline const double k_Sun_from_precession =
         k_from_precession(R_Sun, a_Mercury, e_Mercury, delta_phi_Mercury);
 
-    /// Sun's koppa LENGTH from the same closure: ϟ = R_Sun / k² (≈ 1477 m)
-    inline const double koppa_Sun_from_precession =
+    /// Sun's Om from the same closure: Om = R_Sun / k² (≈ 1477 m)
+    inline const double Om_Sun_from_precession =
         R_Sun / (k_Sun_from_precession * k_Sun_from_precession);
 
     /// c reconstructed from the closure: c = k_Sun · v_surface  ≈ 2.998e8 m/s
@@ -1387,7 +1398,7 @@ namespace bridge {
             quadratic_work_fraction * sphere_tt_ratio;       // 1/5
         inline constexpr double circular_quadrupole_norm = 32.0;
 
-        /// Orbital depth z_orb = koppa_total/a from anomalous periastron motion.
+        /// Orbital depth z_orb = Om_total/a from anomalous periastron motion.
         [[nodiscard]] constexpr auto depth_from_periastron_timing(
             double orbital_period_s,
             double eccentricity,
@@ -1487,36 +1498,73 @@ namespace bridge {
     //  (GW mechanism investigation; renumbered FLM06→GOM06, as FLM06 = spation
     //   scale closure and GOM05 = variable closure are canonical. See law_I::N.)
     //
-    //  The inspiral chirp is set by the binary's combined c-boundary ϟ_tot
+    //  The inspiral chirp is set by the binary's combined c-boundary Om_tot
     //  (a LENGTH), with no G and no M in any dynamical relation:
-    //      r_isco    = 6 ϟ_tot
-    //      f_GW,isco = c / (π · 6^{3/2} · ϟ_tot)
-    //  For GW150914 (ϟ_tot ≈ 96 km): f_isco = 67.65 Hz vs measured 68.0 Hz
-    //  (−0.52%). Read inversely, LIGO is a koppa-meter.
+    //      r_isco    = 6 Om_tot
+    //      f_GW,isco = c / (π · 6^{3/2} · Om_tot)
+    //  For GW150914 (Om_tot ≈ 96 km): f_isco = 67.65 Hz vs measured 68.0 Hz
+    //  (−0.52%). Read inversely, LIGO is an Om-meter.
     //
-    // provenance_status:     SDT-derived (koppa bridge)
+    // provenance_status:     SDT-derived (Om bridge)
     // correspondence_status: known-match            // 67.65 vs 68.0 Hz
-    // input_dependency:      measured-observable     // ϟ_tot from the merger; G and M never apart
+    // input_dependency:      measured-observable     // Om_tot from the merger; G and M never apart
     // class:                 C
-    // circularity_assertion: this is the koppa-bridge identity GM≡c²ϟ applied
+    // circularity_assertion: this is the Om-bridge identity GM≡c²·Om applied
     //                        to GR's f_isco — an ALGEBRAIC IDENTITY (disclosed),
     //                        its content conceptual: the chirp scale is a length
     // risk_flag:             the former 96/5 debt is cleared by the GOM06/B09
     //                        resistance-quadrupole angular and orbit integrals above
 
-    /// ISCO radius from the binary's combined koppa: r_isco = 6 ϟ_tot  [m]
-    [[nodiscard]] constexpr auto r_isco_from_koppa(double koppa_tot) noexcept -> double {
-        return 6.0 * koppa_tot;
+    // NOTE 2026-12-28: 6 and 6^{3/2} are the Schwarzschild coefficients. The closure
+    // e^(−z) (namespace depth_closure) puts the innermost stable orbit at
+    // (3+√5)·Om = 5.236·Om with Om·Ω/c = 0.06333, i.e. a frequency 6.9% lower for the
+    // same Om. The two functions below keep the Schwarzschild form as a comparison.
+    /// ISCO radius from the binary's combined Om: r_isco = 6 Om_tot  [m]
+    [[nodiscard]] constexpr auto r_isco_from_Om(double Om_tot) noexcept -> double {
+        return 6.0 * Om_tot;
     }
 
-    /// GW frequency at ISCO: f = c / (π · 6^{3/2} · ϟ_tot)  [Hz]
-    [[nodiscard]] inline auto f_GW_isco(double koppa_tot) noexcept -> double {
-        return c / (std::numbers::pi * 6.0 * std::sqrt(6.0) * koppa_tot);
+    /// GW frequency at ISCO: f = c / (π · 6^{3/2} · Om_tot)  [Hz]
+    [[nodiscard]] inline auto f_GW_isco(double Om_tot) noexcept -> double {
+        return c / (std::numbers::pi * 6.0 * std::sqrt(6.0) * Om_tot);
     }
 
-    /// Inverse (LIGO as a koppa-meter): a measured ISCO frequency → ϟ_tot [m]
-    [[nodiscard]] inline auto koppa_from_f_GW_isco(double f_hz) noexcept -> double {
+    /// Inverse (LIGO as an Om-meter): a measured ISCO frequency → Om_tot [m]
+    [[nodiscard]] inline auto Om_from_f_GW_isco(double f_hz) noexcept -> double {
         return c / (std::numbers::pi * 6.0 * std::sqrt(6.0) * f_hz);
+    }
+
+    // ─── LEGACY NAMES ────────────────────────────────────────────────────
+    // Until 2026-12-28 the engine called the length v²R/c² "koppa". That length
+    // is the Om; koppa is c/v (see koppa(v) above). These aliases return the
+    // same LENGTHS as before so existing programs build unchanged. New code
+    // uses the Om_* names.
+    inline constexpr double koppa_hydrogen  = Om_hydrogen;
+    inline constexpr double koppa_Sun       = Om_Sun;
+    inline constexpr double koppa_Earth     = Om_Earth;
+    inline constexpr double koppa_Moon      = Om_Moon;
+    inline constexpr double koppa_per_baryon = Om_per_baryon;
+    inline const double koppa_Sun_from_precession = Om_Sun_from_precession;
+    [[nodiscard]] constexpr auto koppa(double v_surface, double R) noexcept -> double {
+        return Om(v_surface, R);
+    }
+    [[nodiscard]] constexpr auto koppa_from_circular_period(double r, double T) noexcept -> double {
+        return Om_from_circular_period(r, T);
+    }
+    [[nodiscard]] inline auto circular_speed_from_koppa(double Om_length, double r) noexcept -> double {
+        return circular_speed_from_Om(Om_length, r);
+    }
+    [[nodiscard]] constexpr auto radial_acceleration_from_koppa(double Om_length, double r) noexcept -> double {
+        return radial_acceleration_from_Om(Om_length, r);
+    }
+    [[nodiscard]] constexpr auto N_baryons_from_koppa(double v, double R) noexcept -> double {
+        return N_baryons_from_Om(v, R);
+    }
+    [[nodiscard]] constexpr auto r_isco_from_koppa(double Om_tot) noexcept -> double {
+        return r_isco_from_Om(Om_tot);
+    }
+    [[nodiscard]] inline auto koppa_from_f_GW_isco(double f_hz) noexcept -> double {
+        return Om_from_f_GW_isco(f_hz);
     }
 }
 
@@ -2658,11 +2706,12 @@ namespace mass_ratio {
     inline constexpr double point_electron_bohr_velocity = alpha * c;
 
     /// Hydrogen occlusion length carried by the point-particle orbit.
-    inline constexpr double point_electron_koppa = alpha * alpha * a_0;
+    inline constexpr double point_electron_Om = alpha * alpha * a_0;
+    inline constexpr double point_electron_koppa = point_electron_Om;  // legacy name for the length
 
     /// Point-electron speed along the same occlusion profile at radius r.
     [[nodiscard]] inline auto point_electron_velocity(double r) noexcept -> double {
-        return c * std::sqrt(point_electron_koppa / r);
+        return c * std::sqrt(point_electron_Om / r);
     }
 
     /// Full 720-degree W=1 orientation closure at the Bohr radius.
@@ -2767,7 +2816,7 @@ namespace angular {
 //  3. Fine structure constant from topology
 //     α = g(W=1) = r_e / ƛ_Ce. Can this be derived from the W=1 torus
 //     mode partition (v_P / v_T)?  Would eliminate α as input. (PPT02 found
-//     α = koppa of the H ground state — electromagnetic, still needs e.)
+//     1/α = koppa of the H ground state — electromagnetic, still needs e.)
 //
 //  4. Proton-electron mass ratio
 //     RESOLVED AS A SHARED-INPUT VOLUME CONSTRUCTION (PPT17): the point
@@ -2794,113 +2843,130 @@ namespace angular {
 //  reproduce from Papers/Depth_Closure_Theorem/keystone.js.
 //
 //  Local closure, local relay speed, local clock rate and the gravitational
-//  spectral shift are ONE quantity — the convergence depth z = ϟ/r — and one
+//  spectral shift are ONE quantity — the convergence depth z = Om/r — and one
 //  centripetal law v = c√z governs bound motion at every scale:
 //
-//    z ≡ 1/k² = (v/c)² = ϟ/r,   ϟ ≡ v²R/c² = R/k²   (koppa: a velocity-defined length)
+//    z ≡ 1/k² = (v/c)² = Om/r,   Om ≡ v²R/c² = R/k²   (the Om, a length)
 //
-//    (1) ℓ_P(r)     = ℓ_P,∞ · (1 − z)        local spation closure
-//    (2) c_far(r)   = c_∞   · (1 − z)²        far-frame relay speed  [REPAIRED — see below]
-//    (3) dτ/dt      = (1 − z)                 local clock rate (Law V budget) [REPAIRED]
-//    (4) z_spec     = z(r_emit) − z(r_obs)    "gravitational redshift" = depth differential
-//    (5) v(r)       = c √(ϟ/r) = c √z         bound-motion law (g = v²/r = c²ϟ/r²)
+//    f(z) = e^(−z)                            closure: f(z₁+z₂) = f(z₁)·f(z₂)
+//    (1) ℓ_P(r)     = ℓ_P,∞ · e^(−z)          local spation closure
+//    (2) c_far(r)   = c_∞   · e^(−2z)         far-frame relay speed (ruler and clock)
+//    (3) dτ/dt      = e^(−z)                  local clock rate (Law V budget)
+//    (4) 1 + z_spec = e^(z_emit − z_obs)      spectral shift; first order z_emit − z_obs
+//    (5) v(r)       = c √(Om/r) = c √z        bound-motion law, small-depth limit of
+//                     Ω²r³ = c²·Om·e^(−4z)/(1 − z)
 //
-//  GOM22 fixes the observed first-order coefficient at two. The active native
-//  candidate is c_far=c(1−z)²: one closure factor for path length and one for
-//  clock rate. The second-order fork remains undecided: (a) c(1−z)² vs
-//  (b) c(1−2z) [Schwarzschild coordinate speed — shared form, CANNOT
-//  DISCRIMINATE at first order]. They differ on where the relay
-//  speed vanishes: (a) r = ϟ, (b) r = 2ϟ = r_s exactly — i.e. whether SDT has a
-//  horizon, and whether GOM06's echo prediction survives. That (a) preserves an
-//  SDT prediction is a consequence, NOT evidence for it. Discriminator: a
-//  1.4 M☉ neutron-star surface splits them by 8.6% (NICER-class hot-spot
-//  modelling); the solar limb splits them by 1.06e-6 — below reach.
+//  RULE CHANGE 2026-12-28 (Operator's word). Depths add, so closures multiply, and
+//  the continuous solution is e^(−z). The earlier forms are superseded:
+//    · √(1 − z), to 2026-07-30: half the measured solar shift (318 vs 633 m/s).
+//    · (1 − z),  to 2026-12-28: right to first order; two layers give
+//      (1−z₁)(1−z₂) ≠ 1−(z₁+z₂), and with the path rule δ∫dτ = 0 it gives Mercury
+//      50.14″/century against 42.98″ observed. e^(−z) gives 42.98″.
+//  e^(−z) reaches zero at no finite depth: there is no relay wall at r = Om, no
+//  horizon at 2·Om, and no post-merger echo train. The Schwarzschild form differs
+//  from it at second order. Light circles a compact body at r = 2·Om.
+//  Record: Release/HTML_SDT_Website/paper-06-gravitation.html, paper_06_checks.cpp
 //  The absolute closure ℓ_P,∞ and particle-body radii remain debts.
 // ═══════════════════════════════════════════════════════════════════════
 namespace depth_closure {
     using namespace measured;
 
-    /// Convergence depth from koppa and radius: z = ϟ/r = 1/k² = (v/c)²
-    [[nodiscard]] constexpr auto depth(double koppa, double r) noexcept -> double {
-        return koppa / r;
+    /// Convergence depth from Om and radius: z = Om/r = 1/k² = (v/c)²
+    [[nodiscard]] constexpr auto depth(double Om, double r) noexcept -> double {
+        return Om / r;
     }
     [[nodiscard]] constexpr auto depth_from_v(double v) noexcept -> double {
         return (v * v) / (c * c);
     }
 
-    /// (5) Bound-motion law: v(r) = c√(ϟ/r) = c√z  [m/s]
+    /// (5) Bound-motion law: v(r) = c√(Om/r) = c√z  [m/s]
     /// NO attraction: the CMB convergence pushes everything together; matter
     /// follows the path of least resistance through the radial depth gradient,
     /// and a closed least-resistance path IS an orbit. (No pull, real orbits.)
-    [[nodiscard]] inline auto v_bound(double koppa, double r) noexcept -> double {
-        return c * std::sqrt(koppa / r);
+    [[nodiscard]] inline auto v_bound(double Om, double r) noexcept -> double {
+        return c * std::sqrt(Om / r);
     }
 
     /// GOM01/GOM22 — Shapiro delay is the integrated relay-speed deficit.
-    /// The factor 2 below is DERIVED, not inserted: with the repaired profile
-    /// c_far = c(1−z)², the integrand 1/c_far − 1/c = (2z + O(z²))/c, so
-    ///     Δt = (2/c)∫ z dl = (2ϟ/c)∫ dl/r = (2ϟ/c) ln(4 r₁ r₂ / b²)
+    /// The factor 2 below is DERIVED, not inserted: with the profile
+    /// c_far = c·e^(−2z), the integrand 1/c_far − 1/c = (2z + O(z²))/c, so
+    ///     Δt = (2/c)∫ z dl = (2·Om/c)∫ dl/r = (2·Om/c) ln(4 r₁ r₂ / b²)
     /// for a ray of impact parameter b from r₁ to r₂ — 247.24 μs round-trip at
     /// grazing Earth–Mars, against Viking ~250 μs and Cassini's coefficient at
     /// 2.3e-5. (The previous header asserted "the local light speed stays c",
     /// which contradicted relation (2).)
     [[nodiscard]] inline auto shapiro_delay(
-        double koppa, double r1, double r2, double b
+        double Om, double r1, double r2, double b
     ) noexcept -> double {
-        return (2.0 * koppa / c) * std::log(4.0 * r1 * r2 / (b * b));
+        return (2.0 * Om / c) * std::log(4.0 * r1 * r2 / (b * b));
     }
 
-    /// (3) Local clock rate: dτ/dt = (1 − z)   (Law V movement budget)
-    /// Domain: 0 <= z <= 1. Callers must reject depths outside this interval.
-    /// GOM22 repair: was √(1 − z), which gave half the measured solar
-    /// gravitational redshift (318 vs 633 m/s) and contradicted relation (4).
-    /// (1 − z) reproduces it: 636.3 m/s against 633 measured.
-    [[nodiscard]] constexpr auto clock_rate(double z) noexcept -> double {
-        if (!(z >= 0.0 && z <= 1.0)) return std::numeric_limits<double>::quiet_NaN();   // outside the domain: NaN, as law_V::gamma
-        return 1.0 - z;
+    /// (3) Local clock rate: dτ/dt = e^(−z)   (Law V movement budget)
+    /// Domain: z >= 0 (NaN outside). No upper limit on depth.
+    [[nodiscard]] inline auto clock_rate(double z) noexcept -> double {
+        if (!(z >= 0.0)) return std::numeric_limits<double>::quiet_NaN();
+        return std::exp(-z);
     }
 
-    /// (2) Far-frame relay speed: c_far = c_∞ (1 − z)²
-    /// Domain: 0 <= z <= 1 and c_inf > 0.
-    /// The closure enters twice — once shortening the hop, once dilating the
-    /// tick (GOM22). Inverse: z = 1 − √(c_far/c_∞).
-    [[nodiscard]] constexpr auto c_far(double c_inf, double z) noexcept -> double {
-        return c_inf * (1.0 - z) * (1.0 - z);
+    /// (2) Far-frame relay speed: c_far = c_∞ e^(−2z)
+    /// Domain: z >= 0 and c_inf > 0 (NaN outside).
+    /// The closure enters twice: once shortening the hop, once slowing the tick.
+    /// Inverse: z = −½ ln(c_far/c_∞).
+    [[nodiscard]] inline auto c_far(double c_inf, double z) noexcept -> double {
+        if (!(c_inf > 0.0 && z >= 0.0)) return std::numeric_limits<double>::quiet_NaN();
+        return c_inf * std::exp(-2.0 * z);
     }
     [[nodiscard]] inline auto depth_from_c_far(double c_far_val, double c_inf) noexcept -> double {
         if (!(c_inf > 0.0 && c_far_val >= 0.0 && c_far_val <= c_inf)) return std::numeric_limits<double>::quiet_NaN();
-        return 1.0 - std::sqrt(c_far_val / c_inf);
+        return -0.5 * std::log(c_far_val / c_inf);
     }
 
-    /// (1) Local spation closure: ℓ_P(r) = ℓ_P,∞ (1 − z)
-    [[nodiscard]] constexpr auto closure_local(double lP_inf, double z) noexcept -> double {
-        return lP_inf * (1.0 - z);
+    /// (1) Local spation closure: ℓ_P(r) = ℓ_P,∞ e^(−z);  z >= 0 (NaN outside)
+    [[nodiscard]] inline auto closure_local(double lP_inf, double z) noexcept -> double {
+        if (!(z >= 0.0)) return std::numeric_limits<double>::quiet_NaN();
+        return lP_inf * std::exp(-z);
     }
 
-    /// (4) Gravitational redshift as a depth differential: z_spec = z_emit − z_obs
-    /// Domain: 0 <= z <= 1 at both ends (NaN outside).
+    /// (4) Depth differential z_emit − z_obs: the spectral shift to first order,
+    /// and exactly ln(1 + shift). Domain: z >= 0 at both ends (NaN outside).
     [[nodiscard]] constexpr auto z_spectral(double z_emit, double z_obs) noexcept -> double {
-        if (!(z_emit >= 0.0 && z_emit <= 1.0 && z_obs >= 0.0 && z_obs <= 1.0)) return std::numeric_limits<double>::quiet_NaN();
+        if (!(z_emit >= 0.0 && z_obs >= 0.0)) return std::numeric_limits<double>::quiet_NaN();
         return z_emit - z_obs;
+    }
+    /// (4) Spectral shift Δλ/λ = e^(z_emit − z_obs) − 1 at any depth.
+    [[nodiscard]] inline auto spectral_shift(double z_emit, double z_obs) noexcept -> double {
+        return std::expm1(z_spectral(z_emit, z_obs));
+    }
+
+    /// Innermost stable circular orbit of the closure e^(−z): r = (3+√5)·Om [m]
+    [[nodiscard]] inline auto r_innermost_stable(double Om) noexcept -> double {
+        return (3.0 + std::sqrt(5.0)) * Om;
+    }
+    /// Circular-orbit angular speed at any depth z < 1, far-frame clock [rad/s]:
+    /// Ω²r³ = c²·Om·e^(−4z)/(1 − z), z = Om/r. NaN where no circular orbit exists.
+    [[nodiscard]] inline auto omega_circular(double Om, double r) noexcept -> double {
+        const double z = Om / r;
+        if (!(z >= 0.0 && z < 1.0)) return std::numeric_limits<double>::quiet_NaN();
+        return c * std::sqrt(Om * std::exp(-4.0 * z) / (r * r * r * (1.0 - z)));
     }
 
     // ─── Corollary quantities ───
 
-    /// C1: solar gravitational redshift = depth at the surface = ϟ_Sun/R_Sun
+    /// C1: solar gravitational redshift = depth at the surface = Om_Sun/R_Sun
     /// = 2.123e-6, equal to the observed GM/(c²R) to 0.03% (a consequence)
-    inline const double z_spectral_Sun = bridge::koppa_Sun / R_Sun;
+    inline const double z_spectral_Sun = bridge::Om_Sun / R_Sun;
 
-    /// C5: spation closure floor (koppa form): ℓ_P = √(ϟ_baryon · ƛ_p)
-    /// with ϟ_baryon = bridge::koppa_per_baryon and ƛ_p = bridge::proton_wake.
+    /// C5: spation closure floor (Om form): ℓ_P = √(Om_baryon · ƛ_p)
+    /// with Om_baryon = bridge::Om_per_baryon and ƛ_p = bridge::proton_wake.
     /// Exact geometric relation, mass-independent (FLM06 §3b).
-    /// The generic function accepts koppa and wake as lengths. The convenience
+    /// The generic function accepts Om and wake as lengths. The convenience
     /// value below uses a bridge constructed from stored l_P and therefore
     /// checks consistency; it is not an independent numerical measurement.
-    [[nodiscard]] inline auto closure_floor(double koppa, double wake) noexcept -> double {
-        return std::sqrt(koppa * wake);
+    [[nodiscard]] inline auto closure_floor(double Om, double wake) noexcept -> double {
+        return std::sqrt(Om * wake);
     }
     inline const double lP_from_closure_floor =
-        closure_floor(bridge::koppa_per_baryon, bridge::proton_wake);
+        closure_floor(bridge::Om_per_baryon, bridge::proton_wake);
     // ≈ 1.616e-35 m = ℓ_P  (by construction — identity)
 
     /// C6: lumiopause radius — a SURFACE-AREA condition where the solar flux
