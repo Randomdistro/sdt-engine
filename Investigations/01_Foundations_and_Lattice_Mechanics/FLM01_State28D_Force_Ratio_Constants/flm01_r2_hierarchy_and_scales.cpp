@@ -64,7 +64,7 @@ int main() {
     if (fails) return 1;
 
     // ---------------- T1: G-free hierarchy from the engine ----------------
-    const double koppa_b = bridge::koppa_per_baryon;                    // l_P^2 / (R_p/4)
+    const double koppa_b = bridge::Om_per_proton;                    // l_P^2 / (R_p/4)
     const double koppa_b_alt = M::l_P * M::l_P * mp * c / hb;                 // alternative out 1: R_p -> 4 hbar/(m_p c), so lam_w = hbar/(m_p c) (run 1 carried a spurious /4: instrument fault, superseded)
     const double lam_p = hb / (mp * c);
     const double E_p = mp * c * c;
@@ -74,7 +74,7 @@ int main() {
     struct Pair { const char* nm; double Ni, Nj, mi, mj; } pr[3] = {
         {"p-p", 1.0, 1.0, mp, mp}, {"e-p", Nbar_e, 1.0, me, mp}, {"e-e", Nbar_e, Nbar_e, me, me}};
     std::printf("[T1] Coulomb/gravity ratio, engine route (G-free) vs comparison column (k_e e^2/(G m_i m_j))\n");
-    std::printf("     koppa_per_baryon = %.5e m (bridge); alt (R_p -> 4 hbar/(m_p c)) = %.5e m; hbar/(m_p c) = %.5e m\n", koppa_b, koppa_b_alt, lam_p);
+    std::printf("     Om_per_proton = %.5e m (bridge); alt (R_p -> 4 hbar/(m_p c)) = %.5e m; hbar/(m_p c) = %.5e m\n", koppa_b, koppa_b_alt, lam_p);
     std::printf("     closed form: alpha (lam_p/l_P)^2 = %.5e  (p-p, using Compton lam_p)\n", M::alpha * (lam_p / M::l_P) * (lam_p / M::l_P));
     std::printf("     pair |  engine (bridge)  |  engine (alt)     |  comparison (G)   | dev bridge | dev alt\n");
     int in_tol = 0;
@@ -86,7 +86,7 @@ int main() {
         std::printf("     %-4s | %.5e | %.5e | %.5e | %+8.4f%% | %+8.4f%%\n", p.nm, e1, e2, cmp, d1, d2);
     }
     std::printf("     pairs within 0.5%% (bridge route): %d of 3 -> %s\n", in_tol, in_tol == 3 ? "G3 (consistent; shared-input: l_P via G)" : "see grade table");
-    std::printf("     contaminating input: l_P = 1.616255e-35 m -- CODATA, computed from sqrt(hbar G/c^3), measured through G -- enters at laws.hpp:99 and bridge::koppa_per_baryon (laws.hpp:1059)\n");
+    std::printf("     contaminating input: l_P = 1.616255e-35 m -- CODATA, computed from sqrt(hbar G/c^3), measured through G -- enters at laws.hpp:99 and bridge::Om_per_proton (laws.hpp:1059)\n");
     std::printf("     reduction: F_C/F_G(p-p) = alpha (lam_p/l_P)^2 ; lam_p/l_P = %.5e is the one number the hierarchy rests on\n\n", lam_p / M::l_P);
 
     // ---------------- T2: dormant constants vs native scales ----------------

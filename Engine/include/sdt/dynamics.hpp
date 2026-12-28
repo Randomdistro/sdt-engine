@@ -276,7 +276,7 @@ struct Invariants {
 [[nodiscard]] constexpr auto koppa_from_baryons(
     double baryon_count
 ) noexcept -> double {
-    return baryon_count * sdt::laws::bridge::koppa_per_baryon;
+    return baryon_count * sdt::laws::bridge::Om_per_proton;
 }
 
 [[nodiscard]] inline auto circular_pair(

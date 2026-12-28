@@ -2,7 +2,7 @@
 //  GD09 : Milky Way baryon inventory — observed masses of each portion
 //  converted to baryon counts through the engine's own census.
 //  ---------------------------------------------------------------------
-//  N_b = (M / M_Sun) * N_Sun,   N_Sun = bridge::N_baryons(bridge::koppa_Sun)
+//  N_b = (M / M_Sun) * N_Sun,   N_Sun = bridge::N_protons(bridge::koppa_Sun)
 //  M_Sun in kilograms is not used in any count (reference check V1 only).
 //  Masses: OBSERVED (source and estimation chain named per row). Counts: COMPUTED.
 //  Pre-registration: PROMPT.md (same folder). No SDT claim is made from the record.
@@ -102,7 +102,7 @@ void check(const char* id, const char* what, bool ok, double v) {
 
 int main() {
     const double koppa_Sun = bridge::koppa_Sun;
-    const double N_Sun = bridge::N_baryons(koppa_Sun);                 // engine census; no kilograms
+    const double N_Sun = bridge::N_protons(koppa_Sun);                 // engine census; no kilograms
     auto toN = [&](double M) { return M * N_Sun; };                    // M in solar masses
     auto toM = [&](double N) { return N / N_Sun; };
 
@@ -110,8 +110,8 @@ int main() {
     std::printf(" GD09 MILKY WAY BARYON INVENTORY\n");
     std::printf(" masses OBSERVED (source-stated) ; counts COMPUTED ; 0 fitted\n");
     std::printf("=================================================================\n");
-    std::printf("koppa_Sun = %.4f m ; koppa_per_baryon = %.4e m ; N_Sun = %.4e baryons\n\n",
-                koppa_Sun, bridge::koppa_per_baryon, N_Sun);
+    std::printf("koppa_Sun = %.4f m ; Om_per_proton = %.4e m ; N_Sun = %.4e baryons\n\n",
+                koppa_Sun, bridge::Om_per_proton, N_Sun);
 
     // ---------------- instrument validation ----------------
     std::printf("== INSTRUMENT VALIDATION ==\n");

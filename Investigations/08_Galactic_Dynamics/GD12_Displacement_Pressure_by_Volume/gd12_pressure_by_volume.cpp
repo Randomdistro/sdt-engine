@@ -31,7 +31,7 @@ using namespace sdt::laws;
 constexpr double PI = std::numbers::pi, DEG = PI / 180.0;
 const double PC_M = measured::AU * 648000.0 / PI, KPC_M = 1000.0 * PC_M;
 const double LP = measured::l_P, V_P = law_IV::V_disp_p;
-const double N_SUN = bridge::N_baryons(bridge::koppa_Sun);
+const double N_SUN = bridge::N_protons(bridge::koppa_Sun);
 constexpr double EPS = 0.03;                                       // Plummer softening [kpc]
 constexpr int NP_TOTAL = 1000000;
 constexpr double ARM_CONTRAST = 1.32, R0 = 8.15;
@@ -238,7 +238,7 @@ int main() {
 
     // ---------------- A. shell depth and macro-shells ----------------
     std::printf("== A. SHELL DEPTH AND 100-SHELL MACRO-SHELLS (one body each) ==\n");
-    const double V_sun = N_SUN * V_P, N_earth = bridge::N_baryons(bridge::koppa_Earth), V_earth = N_earth * V_P;
+    const double V_sun = N_SUN * V_P, N_earth = bridge::N_protons(bridge::koppa_Earth), V_earth = N_earth * V_P;
     std::printf("body volumes: Sun %.4e m^3 (N %.4e) ; Earth %.4e m^3 (N %.4e, from koppa_Earth)\n", V_sun, N_SUN, V_earth, N_earth);
     struct Case { const char* body; double V; const char* lab; double r; };
     const double N_gal_guess = 7.815e67 + 4.995e63; // used only for table rows in kpc: replaced by the exact count after inputs are read

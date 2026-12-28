@@ -1,5 +1,5 @@
 // GOM07 blank-slate pass (2026-10-13). Registration: GOM07_RESET_ASSESSMENT_2026-10-13.md sections 0-2 (written before this file existed).
-// Reflection table, P2 cost-benefit numbers, and the stamp-versus-observer-term benchmark table. No G: depths from N_b x koppa_per_baryon.
+// Reflection table, P2 cost-benefit numbers, and the stamp-versus-observer-term benchmark table. No G: depths from N_b x Om_per_proton.
 // Author: J. C. Harvey, Melbourne.
 #include <sdt/laws.hpp>
 #include <cmath>
@@ -8,13 +8,13 @@ using namespace sdt::laws;
 namespace M = sdt::laws::measured;
 int main() {
     std::printf("GOM07 blank-slate pass (registered in GOM07_RESET_ASSESSMENT_2026-10-13.md)\n=======================================================================\n\n");
-    const double c = M::c, kpb = bridge::koppa_per_baryon, mp = M::m_p;
+    const double c = M::c, kpb = bridge::Om_per_proton, mp = M::m_p;
     auto koppa = [&](double kg) { return kg / mp * kpb; };   // native census route: N_b x koppa per baryon
     const double kS = 1476.351201, kS_eng = bridge::koppa_Sun, AU = M::AU, RS = M::R_Sun;
     const double Mj = 1.898e27, Mv = 4.867e24, Me = 5.972e24, Mio = 8.932e22, Mca = 1.076e23;
     const double kJ = koppa(Mj), kV = koppa(Mv), kE = koppa(Me), kIo = koppa(Mio), kCa = koppa(Mca);
     const double RJ = 7.1492e7, RV = 6.0518e6, RE = 6.371e6, aIo = 4.217e8, aCa = 1.8827e9, RIo = 1.8216e6, RCa = 2.4103e6;   // census inputs typed from standard values (D3)
-    std::printf("koppa_per_baryon = %.6e m ; koppa (m): Sun %.4f (GOM26) / %.4f (engine) ; Jupiter %.4f ; Venus %.5f ; Earth %.5f ; Io %.3e ; Callisto %.3e\n\n", kpb, kS, kS_eng, kJ, kV, kE, kIo, kCa);
+    std::printf("Om_per_proton = %.6e m ; koppa (m): Sun %.4f (GOM26) / %.4f (engine) ; Jupiter %.4f ; Venus %.5f ; Earth %.5f ; Io %.3e ; Callisto %.3e\n\n", kpb, kS, kS_eng, kJ, kV, kE, kIo, kCa);
     auto v = [&](double z) { return c * z; };
     std::printf("REFLECTION TABLE (m/s): flat stamp (Sun at its surface) %.3f ; naive-climb additions:\n", v(kS / RS));
     std::printf("  Venus  : +%.4f (own well) -> %.3f\n  Jupiter: +%.4f (own well) -> %.3f\n", v(kV / RV), v(kS / RS + kV / RV), v(kJ / RJ), v(kS / RS + kJ / RJ));

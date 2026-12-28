@@ -49,7 +49,7 @@ static constexpr double H0_SI     = 67.4e3 / 3.085677581e22; // [s⁻¹]
 // SDT FIELD SCALARS (from GD01, all from laws.hpp — no G imported)
 // =============================================================================
 static constexpr double Koppa_sun     = B::koppa_Sun;          // 1477.046 m
-static constexpr double Koppa_per_bar = B::koppa_per_baryon;   // 1.242e-54 m
+static constexpr double Koppa_per_bar = B::Om_per_proton;   // 1.242e-54 m
 static constexpr double a0_SDT        = K::c * H0_SI / (2.0 * PI); // Milgrom scale
 static constexpr double Sigma_sat     = 175.0 * M_sun_kg / (pc_m * pc_m); // MW-calibrated
 

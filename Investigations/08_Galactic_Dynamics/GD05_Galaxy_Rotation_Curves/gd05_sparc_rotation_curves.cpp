@@ -15,7 +15,7 @@
 //  v_flat_kms,quality], produced by parse_sparc_mrt.py from the
 //  Vizier mirror of the SPARC master table.
 //
-//  Certification: the gravitational coupling (koppa_per_baryon =
+//  Certification: the gravitational coupling (Om_per_proton =
 //  l_P^2 c m_p / hbar) is DERIVED. The occlusion cross-section
 //  kappa_area_per_baryon = 9.1e-29 m^2 in galactic.hpp is CALIBRATED
 //  (tuned to the historical 175 M_sun/pc^2 threshold). This driver
@@ -109,7 +109,7 @@ std::vector<Galaxy> parse_csv(const std::string& filename) {
 double predict_v_peak(double M_bar_kg, double h_R_m, double h_z_m, double kappa_area) {
     if (h_R_m <= 0.0 || h_z_m <= 0.0) return 0.0;
     const double N_baryons = M_bar_kg / meas::m_p;
-    const double kg_m = B::koppa_per_baryon * N_baryons;   // = G M / c^2 (DERIVED)
+    const double kg_m = B::Om_per_proton * N_baryons;   // = G M / c^2 (DERIVED)
     double max_v = 0.0;
     const int steps = 100;
     for (int i = 1; i <= steps; ++i) {
@@ -306,7 +306,7 @@ int main(int argc, char** argv) {
     std::cout << "[" << (pass_btfr?"PASS":"FAIL") << "] BTFR slope ~ 4  (got "
               << std::setprecision(2) << btfr_sdt << ")\n";
     std::cout << "\nCertification: CALIBRATED (1 fitted parameter: kappa_area, tuned to\n"
-              << "175 M_sun/pc^2). Gravitational coupling koppa_per_baryon is DERIVED.\n"
+              << "175 M_sun/pc^2). Gravitational coupling Om_per_proton is DERIVED.\n"
               << "Zero-parameter status is NOT yet achieved for galaxy rotation.\n";
     return 0;
 }

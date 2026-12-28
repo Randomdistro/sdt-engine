@@ -56,7 +56,7 @@ int main() {
       std::printf("     worst difference %.1e -> %s\n\n", worst, worst < 1e-12 ? "confirmed" : "rejected"); }
     // ---- S5 (E8): decomposition of the demo's Sun census
     { const double G = 6.67430e-11, GMS = 1.32712440018e20, MS_demo = 1.989e30;                   // [MEASURED-INPUT, CODATA 2018 G; IAU 2015 GM_Sun; demo's mass]
-      double kb = bridge::koppa_per_baryon, kGM = GMS / (c * c), Q = (kGM / kb) / ((GMS / G) / M::m_p), lam = M::hbar / (M::m_p * c), red = M::R_p / (4 * lam), d = std::fabs(Q / red - 1);
+      double kb = bridge::Om_per_proton, kGM = GMS / (c * c), Q = (kGM / kb) / ((GMS / G) / M::m_p), lam = M::hbar / (M::m_p * c), red = M::R_p / (4 * lam), d = std::fabs(Q / red - 1);
       double demo = (bridge::koppa_Sun_from_precession / kb) / (MS_demo / M::m_p);
       std::printf("[S5] Q = (koppa_GM/koppa_b)/(M_GM/m_p) = %.9f ; R_p/(4 hbar/(m_p c)) = %.9f ; relative %.1e -> %s\n", Q, red, Q / red - 1, d < 1e-12 ? "confirmed" : "rejected");
       std::printf("     l_P^2 against hbar G/c^3: relative %.2e (stored l_P precision)\n", M::l_P * M::l_P / (M::hbar * G / (c * c * c)) - 1);

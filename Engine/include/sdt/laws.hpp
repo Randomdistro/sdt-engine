@@ -102,7 +102,7 @@ namespace measured {
     // input_dependency:      SDT Om/wake length scale; W+1 in the proton form
     // class:                 DERIVED RELATION; stored numerical reference
     // implementation_scope: closure_floor(Om, wake) implements the exact relation.
-    //                        The current bridge::Om_per_baryon uses stored l_P,
+    //                        The current bridge::Om_per_proton uses stored l_P,
     //                        so lP_from_closure_floor is a consistency check of that
     //                        bridge, not an independent numerical determination.
     //                        FLM06's failed Clearing route is route-specific;
@@ -113,7 +113,7 @@ namespace measured {
     //                        (2.612280e-70 m² × 2.694400e25 m³/s³) / 1.054572e-34 J·s
     //                        = 7.03853e-45 / 1.054572e-34 = 6.6743e-11 m³ kg⁻¹ s⁻². G therefore
     //                        enters this header numerically through ℓ_P, N, P_conv and
-    //                        Om_per_baryon even though no G symbol exists. Tier of the STORED
+    //                        Om_per_proton even though no G symbol exists. Tier of the STORED
     //                        NUMBER: CALIBRATED(1) (Axiom R1; the FLM06 Clearing derivation failed;
     //                        the closure relation above is a consistency check). Record:
     //                        Investigations/FIELD_ADVERSARIAL_REVIEW_2026-10-16.md (H4).
@@ -1128,32 +1128,32 @@ namespace bridge {
     // Compton-wake substitution hbar/(m_p*c), which is comparison-only.
     inline constexpr int proton_wake_seats = 3 + 1;
     inline constexpr double proton_wake = R_p / proton_wake_seats;
-    inline constexpr double Om_per_baryon = l_P * l_P / proton_wake;
+    inline constexpr double Om_per_proton = l_P * l_P / proton_wake;
     // provenance_status:     SDT geometric closure
     // input_dependency:      l_P, measured R_p, topological W+1=4
     // class:                 COMPUTED from supplied lengths
     // closure_scope:         inverse and forward evaluations share the same
     //                        supplied length; their agreement checks consistency.
 
-    /// Baryon count from zk²=1
+    /// Proton-mass count from zk²=1
     ///
     /// For any body with observed orbital velocity v at radius R:
     ///   Om_body = v² R / c²           [bridge law — no G, no M]
-    ///   N_bar  = Om_body / Om_per_baryon
+    ///   N_p    = Om_body / Om_per_proton
     ///
-    /// This is the pure SDT baryon census. M_Sun in kg is NEVER needed.
+    /// This is the pure SDT census in proton masses. M_Sun in kg is NEVER needed.
     /// The only inputs are: v [m/s], R [m], and the base invariants.
     ///
-    [[nodiscard]] constexpr auto N_baryons_from_Om(
+    [[nodiscard]] constexpr auto N_protons_from_Om(
         double v_orbital_ms, double R_orbit_m
     ) noexcept -> double {
         double Om_body = v_orbital_ms * v_orbital_ms * R_orbit_m / (c * c);
-        return Om_body / Om_per_baryon;
+        return Om_body / Om_per_proton;
     }
 
-    /// Baryon count from pre-computed Om
-    [[nodiscard]] constexpr auto N_baryons(double Om_body) noexcept -> double {
-        return Om_body / Om_per_baryon;
+    /// Proton-mass count from pre-computed Om
+    [[nodiscard]] constexpr auto N_protons(double Om_body) noexcept -> double {
+        return Om_body / Om_per_proton;
     }
 
     // ─── CR17 / CR08 / B15 — release standing-equilibrium scale ────────
@@ -1228,7 +1228,7 @@ namespace bridge {
         ) noexcept -> double {
             return c * std::sqrt(
                 (8.0 * std::numbers::pi / 3.0)
-                * Om_per_baryon
+                * Om_per_proton
                 * baryon_count_m3
             );
         }
@@ -1543,7 +1543,6 @@ namespace bridge {
     inline constexpr double koppa_Sun       = Om_Sun;
     inline constexpr double koppa_Earth     = Om_Earth;
     inline constexpr double koppa_Moon      = Om_Moon;
-    inline constexpr double koppa_per_baryon = Om_per_baryon;
     inline const double koppa_Sun_from_precession = Om_Sun_from_precession;
     [[nodiscard]] constexpr auto koppa(double v_surface, double R) noexcept -> double {
         return Om(v_surface, R);
@@ -1557,8 +1556,8 @@ namespace bridge {
     [[nodiscard]] constexpr auto radial_acceleration_from_koppa(double Om_length, double r) noexcept -> double {
         return radial_acceleration_from_Om(Om_length, r);
     }
-    [[nodiscard]] constexpr auto N_baryons_from_koppa(double v, double R) noexcept -> double {
-        return N_baryons_from_Om(v, R);
+    [[nodiscard]] constexpr auto N_protons_from_koppa(double v, double R) noexcept -> double {
+        return N_protons_from_Om(v, R);
     }
     [[nodiscard]] constexpr auto r_isco_from_koppa(double Om_tot) noexcept -> double {
         return r_isco_from_Om(Om_tot);
@@ -2956,8 +2955,8 @@ namespace depth_closure {
     /// = 2.123e-6, equal to the observed GM/(c²R) to 0.03% (a consequence)
     inline const double z_spectral_Sun = bridge::Om_Sun / R_Sun;
 
-    /// C5: spation closure floor (Om form): ℓ_P = √(Om_baryon · ƛ_p)
-    /// with Om_baryon = bridge::Om_per_baryon and ƛ_p = bridge::proton_wake.
+    /// C5: spation closure floor (Om form): ℓ_P = √(Om_p · ƛ_p)
+    /// with Om_p = bridge::Om_per_proton and ƛ_p = bridge::proton_wake.
     /// Exact geometric relation, mass-independent (FLM06 §3b).
     /// The generic function accepts Om and wake as lengths. The convenience
     /// value below uses a bridge constructed from stored l_P and therefore
@@ -2966,7 +2965,7 @@ namespace depth_closure {
         return std::sqrt(Om * wake);
     }
     inline const double lP_from_closure_floor =
-        closure_floor(bridge::Om_per_baryon, bridge::proton_wake);
+        closure_floor(bridge::Om_per_proton, bridge::proton_wake);
     // ≈ 1.616e-35 m = ℓ_P  (by construction — identity)
 
     /// C6: lumiopause radius — a SURFACE-AREA condition where the solar flux

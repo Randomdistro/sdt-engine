@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MM03 — Law-III / micro candidates for koppa_per_baryon without promoting l_P<->G."""
+"""MM03 — Law-III / micro candidates for Om_per_proton without promoting l_P<->G."""
 from __future__ import annotations
 
 import math
@@ -26,7 +26,7 @@ def rel(a, b):
 
 
 def main() -> int:
-    print("MM03 Law-III / micro origin screen for koppa_per_baryon")
+    print("MM03 Law-III / micro origin screen for Om_per_proton")
     print("pre-reg: MM03_PRE_REGISTRATION.md")
 
     k0 = (L_P * L_P * C * M_P) / HBAR
@@ -71,7 +71,7 @@ def main() -> int:
 
     # Honesty park
     print("  No Law-III/micro route matches K0 without l_P or G-encoding.")
-    print("  Engine formula remains: koppa_per_baryon = l_P^2*c*m_p/hbar")
+    print("  Engine formula remains: Om_per_proton = l_P^2*c*m_p/hbar")
     print("  with disclosed risk_flag: CODATA l_P encodes G.")
     print("STATUS MM03_KOPPA_ORIGIN_PARKED_OPEN")
     return 0  # parked open is a completed adjudication, not instrument fail

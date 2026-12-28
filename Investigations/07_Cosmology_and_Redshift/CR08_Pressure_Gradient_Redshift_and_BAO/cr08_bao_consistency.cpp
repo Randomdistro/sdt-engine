@@ -69,7 +69,7 @@ struct Closure {
 ) noexcept -> double {
     return measured::c * std::sqrt(
         (8.0 * std::numbers::pi / 3.0)
-        * bridge::koppa_per_baryon
+        * bridge::Om_per_proton
         * baryon_count_m3
     );
 }
@@ -85,7 +85,7 @@ struct Closure {
         const double r =
             (static_cast<double>(index) + 0.5) * step;
         sum += 4.0 * std::numbers::pi * r * r
-            * baryon_count_m3 * bridge::koppa_per_baryon * step;
+            * baryon_count_m3 * bridge::Om_per_proton * step;
     }
     return sum;
 }
@@ -123,7 +123,7 @@ struct Closure {
     );
     double rate = measured::c * std::sqrt(
         (4.0 * std::numbers::pi / 3.0)
-        * bridge::koppa_per_baryon * count
+        * bridge::Om_per_proton * count
     );
     if (use_escape) {
         rate *= std::numbers::sqrt2;

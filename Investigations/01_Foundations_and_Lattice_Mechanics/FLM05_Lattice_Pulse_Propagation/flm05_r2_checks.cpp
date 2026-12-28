@@ -53,7 +53,7 @@ int main() {
 
     // T2
     double k = bridge::k_proton_surface, z1 = 1.0 / (k * k), z2 = re / Rp, rel = std::fabs(z1 - z2) / z2;
-    double kb = bridge::koppa_per_baryon, zb = kb / Rp;
+    double kb = bridge::Om_per_proton, zb = kb / Rp;
     double lam_p = hb / (mp * c), hier_ep = al * (lam_p / lP) * (lam_p / lP) / (me / mp), r_ratio = re / kb;
     std::printf("[T2] k(R_p) = %.6f ; 1/k^2 = %.6f ; r_e/R_p = %.6f ; rel diff %.2e -> stray-form criterion (>1e-3) %s\n", k, z1, z2, rel, rel > 1e-3 ? "MET (forms differ)" : "not met (forms agree)");
     std::printf("     k^2 r_e = %.6e m (= R_p to the engine's rounding: the k-ladder gives koppa_H = R_p/k^2 = r_e = %.6e m)\n", k * k * re, re);

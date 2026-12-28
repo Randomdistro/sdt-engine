@@ -134,7 +134,7 @@ int main() {
         const double N = (n_b0 * M::m_p) / rho_rad;
         const double n_b = n_b0 * N * N * N;
         const double cs = M::c / std::sqrt(3.0 * (1.0 + 0.75));
-        const double Gamma = M::c * std::sqrt((8.0 * PI / 3.0) * sdt::laws::bridge::koppa_per_baryon * n_b);
+        const double Gamma = M::c * std::sqrt((8.0 * PI / 3.0) * sdt::laws::bridge::Om_per_proton * n_b);
         const double Leq = cs / (2.0 * Gamma);
         const double present = N * Leq;
         constexpr double Mpc = 3.0856775814913673e22;

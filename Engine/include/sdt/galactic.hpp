@@ -778,7 +778,7 @@ namespace regime_bar {
  * scalar). This chain requires no G and no kg — only v, R, and c.
  *
  * From bridge namespace: koppa_Sun = R_Sun / (k_Sun × k_Sun) ≈ 1477 m
- *                        koppa_per_baryon = ℓ_P² / (R_p/4) ≈ 1.242e-54 m
+ *                        Om_per_proton = ℓ_P² / (R_p/4) ≈ 1.242e-54 m
  *
  * @param M_bar_Msun  Baryonic mass [M☉]
  * @return Galactic Koppa Ϟ_gal [m]
@@ -804,7 +804,7 @@ namespace regime_bar {
  * @return Number of baryons
  */
 [[nodiscard]] inline double n_baryons(double koppa_m) noexcept {
-    return B::N_baryons(koppa_m);
+    return B::N_protons(koppa_m);
 }
 
 
@@ -1455,7 +1455,7 @@ static constexpr double Sigma_sat_SI_DEPRECATED =
     res.optical_depth    = radial_eclipse_optical_depth(res.horizontal_column_kg_m2, m_p);
     res.eclipse_fraction = radial_eclipse_fraction(res.optical_depth);
     const double N_baryons = galaxy.baryonic_mass_kg / m_p;
-    const double kg_m      = B::koppa_per_baryon * N_baryons;
+    const double kg_m      = B::Om_per_proton * N_baryons;
     double max_v = 0.0;
     for (int i = 1; i <= 100; ++i) {
         const double r_test  = i * (5.0 * galaxy.radial_scale_length_m) / 100.0;

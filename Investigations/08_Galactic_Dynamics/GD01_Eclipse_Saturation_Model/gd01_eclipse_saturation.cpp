@@ -91,8 +91,8 @@ static constexpr int N_GAL = (int)(sizeof(sparc)/sizeof(sparc[0]));
 
 // Local aliases for reporting
 static constexpr double koppa_Sun = B::koppa_Sun;
-static constexpr double koppa_per_baryon = B::koppa_per_baryon;
-static constexpr double N_bar_Sun_zk2 = koppa_Sun / koppa_per_baryon;
+static constexpr double Om_per_proton = B::Om_per_proton;
+static constexpr double N_bar_Sun_zk2 = koppa_Sun / Om_per_proton;
 static constexpr double a_0_SDT = G::a_0_SDT;
 static constexpr double Sigma_sat_Msun_pc2 = G::Sigma_sat_Msun_pc2_DEPRECATED;
 static constexpr double Sigma_sat_SI = G::Sigma_sat_SI_DEPRECATED;
@@ -109,7 +109,7 @@ int main() {
     // ── STEP 1-3: Derive Ϟ chain ──────────────────────────────────────
     printf("── zk²=1 BARYON COUNT DERIVATION (no G, no M_Sun) ──────────\n\n");
     printf("  Ϟ_per_baryon = l_P² c m_p / ℏ   [Planck definition: G = l_P²c³/ℏ]\n");
-    printf("               = %.4e m / baryon\n\n", koppa_per_baryon);
+    printf("               = %.4e m / baryon\n\n", Om_per_proton);
     printf("  Ϟ_Sun = R_Sun / k_Sun² (zk²=1 at solar surface, k_Sun=686.3)\n");
     printf("        = %.4f m\n", koppa_Sun);
     printf("  N_bar_Sun = Ϟ_Sun / Ϟ_per_baryon = %.4e\n", N_bar_Sun_zk2);
@@ -124,7 +124,7 @@ int main() {
     printf("  Σ_sat (MW calibrated) = %.1f M_Sun/pc²\n", Sigma_sat_Msun_pc2);
     printf("        = %.4e kg/m²\n\n", Sigma_sat_SI);
 
-    double G_derived = K::c * K::c * koppa_per_baryon / K::m_p;
+    double G_derived = K::c * K::c * Om_per_proton / K::m_p;
     printf("  CONSEQUENCE: c² Ϟ_per_baryon / m_p = G = %.4e m³/(kg·s²)\n",
            G_derived);
     printf("  (G emerges from l_P, c, m_p, ℏ — never imported)\n\n");

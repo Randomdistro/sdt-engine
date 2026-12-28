@@ -34,8 +34,8 @@ constexpr double PI = std::numbers::pi, DEG = PI / 180.0;
 const double PC_M = measured::AU * 648000.0 / PI, KPC_M = 1000.0 * PC_M;     // exact parsec definition
 const double LP = measured::l_P;
 const double V_P = law_IV::V_disp_p;                                          // proton exclusion volume [m^3]
-const double KOPPA_B = bridge::koppa_per_baryon;                              // comparison route only
-const double N_SUN = bridge::N_baryons(bridge::koppa_Sun);                    // baryons per solar mass, no kilograms
+const double KOPPA_B = bridge::Om_per_proton;                              // comparison route only
+const double N_SUN = bridge::N_protons(bridge::koppa_Sun);                    // baryons per solar mass, no kilograms
 constexpr double EPS = 0.03;                                                  // Plummer softening [kpc]
 constexpr int NP_TOTAL = 1000000;
 constexpr double ARM_CONTRAST = 1.32, R0 = 8.15;

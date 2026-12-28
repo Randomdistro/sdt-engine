@@ -22,7 +22,7 @@ int main(){
   { std::vector<Body> B={{1.0,0,{0,0,0},{0,0,0}},{3.0,0,{2,0,0},{0,0,0}}}; bool h; auto a=acc(B,c2,h); double s=std::fabs(B[0].k*a[0][0]+B[1].k*a[1][0])/std::fabs(B[0].k*a[0][0]);
     std::vector<Body> B2={{1.0,0,{0,0,0},{0,0,0}},{3.0,0,{4,0,0},{0,0,0}}}; auto b=acc(B2,c2,h); double sc=a[0][0]/b[0][0];
     bool ok=s<1e-14&&std::fabs(sc-4)<1e-12; std::printf("[V0] pair symmetry %.1e ; r doubling scales a by %.12f (expect 4) -> %s\n",s,sc,ok?"met":"NOT MET"); bad+=!ok;
-    double kk=sdt::laws::bridge::koppa_per_baryon, cc=sdt::laws::measured::c; std::printf("     dimensions: c^2 koppa_b / (1 m)^2 = %.3e m/s^2 (one baryon at 1 m)\n",cc*cc*kk); }
+    double kk=sdt::laws::bridge::Om_per_proton, cc=sdt::laws::measured::c; std::printf("     dimensions: c^2 koppa_b / (1 m)^2 = %.3e m/s^2 (one baryon at 1 m)\n",cc*cc*kk); }
   std::vector<double> pdr,ldr;
   auto inv=[&](std::vector<Body>&B0,std::vector<Body>&B1){ V p0=P(B0),p1=P(B1),l0=Lm(B0),l1=Lm(B1); double sp=0,sl=0,np=0,nl=0; for(auto&b:B0){np+=b.k*nrm(b.v); nl+=b.k*nrm(b.r)*nrm(b.v);} sp=nrm(sub(p1,p0))/np; sl=nrm(sub(l1,l0))/nl; pdr.push_back(sp); ldr.push_back(sl); };
   // V1 circular two-body: equal k=0.5 each, separation 1 -> relative orbit omega^2 = c2*(k1+k2)/r^3

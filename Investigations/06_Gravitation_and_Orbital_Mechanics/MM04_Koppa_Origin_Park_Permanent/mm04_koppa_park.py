@@ -25,7 +25,7 @@ def rel(a, b):
 
 
 def main() -> int:
-    print("MM04 koppa_per_baryon independent-route screen + permanent park gate")
+    print("MM04 Om_per_proton independent-route screen + permanent park gate")
     print("pre-reg: OUTSTANDING_CLOSURE_43_PRE_REGISTRATION.md")
 
     k0 = (L_P * L_P * C * M_P) / HBAR
@@ -65,7 +65,7 @@ def main() -> int:
         return 0
 
     print("STATUS MM04_PARKED_PERMANENT")
-    print("  PUBLIC CLAIM BAN: do not state koppa_per_baryon is Law-III derived.")
+    print("  PUBLIC CLAIM BAN: do not state Om_per_proton is Law-III derived.")
     print("  Engine identity remains MEASURED/SHARED via l_P<->G risk_flag.")
     print("  Reopen only with new axiom or lattice simulation pre-registration.")
     return 0

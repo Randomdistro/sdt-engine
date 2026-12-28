@@ -106,7 +106,7 @@ static constexpr double koppa_Sun = B::koppa_Sun;   // 1477.046 m
 //   Inputs: l_P, c, m_p, ℏ — all in laws.hpp::measured.
 //   No G imported. No M_Sun. No orbital mass measurement.
 //
-static constexpr double koppa_per_baryon = B::koppa_per_baryon;
+static constexpr double Om_per_proton = B::Om_per_proton;
 // = 1.2421e-54 m / baryon
 
 // Step 3: Baryon count from zk²=1 — pure SDT census
@@ -116,14 +116,14 @@ static constexpr double koppa_per_baryon = B::koppa_per_baryon;
 //   Ϟ_Sun = 1477 m
 //   N_bar_Sun = Ϟ_Sun / Ϟ_per_baryon = 1477 / 1.242e-54 = 1.189e57
 //   (Matches M_Sun/m_p — but derived without M_Sun in kg)
-static constexpr double N_bar_Sun_zk2 = koppa_Sun / koppa_per_baryon;
+static constexpr double N_bar_Sun_zk2 = koppa_Sun / Om_per_proton;
 // = 1.1892e57  (same as M_Sun/m_p, derived purely from SDT)
 
 // Step 4: Ϟ_gal from baryon count (both routes now equivalent)
 [[nodiscard]] static double koppa_gal(double M_bar_msun) noexcept {
-    // Convert solar-unit baryonic mass to Ϟ via SDT koppa_per_baryon
+    // Convert solar-unit baryonic mass to Ϟ via SDT Om_per_proton
     // M_bar_msun × N_bar_Sun_zk2 gives baryon count in units of N_bar_Sun,
-    // then × koppa_per_baryon gives Ϟ in metres.
+    // then × Om_per_proton gives Ϟ in metres.
     // Equivalently: koppa_gal = M_bar_msun × koppa_Sun (scales linearly)
     return M_bar_msun * koppa_Sun;
 }
@@ -226,7 +226,7 @@ int main() {
     // ── STEP 1-3: Derive Ϟ chain ──────────────────────────────────────
     printf("── zk²=1 BARYON COUNT DERIVATION (no G, no M_Sun) ──────────\n\n");
     printf("  Ϟ_per_baryon = l_P² c m_p / ℏ   [Planck definition: G = l_P²c³/ℏ]\n");
-    printf("               = %.4e m / baryon\n\n", koppa_per_baryon);
+    printf("               = %.4e m / baryon\n\n", Om_per_proton);
     printf("  Ϟ_Sun = R_Sun / k_Sun² (zk²=1 at solar surface, k_Sun=686.3)\n");
     printf("        = %.4f m\n", koppa_Sun);
     printf("  N_bar_Sun = Ϟ_Sun / Ϟ_per_baryon = %.4e\n", N_bar_Sun_zk2);
@@ -241,7 +241,7 @@ int main() {
     printf("  Σ_sat (MW calibrated) = %.1f M_Sun/pc²\n", Sigma_sat_Msun_pc2);
     printf("        = %.4e kg/m²\n\n", Sigma_sat_SI);
 
-    double G_derived = K::c * K::c * koppa_per_baryon / K::m_p;
+    double G_derived = K::c * K::c * Om_per_proton / K::m_p;
     printf("  CONSEQUENCE: c² Ϟ_per_baryon / m_p = G = %.4e m³/(kg·s²)\n",
            G_derived);
     printf("  (G emerges from l_P, c, m_p, ℏ — never imported)\n\n");

@@ -1067,7 +1067,7 @@ private:
                 if (aggregate_far_field) {
                     if (capture_details) result.relation_count += 49U;
                     pair_acceleration = body_delta * (
-                        c2 * sdt::laws::bridge::koppa_per_baryon
+                        c2 * sdt::laws::bridge::Om_per_proton
                         * definition_.bodies[source].baryons
                         / (body_distance * body_distance * body_distance)
                     );
@@ -1174,7 +1174,7 @@ private:
                         );
                         const Vec3 acceleration = axis * (
                             target_fraction * c2
-                            * sdt::laws::bridge::koppa_per_baryon
+                            * sdt::laws::bridge::Om_per_proton
                             * source_baryons
                             * visible_solid_angle / area
                         );
@@ -1234,7 +1234,7 @@ private:
                     - evaluation_states[target].position;
                 const double distance = sdt::dynamics::norm(instantaneous);
                 result.point_accelerations[target] += instantaneous * (
-                    c2 * sdt::laws::bridge::koppa_per_baryon
+                    c2 * sdt::laws::bridge::Om_per_proton
                     * definition_.bodies[source].baryons
                     / (distance * distance * distance)
                 );

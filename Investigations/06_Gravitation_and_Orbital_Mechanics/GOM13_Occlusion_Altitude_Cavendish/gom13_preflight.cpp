@@ -67,9 +67,9 @@ int main() {
     // proportional to occluder cross-section budget, which aggregates per baryon).
     // Fraction of Earth's own occlusion budget contributed by air above h:
     //   M_atm(h) = 4 pi R_E^2 sigma(h); delta_mass(h) = koppa_atm(h) / koppa_Earth
-    //   koppa_atm = koppa_per_baryon * M_atm/m_p
+    //   koppa_atm = Om_per_proton * M_atm/m_p
     std::printf("  G2 inputs: sigma0 = %.0f kg/m^2, H = %.0f m,\n", sigma0, H_bar);
-    std::printf("  koppa_per_baryon = %.4e m (bridge; header discloses: CODATA l_P\n", bridge::koppa_per_baryon);
+    std::printf("  Om_per_proton = %.4e m (bridge; header discloses: CODATA l_P\n", bridge::Om_per_proton);
     std::printf("  conventionally encodes G — \"disclosed, not laundered\")\n\n");
 
     std::printf("  %-10s  %14s  %14s  %14s\n",
@@ -81,7 +81,7 @@ int main() {
         double G1    = std::sin(dip);                       // PROMPT 3.2 geometric law
         double sig   = sigma0 * std::exp(-h / H_bar);
         double M_atm = 4.0 * std::numbers::pi * R_E * R_E * sig;
-        double kop_a = bridge::koppa_per_baryon * (M_atm / m_p);
+        double kop_a = bridge::Om_per_proton * (M_atm / m_p);
         double G2    = kop_a / koppa_E;                     // mass-proportional
         if (h == 0.0)      g2_0 = G2;
         if (h == 40000.0) { g1_40 = G1; g2_40 = G2; }

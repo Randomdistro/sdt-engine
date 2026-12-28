@@ -200,7 +200,7 @@ static bool write_website_data(
         << "    \"electron_c_boundary_m\": " << measured::r_e << ",\n"
         << "    \"proton_radius_m\": " << measured::R_p << ",\n"
         << "    \"speed_of_light_m_s\": " << measured::c << ",\n"
-        << "    \"koppa_per_baryon_m\": " << bridge::koppa_per_baryon << ",\n"
+        << "    \"koppa_per_baryon_m\": " << bridge::Om_per_proton << ",\n"
         << "    \"relay_lock_fraction\": "
         << law_IV::convergence_floor::engaged_volume_fraction << ",\n"
         << "    \"wake_fraction\": " << atomic::dodecardinal::wake_fraction << ",\n"

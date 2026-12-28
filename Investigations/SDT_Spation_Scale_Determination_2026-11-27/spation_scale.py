@@ -15,7 +15,7 @@ V1a = abs(RCMB / LP_STORED - 5.894e61) / 5.894e61 < 1e-3
 kb = LP_STORED ** 2 / W; V1b = abs(kb - 1.2419e-54) / 1.2419e-54 < 2e-3
 def slope(f, s=1e-33, h=1e-3): return (math.log(f(s * math.exp(h))) - math.log(f(s * math.exp(-h)))) / (2 * h)
 V2 = all(abs(slope(f) - e) < 1e-6 for f, e in ((lambda s: s * s, 2), (lambda s: 1 / s, -1), (lambda s: 7.0, 0)))
-p("V1: N=%.3e (%s), koppa_per_baryon=%.4e m (%s); V2 slope recovery %s" % (RCMB / LP_STORED, V1a, kb, V1b, V2))
+p("V1: N=%.3e (%s), Om_per_proton=%.4e m (%s); V2 slope recovery %s" % (RCMB / LP_STORED, V1a, kb, V1b, V2))
 if not (V1a and V1b and V2): p("Validation not met: no routes reported."); sys.exit(1)
 
 # ---- routes ----
@@ -40,7 +40,7 @@ obs = {
  "BAO hop fraction N_BAO/N_total": lambda s: (RD / (CS * s)) / NTOT(s),
  "G_out = c^2 s^2 / (w m_p)": lambda s: C ** 2 * s ** 2 / (W * MP),
  "P_conv = N u_CMB (Pa)": lambda s: NTOT(s) * UCMB,
- "koppa_per_baryon s^2/w (m)": lambda s: s ** 2 / W,
+ "Om_per_proton s^2/w (m)": lambda s: s ** 2 / W,
  "V_disp_e = 3 m_e c^2 s/(u_CMB R_CMB) (m^3)": lambda s: 3 * ME * C ** 2 * s / (UCMB * RCMB),
 }
 p("\n== sensitivity d ln O / d ln s over s in [1e-36, 1e-30] ==")

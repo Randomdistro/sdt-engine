@@ -25,7 +25,7 @@ namespace {
 
 using namespace sdt::laws;
 constexpr double PI = std::numbers::pi;
-const double N_SUN = bridge::N_baryons(bridge::koppa_Sun);
+const double N_SUN = bridge::N_protons(bridge::koppa_Sun);
 constexpr double K_ARM = 1.32;
 
 std::string slurp(const std::string& fn) { std::ifstream f(fn, std::ios::binary); std::stringstream ss; ss << f.rdbuf(); return ss.str(); }

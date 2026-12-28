@@ -82,7 +82,7 @@ int main() {
           hbar / (m_P_ext * c), true  },
 
         { "3 Koppa geo-mean", "sqrt(koppa_b . lambda_p)",
-          depth_closure::lP_from_closure_floor,          // engine: sqrt(koppa_per_baryon * proton_wake)
+          depth_closure::lP_from_closure_floor,          // engine: sqrt(Om_per_proton * proton_wake)
           depth_closure::lP_from_closure_floor, false },
 
         { "4 Holographic",    "R_CMB / sqrt(S/4pi)",

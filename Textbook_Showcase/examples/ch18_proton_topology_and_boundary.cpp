@@ -156,7 +156,7 @@ int main() {
     {
         const double lam = M::R_p / 4.0;
         const double koppa_b = M::l_P * M::l_P / lam;
-        tb::check("T4", "engine koppa_per_baryon = l_P^2/(R_p/4)", sdt::laws::bridge::koppa_per_baryon, koppa_b, 1e-14);
+        tb::check("T4", "engine Om_per_proton = l_P^2/(R_p/4)", sdt::laws::bridge::Om_per_proton, koppa_b, 1e-14);
         tb::check("T4", "sqrt(koppa_b R_p/4) returns the stored l_P (inverse evaluation)", std::sqrt(koppa_b * lam), M::l_P, 1e-14);
         const double legacy = M::l_P * M::l_P * M::m_p * M::c / M::hbar;
         const double Cg = M::R_p / (4.0 * M::hbar / (M::m_p * M::c));

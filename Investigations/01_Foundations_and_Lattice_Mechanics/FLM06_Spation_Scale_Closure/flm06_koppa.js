@@ -9,15 +9,15 @@ const L=x=>x.toExponential(5);
 
 // Engine path: measured proton boundary and topological W+1; constants below are comparisons.
 const protonWake = R_p/(3+1);
-const koppa_per_baryon = lP*lP/protonWake;
+const Om_per_proton = lP*lP/protonWake;
 const lam_Cp = hbar/(m_p*c);            // proton coherence wake (reduced Compton)
-console.log("koppa_per_baryon ϟ_b =", L(koppa_per_baryon), "m   (= G·m_p/c² =", L(G*m_p/c/c),")");
+console.log("Om_per_proton ϟ_b =", L(Om_per_proton), "m   (= G·m_p/c² =", L(G*m_p/c/c),")");
 console.log("proton wake ƛ_p      =", L(protonWake), "m");
 console.log("R_p (measured)        =", L(R_p), "m   = ƛ_p ×", (R_p/protonWake).toFixed(4), "(= W+1 = 4, trefoil)\n");
 
 console.log("=== THE KOPPA RESTATEMENT OF THE PLANCK FLOOR ===");
 console.log("Planck (ref):  ℓ_P = √(ℏG/c³)          =", L(Math.sqrt(hbar*G/c/c/c)));
-const gm = Math.sqrt(koppa_per_baryon*protonWake);
+const gm = Math.sqrt(Om_per_proton*protonWake);
 console.log("KOPPA form:    ℓ_P = √(ϟ_b · ƛ_p)       =", L(gm), "  ×ℓ_P:", (gm/lP).toFixed(6));
 console.log("               i.e. ℓ_P = GEOMETRIC MEAN of a c-boundary (koppa) and a wake\n");
 
@@ -29,7 +29,7 @@ for(const [nm,m] of [["electron",9.109e-31],["proton",m_p],["1 GeV",1.783e-27],[
 console.log("  -> √(ϟ·ƛ) = ℓ_P for EVERY mass: the m cancels. ℓ_P is where ϟ = ƛ (the crossover).\n");
 
 console.log("=== via the proton wake R_p + topology W+1=4 (no explicit ƛ) ===");
-const fromRp = Math.sqrt(koppa_per_baryon*R_p/4.0);
+const fromRp = Math.sqrt(Om_per_proton*R_p/4.0);
 console.log("  ℓ_P = √(ϟ_b · R_p/(W+1)) = √(ϟ_b · R_p/4) =", L(fromRp), "  ×ℓ_P:", (fromRp/lP).toFixed(6));
 console.log("  (ƛ_p is R_p/4 in this path; the forward check shares the supplied lP)\n");
 

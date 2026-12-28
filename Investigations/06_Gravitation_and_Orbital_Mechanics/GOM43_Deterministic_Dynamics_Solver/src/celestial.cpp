@@ -1692,7 +1692,7 @@ private:
                 );
                 const double koppa =
                     definition_.bodies[source].baryons_double
-                    * sdt::laws::bridge::koppa_per_baryon;
+                    * sdt::laws::bridge::Om_per_proton;
                 const Vec3 base = normal * (
                     definition_.pressure_scale * c * c * koppa
                     / (distance * distance)
@@ -1738,7 +1738,7 @@ private:
                 const double distance = sdt::dynamics::norm(displacement);
                 const double koppa =
                     definition_.bodies[source].baryons_double
-                    * sdt::laws::bridge::koppa_per_baryon;
+                    * sdt::laws::bridge::Om_per_proton;
                 result.point_accelerations[target] =
                     result.point_accelerations[target]
                     + displacement * (
@@ -2165,7 +2165,7 @@ private:
             }
             const double koppa =
                 definition_.bodies[source].baryons_double
-                * sdt::laws::bridge::koppa_per_baryon;
+                * sdt::laws::bridge::Om_per_proton;
             acceleration = acceleration + directions[source] * (
                 definition_.pressure_scale * c * c * koppa
                 * (1.0 - shield_fraction)

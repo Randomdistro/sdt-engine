@@ -77,7 +77,7 @@ def main() -> int:
     # ------------------------------------------------------------------
     section("MM03 koppa origin")
     k0 = L_P * L_P * C * M_P / HBAR
-    print(f"  koppa_per_baryon = {k0:.6e} m  (engine IDENTITY with l_P risk)")
+    print(f"  Om_per_proton = {k0:.6e} m  (engine IDENTITY with l_P risk)")
     results["MM03"] = "PARKED_PERMANENT"
     print("  STATUS PARKED_PERMANENT — public claims must disclose l_P<->G risk")
     print("  BAN: 'koppa derived from Law III occlusion' without new lattice proof")

@@ -33,7 +33,7 @@ using namespace sdt::laws;
 constexpr double PI = std::numbers::pi, DEG = PI / 180.0;
 const double KPC_M = 1000.0 * measured::AU * 648000.0 / PI;       // exact parsec definition
 const double C_MS  = measured::c;                                  // m/s
-const double KOPPA_B = bridge::koppa_per_baryon;                   // m per baryon
+const double KOPPA_B = bridge::Om_per_proton;                   // m per baryon
 
 constexpr double R0 = 8.15, THETA0 = 236.0, THETA0_ERR = 7.0;      // Reid 2019 (kpc, km/s)
 constexpr double EPS = 0.03;                                       // Plummer softening [kpc]

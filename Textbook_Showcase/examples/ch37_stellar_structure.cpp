@@ -100,7 +100,7 @@ int main() {
     tb::heading("T3 reduced stationary structure under the native source-length acceleration");
     {
         const double Gleg = M::l_P * M::l_P * c * c * c / M::hbar;
-        const double Geff = c * c * sdt::laws::bridge::koppa_per_baryon / M::m_p;
+        const double Geff = c * c * sdt::laws::bridge::Om_per_proton / M::m_p;
         const double Cg = M::R_p / sdt::laws::law_III::R_p_lock;
         tb::check("T3a", "G_eff / (l_P^2 c^3/hbar) = 1/C_g", Geff / Gleg, 1.0 / Cg, 1e-14);
         // Sun's source strength from the ephemeris constants (Horizons object data), km^3/s^2 -> m
@@ -112,7 +112,7 @@ int main() {
             while (std::getline(f, line)) if (line.rfind("Sun,", 0) == 0) GMsun = std::stod(line.substr(4));
         }
         const double varpi_sun = GMsun * 1e9 / (c * c);
-        const double Nb = varpi_sun / sdt::laws::bridge::koppa_per_baryon, Mass = Nb * M::m_p;
+        const double Nb = varpi_sun / sdt::laws::bridge::Om_per_proton, Mass = Nb * M::m_p;
         tb::note("varpi_sun = %.6f m ; N_b = %.6e baryons ; structural mass equivalent = %.6e kg", varpi_sun, Nb, Mass);
         auto model = [&](double Mt, double R, double* rhoc, double* Pc, double* K, double* a_out) {
             const LE le = lane_emden(3.0);
@@ -135,7 +135,7 @@ int main() {
             const double P = Pc * std::pow(th, 4.0), rho = rhoc * std::pow(th, 3.0);
             const double dPdr = Pc * 4.0 * std::pow(th, 3.0) * dth / a;
             const double Menc = 4.0 * kPi * a * a * a * rhoc * (-xi * xi * dth);
-            const double varpi_enc = (Menc / M::m_p) * sdt::laws::bridge::koppa_per_baryon;
+            const double varpi_enc = (Menc / M::m_p) * sdt::laws::bridge::Om_per_proton;
             const double g = c * c * varpi_enc / (r * r);
             worst = std::fmax(worst, std::fabs(dPdr / (-rho * g) - 1.0));
             (void)P;
@@ -161,7 +161,7 @@ int main() {
             std::getline(f, line);
             while (std::getline(f, line)) if (line.rfind("Sun,", 0) == 0) GMsun = std::stod(line.substr(4));
         }
-        const double Nb = (GMsun * 1e9 / (c * c)) / sdt::laws::bridge::koppa_per_baryon, Mc2 = Nb * M::m_p * c * c;
+        const double Nb = (GMsun * 1e9 / (c * c)) / sdt::laws::bridge::Om_per_proton, Mc2 = Nb * M::m_p * c * c;
         tb::note("chain rate L/E_chain = %.4e per s ; nu rate %.4e per s ; flux at 1 AU %.4e per m^2 s", L2::L_Sun / Echain, S::nu_rate, S::flux_1AU);
         tb::note("mass-energy time M c^2/L_sun = %.4e yr ; fraction released by one chain per four protons = %.5f", Mc2 / L2::L_Sun / (365.25 * 86400.0), 26.7e6 * M::eV_to_J / (4.0 * M::m_p * c * c));
     }

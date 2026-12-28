@@ -59,7 +59,7 @@ def main() -> int:
     print(f"  Om_H = a0*alpha^2 = {om_h:.10e} m")
     print(f"  r_e (CODATA)      = {R_E:.10e} m")
     print(f"  Om_H == r_e: {'PASS' if ok_om else 'FAIL'}")
-    print(f"  koppa_per_baryon = l_P^2*c*m_p/hbar = {koppa_b:.10e} m")
+    print(f"  Om_per_proton = l_P^2*c*m_p/hbar = {koppa_b:.10e} m")
     print(f"  G*m_p/c^2 (match)                    = {koppa_b_via_G:.10e} m")
     print(f"  koppa delete-test vs G*m_p/c^2: {'PASS' if ok_koppa else 'FAIL'}")
     print(f"  eps_u (MM01 m_u census) = {eps_u:.10e}")
@@ -101,10 +101,10 @@ def main() -> int:
 
     print("--- relationship ---")
     print("  Wrong: Om_body = N * Om_H   (Om_H = EM c-boundary alpha^2 a0 = r_e)")
-    print("  Engine micro quantum: koppa_per_baryon = l_P^2 * c * m_p / hbar")
-    print("  Om_body = N_p * koppa_per_baryon recovers R_g (known-match)")
-    print("  eps debt = koppa_per_baryon/Om_H — unit mismatch, not Om_H packing")
-    print("  OPEN: Law-III origin of koppa_per_baryon without l_P<->G risk flag")
+    print("  Engine micro quantum: Om_per_proton = l_P^2 * c * m_p / hbar")
+    print("  Om_body = N_p * Om_per_proton recovers R_g (known-match)")
+    print("  eps debt = Om_per_proton/Om_H — unit mismatch, not Om_H packing")
+    print("  OPEN: Law-III origin of Om_per_proton without l_P<->G risk flag")
     alpha_mu = ALPHA * (M_P / 9.1093837015e-31)
     print(
         f"  C2 diagnostic: alpha*m_p/m_e = {alpha_mu:.6f}; 4*pi = {4*math.pi:.6f}; "

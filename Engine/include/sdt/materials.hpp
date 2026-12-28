@@ -36,7 +36,7 @@ struct BulkState {
 ) noexcept -> BulkState {
     const double volume = sphere_volume(radius_m);
     const double koppa =
-        baryon_count * sdt::laws::bridge::koppa_per_baryon;
+        baryon_count * sdt::laws::bridge::Om_per_proton;
     return {
         radius_m,
         volume,

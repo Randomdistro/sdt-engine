@@ -108,9 +108,9 @@ int main()
     std::printf("  shortfall factor = %.3e  -> route EXCLUDED (FLM06 Phase 1 negative)\n",
                 N_needed / N_clean);
     // Koppa re-expression (circular w.r.t. l_P — printed as such):
-    const double koppa_pb = bridge::koppa_per_baryon;
+    const double koppa_pb = bridge::Om_per_proton;
     const double proton_wake = bridge::proton_wake;
-    line("l_P = sqrt(koppa_per_baryon * proton_wake)", std::sqrt(koppa_pb * proton_wake),
+    line("l_P = sqrt(Om_per_proton * proton_wake)", std::sqrt(koppa_pb * proton_wake),
          measured::l_P, "CONSISTENCY (koppa constructed from stored l_P)");
     std::puts("  status: exact geometric closure l_P = sqrt(koppa * wake)");
     std::puts("          (FLM06): mass cancels; SDT length geometry supplies the scale.");

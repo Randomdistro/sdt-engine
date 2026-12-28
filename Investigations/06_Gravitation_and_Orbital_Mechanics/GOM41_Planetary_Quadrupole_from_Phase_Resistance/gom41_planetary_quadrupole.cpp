@@ -499,7 +499,7 @@ int main()
         const Body& body = bodies[index];
         const double depth = source_depth(body);
         const double q = spin_parameter(body);
-        const double baryons = sdt::laws::bridge::N_baryons(depth);
+        const double baryons = sdt::laws::bridge::N_protons(depth);
         const RadauResult coarse = solve_radau(body.profile, 2'048);
         const RadauResult fine = solve_radau(body.profile, 4'096);
         fine_profiles[index] = fine;
