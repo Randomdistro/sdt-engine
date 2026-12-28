@@ -80,7 +80,7 @@ three dimensions. It is geometry, not tuning.
 | Scale | Role |
 |---|---|
 | c, k_B, e | Unit bridges. SI definitions, with no physics to derive. |
-| ℓ_P | Measured from matter: ℓ_P² = Ѻ_b · R_p,lock/4. Ѻ_b = 1.2421 × 10⁻⁵⁴ m is the Om per proton mass, measured with torsion and beam balances (Ѻ = a r²/c²). R_p,lock = 4ℏ/(m_p c) = 0.84124 fm is the proton lock radius. No G, GR or QM enters. The five most precise balances give ℓ_P = 1.61625 × 10⁻³⁵ m within ±14 ppm; all sixteen classical balances fall between −156 and +97 ppm. Deriving Ѻ_b from the lattice alone is open. |
+| ℓ_P | Measured from matter: ℓ_P² = Ѻ_p · R_p,lock/4. Ѻ_p = 1.2421 × 10⁻⁵⁴ m is the Om of one proton, measured with torsion and beam balances (Ѻ = a r²/c²). R_p,lock = 4ℏ/(m_p c) = 0.84124 fm is the proton lock radius. No G, GR or QM enters. The five most precise balances give ℓ_P = 1.61625 × 10⁻³⁵ m within ±14 ppm; all sixteen classical balances fall between −156 and +97 ppm. Deriving Ѻ_p from the lattice alone is open. |
 | {ℏ, m_e, m_p} | One mass/action seat. a₀ = ℏ/(m_e c α) follows from this seat and α; it is not a separate input. |
 | α | Hydrogen's koppa rung, extracted from the spectrum. Its geometric origin is open. |
 | T_CMB | Measured boundary state: the present clock |
@@ -117,7 +117,7 @@ used to downgrade a result, and it never counts as discrimination.
 - P_eff rests on the FLM07 minimum-resistance-path premise for the proton lock radius.
 - A geometric route to α, and the absolute magnitude of the seat.
 - A native H₀ and cosmological distance law (CR05 open; CR09 G2).
-- Ѻ_b from the lattice alone. ℓ_P is measured, not derived, so the Coulomb-to-gravity ratio α ƛ_p/Ѻ_b is a measured ratio, not a derived one.
+- Ѻ_p from the lattice alone. ℓ_P is measured, not derived, so the Coulomb-to-gravity ratio α ƛ_p/Ѻ_p is a measured ratio, not a derived one.
 - The neutron lifetime and the trefoil current ratio.
 - The mass spectrum. Law VI's four conditions stand; its mass formula m = M₀/(p²q)^¼ with
   M₀c² = 1002 GeV does not (see R10).
