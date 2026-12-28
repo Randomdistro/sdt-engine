@@ -373,3 +373,8 @@ hydrogen seat and the baryon census. `Release/paper_06_checks.cpp` reproduces it
 numbers. `laws.hpp` `depth_closure`, its benchmark rows and the pages
 `depth_closure_scroller.html`, `benchmarks.html`, `benchmarks_scroller.html`,
 `koppa-ladder.html` and `paper-experiments.html` still carry the earlier forms.
+
+Same day: section 5.6 added on the Operator's direction that frame dragging is
+shell dragging. The shell is derived as a partial drag, u = 4 sum(z v), and gives
+39.1 mas/yr against 37.2 +/- 7.2. A shell locked to the ground is excluded by the
+1925 Michelson-Gale loop.

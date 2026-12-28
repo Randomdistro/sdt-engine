@@ -73,11 +73,21 @@
     },
     {
       "id": "eq-13",
+      "status": "DERIVED",
+      "source": "#eq-4"
+    },
+    {
+      "id": "eq-14",
+      "status": "DERIVED",
+      "source": "#eq-13"
+    },
+    {
+      "id": "eq-15",
       "status": "COMPUTED",
       "source": "#eq-6"
     },
     {
-      "id": "eq-14",
+      "id": "eq-16",
       "status": "PENDING",
       "source": "#open-sectors"
     }
@@ -126,12 +136,22 @@
     {
       "id": "claim-9",
       "status": "PENDING",
-      "source": "#eq-14"
+      "source": "#eq-16"
     },
     {
       "id": "claim-10",
-      "status": "OPEN",
-      "source": "#open-sectors"
+      "status": "DERIVED",
+      "source": "#eq-14"
+    },
+    {
+      "id": "claim-11",
+      "status": "DERIVED",
+      "source": "#eq-14"
+    },
+    {
+      "id": "claim-12",
+      "status": "EXCLUDED",
+      "source": "#weak-field"
     }
   ],
   "terms": [
@@ -220,6 +240,30 @@
       "doi": "10.1103/PhysRevLett.106.221101",
       "url": "https://doi.org/10.1103/PhysRevLett.106.221101",
       "text": "C. W. F. Everitt et al., “Gravity Probe B: Final results of a space experiment to test general relativity,” Phys. Rev. Lett. 106, 221101 (2011). doi:10.1103/PhysRevLett.106.221101"
+    },
+    {
+      "id": "ref-grav-nssdc",
+      "type": "external",
+      "path": "",
+      "doi": "",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "text": "NASA Space Science Data Coordinated Archive, “Earth fact sheet.” nssdc.gsfc.nasa.gov"
+    },
+    {
+      "id": "ref-grav-ciufolini",
+      "type": "external",
+      "path": "",
+      "doi": "10.1140/epjc/s10052-019-7386-z",
+      "url": "https://doi.org/10.1140/epjc/s10052-019-7386-z",
+      "text": "I. Ciufolini et al., “An improved test of the general relativistic effect of frame-dragging using the LARES and LAGEOS satellites,” Eur. Phys. J. C 79, 872 (2019). doi:10.1140/epjc/s10052-019-7386-z"
+    },
+    {
+      "id": "ref-grav-michelson",
+      "type": "external",
+      "path": "",
+      "doi": "",
+      "url": "https://articles.adsabs.harvard.edu/pdf/1925ApJ....61..140M",
+      "text": "A. A. Michelson, H. G. Gale, “The effect of the Earth’s rotation on the velocity of light, II,” Astrophys. J. 61, 140–145 (1925). articles.adsabs.harvard.edu"
     },
     {
       "id": "ref-grav-yilmaz",

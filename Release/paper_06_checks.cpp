@@ -89,6 +89,19 @@ int main() {
     std::printf("GP-B geodetic %.1f mas/yr (koppa_earth %.4f mm)\n",
                 1.5 * std::pow(kE / r, 1.5) * c / r * 365.25 * 86400 / arcsec * 1e3, kE * 1e3);
 
+    // Dragged shell: u = 4 sum z_i v_i; q from NASA Earth fact sheet
+    const double q0 = 0.3308, RE = 6.3781366e6, W = 7.292115e-5, mas = arcsec * 1e-3, yr = 365.25 * 86400;
+    const double zs = 1e-6, vs = 1e-4;                       // c = 1: compose light speed with source velocity
+    const auto along = [&](double s) { const double w0 = s * std::exp(-2 * zs); return (w0 + vs) / (1 + w0 * vs); };
+    std::printf("relay drift / (z v) = %.4f\n", (along(1) + along(-1)) / 2 / (zs * vs));
+    const double shell = 2 * q0 * kE / RE;
+    std::printf("shell at ground: %.3e of Earth rate, %.2e m/s\n", shell, shell * W * RE);
+    std::printf("GP-B dragged-shell rate %.2f mas/yr; node LARES %.1f, LAGEOS %.1f, LAGEOS 2 %.1f mas/yr\n",
+                q0 * kE * RE * RE * W / (2 * r * r * r) * std::cos(16.84 * pi / 180) * yr / mas,
+                2 * q0 * kE * RE * RE * W / std::pow(7.8205e6, 3) * yr / mas,
+                2 * q0 * kE * RE * RE * W / std::pow(12.270e6, 3) * yr / mas,
+                2 * q0 * kE * RE * RE * W / std::pow(12.163e6, 3) * yr / mas);
+
     // Strong field, units koppa=c=1
     const double ri = 3 + std::sqrt(5.0), w = std::exp(-2 / ri) / (ri * std::sqrt(ri - 1)), sch = std::pow(6, -1.5);
     std::printf("\ninnermost orbit r=%.4f  koppa*Omega/c=%.6f  vs GR %.6f (%.2f%%)\n", ri, w, sch, 100 * (w / sch - 1));
