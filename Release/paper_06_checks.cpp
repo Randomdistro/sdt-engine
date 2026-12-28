@@ -117,5 +117,27 @@ int main() {
     const double q = g * 2 * pi / Pb / (e * zo), f = (std::sqrt(1 + 4 * q) - 1) / 2, eta = f * (1 - f);
     const double F = (1 + 73. / 24 * e * e + 37. / 96 * e * e * e * e) / std::pow(1 - e * e, 3.5);
     std::printf("\nB1913+16: orbital depth %.4e companion share %.4f  Pdot(quadrupole) %.4e s/s\n", zo, f, -192 * pi / 5 * eta * std::pow(zo, 2.5) * F);
+    // Section 5.7: points where two bodies' shells are equally thick, and equally deep.
+    // Both are found by bisection on the line of centres, not from the closed forms.
+    struct Pair { const char* n; double q, d, R; }; // Om ratio, separation [m], smaller body's radius [m]
+    const double kg = 6.6743e-11 * 1e24, S = 1.32712440041e20, E = 3.986004418e14, J = 1.26686534e17, T = 3.7931206e16, N = kg * 102.4092;
+    const Pair pairs[] = {
+        {"Sun-Mercury", S / (kg * 0.330103), 0.38709927 * au, 2.4394e6}, {"Sun-Venus", S / (kg * 4.86731), 0.72333566 * au, 6.0518e6},
+        {"Sun-Earth", S / E, 1.00000261 * au, 6.3710084e6}, {"Sun-Mars", S / (kg * 0.641691), 1.52371034 * au, 3.3895e6},
+        {"Sun-Jupiter", S / J, 5.20288700 * au, 7.1492e7}, {"Sun-Saturn", S / T, 9.53667594 * au, 6.0268e7},
+        {"Sun-Uranus", S / (kg * 86.8099), 19.18916464 * au, 2.5559e7}, {"Sun-Neptune", S / N, 30.06992276 * au, 2.4764e7},
+        {"Earth-Moon", E / 4.902800e12, 3.844e8, 1.7374e6}, {"Mars-Phobos", kg * 0.641691 / 7.087e5, 9.375e6, 1.108e4},
+        {"Jupiter-Io", J / 5.95991547e12, 4.218e8, 1.82149e6}, {"Jupiter-Callisto", J / 7.1792834e12, 1.8827e9, 2.4103e6},
+        {"Saturn-Titan", T / 8.9781371e12, 1.2219e9, 2.57476e6}, {"Neptune-Triton", N / 1.42849546e12, 3.548e8, 1.3526e6}};
+    std::puts("\npair: Om ratio | equal thickness: r1/r2, squared, r2 km (radii) | equal depth: r1/r2, r2 km (radii) | balance point from larger, km");
+    for (const auto& p : pairs) {
+        auto meet = [&](int power) {
+            double lo = p.d * 1e-12, hi = p.d * (1 - 1e-12);
+            for (int i = 0; i < 200; ++i) { const double r = std::sqrt(lo * hi); (std::pow((p.d - r) / r, power) > p.q ? lo : hi) = r; }
+            return lo;
+        };
+        const double t = meet(2), z = meet(1), kt = (p.d - t) / t, kz = (p.d - z) / z;
+        std::printf("%-16s %.6g | %.6g %.6g %.6g (%.3g) | %.6g %.6g (%.3g) | %.6g\n", p.n, p.q, kt, kt * kt, t / 1e3, t / p.R, kz, z / 1e3, z / p.R, p.d / (1 + p.q) / 1e3);
+    }
     return 0;
 }
