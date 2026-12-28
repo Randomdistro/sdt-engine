@@ -1,52 +1,45 @@
-# Fission-yield cache — per-fissioner independent + cumulative yields
+# Fission yields by fissioning nucleus
 
-*Pulled 2026-07-25, Fable direct, on Harvey's instruction to cache every commercially/experimentally
-used fissionable material. Source: IAEA NDS live chart `nds.iaea.org/relnsd/v1/data`
-(`fields=independent_fy|cumulative_fy&parents=<A><SYM>`). Serves the ENDF/B-derived evaluation.*
+Independent and cumulative fission yields for seven neutron-induced fissioners, from the IAEA
+Nuclear Data Section live chart. U-235 is kept one level up. The spontaneous-fission library is
+in [`endf_b8_sfy/`](endf_b8_sfy/README.md).
 
-## What "independent" vs "cumulative" means
-- **independent_fy** — yield of a nuclide **as a primary fragment**, before β-decay. This is the
-  scission observable (what NP25/NP32 want: the mass split the mesh actually parts on).
-- **cumulative_fy** — yield **after** the β-decay chains run to that nuclide. Smeared by decay.
+| | |
+|---|---|
+| Source | IAEA NDS live chart API, `nds.iaea.org/relnsd/v1/data?fields=independent_fy` (or `cumulative_fy`) `&parents=<A><SYM>`, serving the ENDF/B-derived evaluation |
+| Retrieved | 2026-07-25 (the extraction date is also the last column of each CSV) |
+| Columns | `*_thermal_fy`, `*_fast_fy`, `*_14mev_fy`, each with its `unc_*`. An empty column means that system does not fission at that energy. |
+| Integrity | All 14 files re-hashed 2026-12-28; every SHA-256 prefix matches `../../MANIFEST.md` |
 
-Columns: `..._thermal_fy`, `..._fast_fy`, `..._14mev_fy` (+ `unc_*`) — the three incident-neutron
-energies. Empty column = that system does not fission at that energy (physics, not a gap).
+**Independent** yield is the nuclide as a primary fragment, before β decay: the scission
+observable. **Cumulative** yield is after the β-decay chains have run to that nuclide.
 
-## Coverage — the 8 the IAEA relnsd endpoint actually serves
+## Files
 
-| fissioner | role | thermal | fast | 14 MeV | file prefix |
-|---|---|---|---|---|---|
-| **U-235** | primary thermal reactor fuel | ✓ | ✓ | ✓ | *(canonical copy in `../IAEA_U235_*_FY.csv`)* |
-| **U-233** | thorium-cycle fissile | ✓ | ✓ | ✓ | `IAEA_233U_*` |
-| **U-238** | fast/breeder blanket; fast-only | — | ✓ | ✓ | `IAEA_238U_*` |
-| **Th-232** | thorium-cycle fertile; fast-only | — | ✓ | ✓ | `IAEA_232Th_*` |
-| **Pu-239** | MOX fuel, breeders, weapons | ✓ | ✓ | — | `IAEA_239Pu_*` |
-| **Pu-241** | fissile buildup in reactors | ✓ | ✓ | — | `IAEA_241Pu_*` |
-| **Np-237** | minor actinide, transmutation | ✓ | ✓ | — | `IAEA_237Np_*` |
-| **Am-241** | minor actinide, transmutation | ✓ | ✓ | — | `IAEA_241Am_*` |
+Each fissioner has `IAEA_<A><Sym>_independent_FY.csv` and `IAEA_<A><Sym>_cumulative_FY.csv`,
+with the same row count in both.
 
-U-235 is **not duplicated here** — its canonical cache is `Datasets/nuclear/IAEA_U235_{independent,cumulative}_FY.csv`
-(same IAEA route). Load it from there; the 7 files here are the new parents.
+| Fissioner | Thermal | Fast | 14 MeV | Data rows |
+|---|---|---|---|---|
+| Th-232 | — | ✓ | ✓ | 1,046 |
+| U-233 | ✓ | ✓ | ✓ | 1,268 |
+| U-238 | — | ✓ | ✓ | 1,110 |
+| Np-237 | ✓ | ✓ | — | 1,043 |
+| Pu-239 | ✓ | ✓ | — | 1,135 |
+| Pu-241 | ✓ | ✓ | — | 1,085 |
+| Am-241 | ✓ | ✓ | — | 1,153 |
 
-## What this endpoint does NOT serve — owed, route named (do not assume unavailable)
-The relnsd `independent_fy`/`cumulative_fy` fields return **empty** for these — the data exists in
-the ENDF/JEFF/JENDL FY sublibraries but not on this live endpoint:
-- **Spontaneous-fission standards:** **Cf-252** (THE SF neutron-source & yield standard), Cm-244,
-  Cm-242, Cf-250, Cf-254, Pu-240(sf), Pu-242(sf), U-238(sf). *Cf-252 SF is the single most important
-  omission for any experimental cross-check.*
-- **Neutron-induced but not on relnsd:** Pu-240, Pu-242, Am-243, Cm-242/243/244/245, U-234, U-236,
-  Np-238, Pa-231, Th-229.
-- **Route for the owed set:** ENDF/B-VIII.0 (or JEFF-3.3 / JENDL-5) **fission-yield sublibrary**,
-  files `MT=454` (independent) and `MT=459` (cumulative), via NNDC (`www.nndc.bnl.gov/endf`) or the
-  IAEA ENDF mirror. These are ENDF-format and need a parser, not the CSV endpoint. Logged in
-  `Datasets/MUST_FETCH_2026-07-23.md` as a BLOCKED-relnsd row.
+U-235 (thermal, fast, 14 MeV) is at `../IAEA_U235_independent_FY.csv` and
+`../IAEA_U235_cumulative_FY.csv`. It comes from the same route and schema, with 1,228 data rows.
+It is not duplicated here.
 
-**Update (recorded 2026-12-28).** The spontaneous-fission part of this owed set is now on disk.
-On 2026-10-05 the ENDF/B-VIII.0 spontaneous-fission yield sublibrary was fetched into
-[`endf_b8_sfy/`](endf_b8_sfy/README.md): nine materials (U-238, Cm-244/246/248, Cf-250, Cf-252,
-Es-253, Fm-254/256), byte-verified against NNDC checksums. It is in ENDF format and still needs a
-parser before any investigation can read it. The neutron-induced rows listed above remain owed.
+## Not served by this endpoint
 
-## Provenance / integrity
-Extraction date is the last CSV column. sha256(12) + byte counts in `Datasets/MANIFEST.md`.
-Format validated against the pre-existing U-235 cache (identical header/schema, 1229 rows).
+The endpoint returns empty fields for the following. The data exist in the ENDF/JEFF/JENDL
+fission-yield sublibraries (MT 454 independent, MT 459 cumulative), which need an ENDF parser.
+
+- **Spontaneous fission.** U-238, Cm-244/246/248, Cf-250, Cf-252, Es-253 and Fm-254/256 are now on
+  disk in `endf_b8_sfy/`. Pu-240(sf), Pu-242(sf) and Cm-242(sf) are not in that library and remain
+  owed.
+- **Neutron-induced.** Pu-240, Pu-242, Am-243, Cm-242/243/244/245, U-234, U-236, Np-238, Pa-231,
+  Th-229 remain owed. They are logged as row F12 of `../../MUST_FETCH_2026-07-23.md`.
