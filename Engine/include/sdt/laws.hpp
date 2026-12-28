@@ -2588,16 +2588,24 @@ namespace topology {
 namespace confinement {
     using namespace measured;
 
-    /// SDT string tension σ = u_tube A_tube = m_p c²/(2πR_trefoil) [GeV/fm]
-    /// with R_trefoil = (ℏ/m_pc)/√3 from the registered PPT05 instrument.
-    // provenance_status:     SDT-derived
-    // correspondence_status: computed          // ≈1.230 GeV/fm; comparison is not certification
-    // input_dependency:      mass/action seat + trefoil geometry
+    /// Proton torus (PPT07/PPT17 construction, the deployed geometry): a ring torus
+    /// seated at R_p whose tube holds 6π⁵ W=1 electron closure tubes (radius b_e,
+    /// length 4πa₀). Replaces the Law VI §2–3 parametric trefoil R = (ℏ/m_pc)/√3,
+    /// withdrawn 2026-12-28: it rested on h/m circulation quantisation and on the
+    /// budget angle taken from minimising the excluded T18 mass formula, and it
+    /// put the whole proton inside 0.25 fm against the engine's own 0.841 fm boundary.
+    /// String tension σ = m_p c²/(2π R_p) [GeV/fm].
+    // provenance_status:     construction (PPT17 seat R_p)
+    // correspondence_status: computed          // = 0.1775 GeV/fm; comparison is not certification
+    // input_dependency:      mass/action seat + measured R_p; tube radius also b_e (OPEN)
     // class:                 C
-    // circularity_assertion: passes delete-test
+    // circularity_assertion: R_p measured; σ does not use the tube radius
     // risk_flag:             fixed-area confinement mechanism remains to be independently tested
-    inline constexpr double trefoil_major_radius =
-        (hbar / (m_p * c)) / std::numbers::sqrt3;
+    inline constexpr double trefoil_major_radius = R_p;
+    inline const double trefoil_tube_radius =
+        winding::r_electron_body_open
+        * std::sqrt(6.0 * std::pow(std::numbers::pi, 5) * 4.0 * std::numbers::pi * a_0
+                    / (2.0 * std::numbers::pi * R_p));   // = 0.4559 fm with b_e = 3e-20 m (OPEN)
     inline constexpr double string_tension_GeV_per_fm =
         (m_p * c * c / (2.0 * std::numbers::pi * trefoil_major_radius))
         * 1.0e-15 / (1.0e9 * eV_to_J);

@@ -1592,8 +1592,7 @@ static void canonical_construction_checks()
            law_VI::traction::v_phase_proton_surface, v_point, 1e-12,
            Certification::CONSTRUCTION, "m/s");
 
-    const double R = (measured::hbar / (measured::m_p * measured::c))
-                   / std::numbers::sqrt3;
+    const double R = measured::R_p;   // PPT17 ring seat
     const double sigma =
         (measured::m_p * measured::c * measured::c
          / (2.0 * std::numbers::pi * R))

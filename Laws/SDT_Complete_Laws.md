@@ -1011,6 +1011,8 @@ where ρeff = 2m/V and V = 2π2Ra2 is the torus volume.
 ---
 
 
+> **Withdrawn (2026-12-28).** Condition II (circulation quantised in units of h/m) and the parametric solution below, with its budget angle sin²θ* = 1/3 from minimising the T18 mass formula, are withdrawn. They import Compton-scale quantisation and give a proton torus inside 0.25 fm, against the engine's 0.841 fm boundary. The deployed proton geometry is the PPT07/PPT17 ring torus seated at R_p, holding 6π⁵ W = 1 electron closure tubes (`laws.hpp`, `law_VI::mass_ratio`; `law_VI::confinement::trefoil_major_radius = R_p`).
+
 2. Parametric Solution
 Parametrise the velocity partition:
 vp = c cosθ,     vt = c sinθ     (2.1)
