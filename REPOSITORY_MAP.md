@@ -14,7 +14,7 @@
 | `Datasets/` | Input observations and provenance. |
 | `Audits/` | Reconciliation findings, limitations and review records. |
 | `Release/HTML_SDT_Website/` | Sole website authoring tree. |
-| `docs/` | Generated deployment mirror. Never edit independently. |
+| `docs/` | Generated deployment mirror, git-ignored. Run `python Release/build_site.py` to create it. Never edit independently. |
 | `Release/` | Packaging, publication checks and standalone solver releases. |
 | `_archive/` | Retained historical material. Historical results do not establish current canon. |
 | `build*/`, `tmp/`, `run_outputs/` | Local compilation, scratch work and execution products. |

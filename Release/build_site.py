@@ -44,6 +44,10 @@ def main():
         raise SystemExit('Search index is stale. Run python Release/build_site.py.')
     if not args.check:
         search.write_text(expected_search, encoding='utf-8')
+    if args.check and not OUTPUT.exists():
+        # docs/ is generated and git-ignored, so a fresh clone has none.
+        print('PASS: website source is current; docs/ is not built (run python Release/build_site.py).')
+        return 0
     source, output = inventory(SOURCE), inventory(OUTPUT)
     extra = sorted(set(output) - set(source))
     # Unexpected files may be operator work. Never silently remove mirror-only files.

@@ -123,3 +123,10 @@ Moved, not copied. Each `docs/` twin was byte-identical to the archived file and
 | `Release/HTML_SDT_Website/atomicus-nuclear-model.html` | `_archive/Website/2026-12-25/superseded-routes/atomicus-nuclear-model.html` | `7f3cd52b874f8786789ba406b61c8c03ab6ffca9a61b18b5e1778300fc4a08ab` | Superseded route moved out of the public site; `.htaccess` redirect kept | `Release/HTML_SDT_Website/atomicus-3d.html` |
 | `Release/HTML_SDT_Website/monoisotopic-morph.html` | `_archive/Website/2026-12-25/superseded-routes/monoisotopic-morph.html` | `802c50996595c13a1afe9a93cdd994dce59d1ab53552cbe4c8eee03bbfa6e69a` | Superseded route moved out of the public site; `.htaccess` redirect kept | `Release/HTML_SDT_Website/atomicus-3d.html` |
 | `Release/HTML_SDT_Website/nuclear-packing-sequencer-raw.html` | `_archive/Website/2026-12-25/superseded-routes/nuclear-packing-sequencer-raw.html` | `a23b226ba596ccd8e459bdcd6b7169b408585fd0538711c9c065037c06469e60` | Superseded route moved out of the public site; `.htaccess` redirect kept | `Release/HTML_SDT_Website/nuclear-packing-sequencer.html` |
+
+## 2026-12-28 duplicate archive copies removed
+
+The `docs/` halves of `2026-08-17/theory-amalgamation/` (4 files) and
+`2026-08-18/paper-corpus-rewrite/` (25 files) were byte-identical to the
+`release/` halves and were deleted. Rows above that name a `docs/` archive path
+are served by the `release/` file of the same name and SHA-256.

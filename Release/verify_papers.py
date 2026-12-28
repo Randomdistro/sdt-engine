@@ -238,7 +238,7 @@ def audit_mirrors() -> list[str]:
 
 def audit_archive() -> list[str]:
     errors: list[str] = []
-    for branch in ("release", "docs"):
+    for branch in ("release",):
         folder = ARCHIVE / branch
         files = sorted(folder.glob("paper-*.html")) if folder.exists() else []
         if len(files) != 25:

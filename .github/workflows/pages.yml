@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/**'
       - 'Release/HTML_SDT_Website/**'
       - 'Release/build_search_index.py'
       - 'Release/verify_public_site.py'
@@ -46,6 +45,7 @@ jobs:
       - name: Verify public-site integrity
         run: |
           python Release/build_site.py --check
+          python Release/build_site.py
           python Release/verify_public_site.py
           python Release/verify_papers.py
           node Release/check_demonstrations.js

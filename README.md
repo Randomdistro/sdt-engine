@@ -1,4 +1,4 @@
-> **Current navigation:** [Repository map](REPOSITORY_MAP.md). Website source: `Release/HTML_SDT_Website/`; `docs/` is generated with `python Release/build_site.py`.
+> **Current navigation:** [Repository map](REPOSITORY_MAP.md). Website source: `Release/HTML_SDT_Website/`; `docs/` is generated with `python Release/build_site.py` and is not stored in git.
 > **Historical release account below:** dated claims and benchmark totals require current source and execution checks before reuse.
 
 > **12 December 2026 replay** at `2fbc3648` recorded 59/62 within tolerance, including three open B11 comparisons in the denominator. The 29 construction checks span multiple domains. [Nuclear audit and reproducible station test](Investigations/05_Nuclear_Physics/NSEQ20_Proton_Selection/NSEQ20_ASSESSMENT.md).

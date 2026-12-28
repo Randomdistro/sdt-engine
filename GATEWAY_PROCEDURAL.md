@@ -27,8 +27,8 @@
 - Follow the established pattern of the surrounding code or documents; introduce a new
   pattern only when the existing one cannot carry the requirement, and retire the old one in
   the same change rather than leaving two.
-- Public-site changes propagate: `Release/HTML_SDT_Website/` edits mirror to `docs/` in the
-  same working session; changed English strings on i18n-wired pages are re-keyed and
+- Public-site changes propagate: `Release/HTML_SDT_Website/` edits rebuild the generated,
+  git-ignored `docs/` (`python Release/build_site.py`) in the same working session; changed English strings on i18n-wired pages are re-keyed and
   retranslated in the same change.
 - **Deletion policy (absolute).** No scripted or bulk deletion of files, ever — no `rm` in
   loops, no `git rm -r`, no deletion buried inside a compound command. A file is deleted only
