@@ -322,11 +322,11 @@ inline auto state28d_aspects() -> const std::vector<State28DAspect>& {
         // ── Level 7: Energy (7 aspects) — FORCE MANIFESTATION ──
         {21, State28DLevel::ENERGY, "eps_0", "eps_0", "Potential — energy of position/configuration",     "M L^2 T^-2", "J"},
         {22, State28DLevel::ENERGY, "eps_1", "eps_1", "Kinetic — energy of bulk motion",                  "M L^2 T^-2", "J"},
-        {23, State28DLevel::ENERGY, "eps_2", "eps_2", "Rotational — energy of unencumbered motion",       "M L^2 T^-2", "J"},
+        {23, State28DLevel::ENERGY, "eps_2", "eps_2", "Rotational — energy of toroidal and poloidal flows","M L^2 T^-2", "J"},
         {24, State28DLevel::ENERGY, "eps_3", "eps_3", "Field — energy in pressure-occlusion field",       "M L^2 T^-2", "J"},
         {25, State28DLevel::ENERGY, "eps_b", "eps_b", "Binding energy — energy to decohere structure",    "M L^2 T^-2", "J"},
         {26, State28DLevel::ENERGY, "eps_4", "eps_4", "Flux — rate of energy transfer",                   "M L^2 T^-3", "W"},
-        {27, State28DLevel::ENERGY, "eps_5", "eps_5", "Transmission — mechanical transfer",               "M L^2 T^-2", "J"},
+        {27, State28DLevel::ENERGY, "eps_5", "eps_5", "Transmission — energy without a material body (spation waves)","M L^2 T^-2", "J"},
     };
     return aspects;
 }

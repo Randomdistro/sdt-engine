@@ -9,7 +9,9 @@
  * Level k carries k aspects, so the count is the triangular number T(7) = 28.
  * Each level is built on the earlier ones, anchored at position 1 (existence).
  *
- * Reference: Audits/ONTOLOGY_RECONCILIATION_2026-08-01.md, section 0
+ * Reference: J.C. Harvey, "A Complete 28-Dimensional State Manifold for
+ *            Deterministic Physics in Spatial Displacement Theory" (September 2025);
+ *            Audits/ONTOLOGY_RECONCILIATION_2026-08-01.md, section 0
  */
 
 #ifndef SDT_STATE_28D_HPP
@@ -138,11 +140,11 @@ struct State28D {
 
     double eps_0;  ///< Potential - energy of position/configuration [J]
     double eps_1;  ///< Kinetic - energy of bulk motion [J]
-    double eps_2;  ///< Rotational - energy of unencumbered motion [J]
+    double eps_2;  ///< Rotational - energy of toroidal and poloidal flows [J]
     double eps_3;  ///< Field - energy in pressure-occlusion field [J]
     double eps_b;  ///< Binding energy - energy to decohere structure [J]
     double eps_4;  ///< Flux - rate of energy transfer [W]
-    double eps_5;  ///< Transmission - mechanical transfer (sound, percussion) [J]
+    double eps_5;  ///< Transmission - energy projected/absorbed without a material body (spation waves) [J]
     
     // ===================================================================
     // GEOMETRIC CALCULATIONS
