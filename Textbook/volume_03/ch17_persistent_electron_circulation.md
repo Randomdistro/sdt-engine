@@ -13,7 +13,7 @@ The engine's hydrogen rung is $v_{\rm H}=\alpha c$ at the route $a_0$, with $k_{
 
 $$r_e=\alpha^2a_0\qquad(\texttt{measured::r\_e},\ \texttt{laws.hpp:142}),\qquad \text{so that}\quad v_{\rm H}^2\,a_0=c^2\,r_e. \tag{17.1}$$
 
-Equation (17.1) says that at the hydrogen route the product of the squared circulation speed and the route radius equals $c^2$ times a fixed length. For the circulation ladder of the engine, $v_{Zn}=Z\alpha c/n$ and $r_{Zn}=n^2a_0/Z$ (`atomic::bohr_velocity`, `atomic::bohr_radius`, `laws.hpp:1556–1563`), the same product is
+Equation (17.1) says that at the hydrogen route the product of the squared circulation speed and the route radius equals $c^2$ times a fixed length. For the circulation ladder of the engine, $v_{Zn}=Z\alpha c/n$ and $r_{Zn}=n^2a_0/Z$ (`atomic::bohr_velocity`, `atomic::bohr_radius`, `laws.hpp:1603–1610`), the same product is
 
 $$v_{Zn}^2\,r_{Zn}=Z\,\alpha^2c^2a_0=Z\,c^2r_e\quad\text{for every }n, \tag{17.2}$$
 

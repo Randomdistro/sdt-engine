@@ -282,7 +282,9 @@ int main() {
 
     tb::heading("T5 the repository's apparatus folders");
     {
-        const fs::path base = "Projects/sdt-investigations/Investigations";
+        // the live folder on the author's machine, or the copy kept in this repository
+        const fs::path live = "Projects/sdt-investigations/Investigations";
+        const fs::path base = fs::is_directory(live) ? live : fs::path("ARCHIVE_PRE_RESET_2026-10-06/Investigations");
         const fs::path g13 = base / "06_Gravitation_and_Orbital_Mechanics" / "GOM13_Occlusion_Altitude_Cavendish";
         const fs::path f15 = base / "01_Foundations_and_Lattice_Mechanics" / "FLM15_Casimir_as_Relay_Exclusion";
         tb::check_true("T5", "GOM13_Occlusion_Altitude_Cavendish exists", fs::is_directory(g13));

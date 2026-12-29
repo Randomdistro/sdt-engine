@@ -41,13 +41,13 @@ The source reference states each function's physical domain and guards it: an ar
 
 | Call | Returned value | Domain interpretation |
 |---|---:|---|
-| `depth_closure::clock_rate(1.5)` | NaN | Outside the stated depth interval $0\le z\le1$ |
+| `depth_closure::clock_rate(1.5)` | $0.223130$ | Inside the domain $z\ge0$; depth has no upper limit |
 | `depth_closure::clock_rate(-0.1)` | NaN | Negative depth argument |
-| `depth_closure::clock_rate(0.25)` | $0.75$ | Inside the interval |
+| `depth_closure::clock_rate(0.25)` | $0.778801$ | Inside the domain |
 | `law_V::gamma(1.1c)` | NaN | Translational speed above $c$ |
 | `law_V::v_circ(1.2c)` | NaN | Input speed outside the movement-budget domain |
 | `depth_closure::depth_from_c_far(1.5c,c)` | NaN | A far speed above $c_\infty$ |
-| `depth_closure::z_spectral(1.5,0)` | NaN | A depth above 1, outside the depth interval |
+| `depth_closure::z_spectral(-0.1,0)` | NaN | A negative depth, outside the domain |
 | `bridge::circular_speed_from_koppa(1,-1)` | NaN | Negative radius |
 
 The guards follow one rule: a square-root branch with no real value and an algebraically real continuation outside the declared interval are treated alike, and both return NaN.

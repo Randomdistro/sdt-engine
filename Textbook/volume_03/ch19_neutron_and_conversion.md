@@ -9,7 +9,7 @@ A conversion $X\to Y+\text{outgoing channels}$ has three parts: a ledger (what e
 
 ## 19.2 Construction and environment
 
-In the nuclear construction rule every proton has three neutron slots and every neutron three proton slots; a contact joins an unlike pair only; no unit holds more than three contacts (`nuclear::contact_slots`, `laws.hpp:2137`). The rule fixes a capacity, not a count. The modules are the deuteron (p–n, one contact; two neutron slots and two proton slots remain), the triton (n–p–n, a rod of two contacts; one neutron slot and four proton slots remain) and the alpha ring (p–n–p–n, four contacts; two and two remain), as the engine asserts at compile time (`laws.hpp:2153–2161`). A triton is a rod, not a triangular loop of contacts: like units never touch, so the all-edge triangle p–n–n does not occur.
+In the nuclear construction rule every proton has three neutron slots and every neutron three proton slots; a contact joins an unlike pair only; no unit holds more than three contacts (`nuclear::contact_slots`, `laws.hpp:2184`). The rule fixes a capacity, not a count. The modules are the deuteron (p–n, one contact; two neutron slots and two proton slots remain), the triton (n–p–n, a rod of two contacts; one neutron slot and four proton slots remain) and the alpha ring (p–n–p–n, four contacts; two and two remain), as the engine asserts at compile time (`laws.hpp:2200–2208`). A triton is a rod, not a triangular loop of contacts: like units never touch, so the all-edge triangle p–n–n does not occur.
 
 A free neutron has no contacts. An embedded neutron has up to three, all with protons. The two cases have different boundary conditions: nearby persistent structures alter the available final states and the contacts that must be broken. A single free-neutron rate cannot be applied unchanged to every nuclear seat.
 
@@ -54,7 +54,7 @@ Table 19.1. Contact bookkeeping of the conversion of one neutron, executed (T3);
 
 In the deuteron the converted unit has no neutron to touch and no contact remains. In the triton the lost contact can be replaced: the converted unit takes the free slot on the remaining neutron, giving the rod p–n–p of the daughter (the three-nucleon module with two protons). In the alpha ring the daughter has capacity 3, and the converted unit re-forms one of the two lost contacts. A rate is not implied by any of these numbers. They say that an embedded conversion has to break and re-form contacts, and that the number depends on the seat.
 
-**A discrepancy in the engine's capacity function.** `nuclear::contact_capacity(Z,N)` returns $3\min(Z,N)$ and is documented as the largest contact count of any bipartite graph with the slot cap. The exact maximum is $\min(3Z,3N,ZN)$, which equals $3\min(Z,N)$ if and only if $\max(Z,N)\ge3$. Over $1\le Z,N\le12$ the two agree except for exactly $(Z,N)=(1,1),(1,2),(2,1),(2,2)$, where the engine returns $3,\,3,\,3,\,6$ and the exact values are $1,\,2,\,2,\,4$ (T4). The function is an upper bound in those four cases. This is recorded for the author as a proposal (residual R19.5); the engine is not edited.
+**The engine's capacity function.** `nuclear::contact_capacity(Z,N)` returns $\min(3Z,3N,ZN)$, the exact maximum for a bipartite graph with the slot cap, and equals the solver on all 144 pairs $1\le Z,N\le12$ (T4). For $(1,1),(1,2),(2,1),(2,2)$ the limit is the number of unlike pairs, $ZN=1,2,2,4$, and not the slots.
 
 ## 19.5 Lifetime is a rate problem
 
@@ -78,7 +78,7 @@ The endpoint energies constrain the possible final configurations. A lifetime re
 * **R19.2 — spectrum and coupling.** The spectrum and coupling rule of the open-winding channel are not supplied; the electron energy distribution within the allowed range is not fixed.
 * **R19.3 — the channel's absolute scale.** The stored mass values are conventions; their effect on the endpoint is below $10^{-7}Q$.
 * **R19.4 — the medium term.** $\Delta p_{\rm medium}=0$ is a decision of the ledger (an isolated complete region); whether the real medium exchanges momentum in a conversion (Chapter 15, R15.2) is not computed.
-* **R19.5 — the capacity function.** `contact_capacity` exceeds the exact maximum for $\max(Z,N)<3$; proposed correction $\min(3Z,3N,ZN)$, not applied.
+* **R19.5 — the capacity function.** Closed: `contact_capacity` returns the exact maximum.
 * **R19.6 — the fate of lost contacts.** Where the energy and momentum of the lost contacts go, and the barrier to re-forming them, are not computed.
 * **R19.7 — embedded final states.** The final states available to an embedded conversion depend on its seat; only the contact bookkeeping is executed.
 
@@ -88,7 +88,7 @@ The endpoint energies constrain the possible final configurations. A lifetime re
 powershell -File Textbook\tools\tb_run.ps1 -Stem ch19_neutron_and_conversion
 ```
 
-Criteria were registered in `Textbook/validation/ch19_PRE_REGISTRATION.md` before the instrument existed. Run 1 failed the formula clause of T2 by double-precision cancellation of two squared masses near $9\times10^5$ MeV$^2$. The first repair (a bisection on the electron energy in total energies) kept a rounding floor near $5\times10^{-6}$ of the shift, which run 2 reproduced. The second repair (kinetic energies) failed at $8\times10^{-7}$ in run 3 because the repair placed the channel at rest; for a channel of nonzero mass the endpoint is reached when the proton and channel move together, and the deviation equalled the proton recoil energy divided by its mass. That misspecification was introduced at the repair of run 1; the registered closed form was correct. Run 4 (`ch19_run4_output.txt`) is the run of record and met every criterion. The four runs are kept.
+Criteria were registered in `Textbook/validation/ch19_PRE_REGISTRATION.md` before the instrument existed. Run 1 failed the formula clause of T2 by double-precision cancellation of two squared masses near $9\times10^5$ MeV$^2$. The first repair (a bisection on the electron energy in total energies) kept a rounding floor near $5\times10^{-6}$ of the shift, which run 2 reproduced. The second repair (kinetic energies) failed at $8\times10^{-7}$ in run 3 because the repair placed the channel at rest; for a channel of nonzero mass the endpoint is reached when the proton and channel move together, and the deviation equalled the proton recoil energy divided by its mass. That misspecification was introduced at the repair of run 1; the registered closed form was correct. Run 4 (`ch19_run4_output.txt`) met every criterion. The four runs are kept. T4 was amended after the engine was corrected; run 5 (`ch19_run5_output.txt`) met every criterion and is the run of record.
 
 ## 19.8 Exercises and answers
 
@@ -114,11 +114,11 @@ Criteria were registered in `Textbook/validation/ch19_PRE_REGISTRATION.md` befor
 
 **Exercise 6.** What is the exact contact capacity for $(Z,N)=(2,2)$?
 
-*Answer.* $\min(6,6,4)=4$, the alpha ring; the engine's function returns 6.
+*Answer.* $\min(6,6,4)=4$, the alpha ring; the number of unlike pairs limits it and not the slots.
 
 ## 19.9 Scope
 
-Established in this chapter: the energy released (19.2) and the electron endpoint (19.3), verified by an independent sampler; the constraint that a continuous range requires a momentum-carrying channel; the insensitivity of the endpoint to the channel's stored mass values; the contact bookkeeping of an in-place conversion for four parents; and the exact capacity function with the four-case discrepancy of the engine's version.
+Established in this chapter: the energy released (19.2) and the electron endpoint (19.3), verified by an independent sampler; the constraint that a continuous range requires a momentum-carrying channel; the insensitivity of the endpoint to the channel's stored mass values; the contact bookkeeping of an in-place conversion for four parents; and the exact capacity function, which the engine's version equals.
 
 Not established: any rate or lifetime (R19.1), the spectrum and coupling of the open-winding channel (R19.2), the real medium's exchange (R19.4), the fate of lost contacts (R19.6) and the final states of an embedded conversion (R19.7).
 

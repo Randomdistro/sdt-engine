@@ -43,3 +43,7 @@ Run 2 (`ch19_run2_output.txt`) reproduced the other criteria and failed the form
 ## Record of run 3; the direct solve was misspecified (2026-11-09)
 
 Run 3 (`ch19_run3_output.txt`) failed the formula clause of T2 at $8.06\times10^{-7}$. This is not a resolution effect. The repairs recorded for runs 2 and 3 placed the channel **at rest** in the direct solve. For a channel of mass $m_\nu>0$ the endpoint of the electron energy is reached when the recoiling proton and the channel move together with a common velocity, i.e. as one system of mass $m_p+m_\nu$ (the minimal invariant mass of the pair); the channel at rest is a different configuration, with a lower electron energy. The two coincide only at $m_\nu=0$. The deviation equals $E_p/m_p-1=8.0\times10^{-7}$ for the proton recoil energy at the endpoint, as expected for the wrong configuration. The registered closed form, which assumes the common velocity, was correct. The error was in the instrument introduced at the repair of run 1, not in the criterion. The direct solve is corrected to the common-velocity configuration, in kinetic energies: $T_e+m_\nu+p_e^2/(\sqrt{(m_p+m_\nu)^2+p_e^2}+m_p+m_\nu)=Q$, $p_e^2=T_e(T_e+2m_e)$; the tolerance remains $10^{-7}$ of the shift. Run 4 is the run of record.
+
+## Amendment, 2026-12-29
+
+The reason is that the engine's `contact_capacity` now returns $\min(3Z,3N,ZN)$, as proposed in R19.5. T4 is replaced by: engine equals the exact maximum for every $1\le Z,N\le12$. Run 5 (`ch19_run5_output.txt`) is the run of record; the earlier runs are kept.

@@ -6,13 +6,13 @@
 
 For a stationary relay-speed profile, path time is $t=\int ds/c_{\rm far}$. The engine profile is
 
-$$c_{\rm far}=c_\infty(1-z)^2,\qquad \frac1{c_{\rm far}}=\frac1{c_\infty}(1+2z+3z^2+4z^3+\cdots). \tag{39.1}$$
+$$c_{\rm far}=c_\infty e^{-2z},\qquad \frac1{c_{\rm far}}=\frac1{c_\infty}\big(1+2z+2z^2+\tfrac43z^3+\cdots\big). \tag{39.1}$$
 
 The first-order excess is $\Delta t=(2/c_\infty)\int z\,ds$. For a straight path with impact parameter $b$ and endpoint distances $s_1,s_2$,
 
 $$\int\frac{ds}{\sqrt{b^2+s^2}}=\operatorname{asinh}(s_1/b)+\operatorname{asinh}(s_2/b). \tag{39.2}$$
 
-For distant endpoints, $s_i\simeq r_i$, this gives $\Delta t=(2\varpi/c)\ln(4r_1r_2/b^2)$. At a grazing solar path with $r_1=1$ AU, $r_2=1.524$ AU, $b=R_\odot$, the engine source-length convention $\varpi_\odot=1477.046$ m gives delay $1.2365726\times10^{-4}$ s one way. Using the mass-derived $GM_\odot/c^2=1476.625039$ m instead gives $1.2362202\times10^{-4}$ s. The exact-endpoint first-order form differs by $6.16\times10^{-7}$ relative. Round-trip first-order delay is 247.314 $\mu$s under the engine convention. The exact integrand exceeds first order by $9.8345\times10^{-11}$ s, matching the second-order term to $6.0\times10^{-5}$ relative; the remainder is $5.9\times10^{-15}$ s.
+For distant endpoints, $s_i\simeq r_i$, this gives $\Delta t=(2\varpi/c)\ln(4r_1r_2/b^2)$. At a grazing solar path with $r_1=1$ AU, $r_2=1.524$ AU, $b=R_\odot$, the engine source-length convention $\varpi_\odot=1477.046$ m gives delay $1.2365726\times10^{-4}$ s one way. Using the mass-derived $GM_\odot/c^2=1476.625039$ m instead gives $1.2362202\times10^{-4}$ s. The exact-endpoint first-order form differs by $6.16\times10^{-7}$ relative. Round-trip first-order delay is 247.314 $\mu$s under the engine convention. The exact integrand exceeds first order by $6.5563\times10^{-11}$ s, matching the second-order term to $9.0\times10^{-7}$ relative; the remainder is $5.9\times10^{-17}$ s.
 
 ## 39.2 Bending from the same index
 
@@ -24,13 +24,13 @@ For a spherically symmetric index and periapsis $r_0$, with $b=n(r_0)r_0$, the B
 
 $$\alpha=2\int_{r_0}^{\infty}\frac{b\,dr}{r\sqrt{n^2r^2-b^2}}-\pi. \tag{39.4}$$
 
-The numerical integral gives zero deflection for constant $n$ to $1.01\times10^{-10}$ and $1.99996\times10^{-4}$ rad for $n=1+\epsilon/r$, $\epsilon=10^{-4}$, against $2\epsilon/b=1.99980\times10^{-4}$. The active profile fit at $x=10^{-3},2\times10^{-3},4\times10^{-3}$ gives $c_1=4.0000038$, $c_2=15.7019$, $c_3=77.54$ in $\alpha=c_1x+c_2x^2+c_3x^3$. At the solar limb, the engine source length $\varpi_\odot=1477.046$ m gives $4\varpi_\odot/R_\odot=8.4924\times10^{-6}$ rad, or 1.75169 arcsec; the mass-derived $1476.625039$ m gives 1.75118 arcsec.
+The numerical integral gives zero deflection for constant $n$ to $1.01\times10^{-10}$ and $1.99996\times10^{-4}$ rad for $n=1+\epsilon/r$, $\epsilon=10^{-4}$, against $2\epsilon/b=1.99980\times10^{-4}$. The active profile fit at $x=10^{-3},2\times10^{-3},4\times10^{-3}$ gives $c_1=4.0000014$, $c_2=12.5636$, $c_3=49.43$ in $\alpha=c_1x+c_2x^2+c_3x^3$. At the solar limb, the engine source length $\varpi_\odot=1477.046$ m gives $4\varpi_\odot/R_\odot=8.4924\times10^{-6}$ rad, or 1.75169 arcsec; the mass-derived $1476.625039$ m gives 1.75118 arcsec.
 
 ## 39.3 Strong-depth branch sensitivity
 
-An alternative profile $c_{\rm far}/c_\infty=1-2z$ shares the first-order index $n=1+2z+O(z^2)$ with (39.1), while changing the quadratic coefficient: $1/(1-2z)=1+2z+4z^2+\cdots$. For $n=1+2z+az^2$, fitted second-order bending coefficient follows $c_2\simeq\pi(a+2)$: values are 12.5642, 15.7042 and 18.8398 for $a=2,3,4$. Adjacent differences agree within 1%; $c_1=4$ across the three cases. Active and alternate branches differ by $\Delta c_2=3.13787\simeq\pi$.
+An alternative profile $c_{\rm far}/c_\infty=1-2z$ shares the first-order index $n=1+2z+O(z^2)$ with (39.1), while changing the quadratic coefficient: $1/(1-2z)=1+2z+4z^2+\cdots$. For $n=1+2z+az^2$, fitted second-order bending coefficient follows $c_2\simeq\pi(a+2)$: values are 12.5642, 15.7042 and 18.8398 for $a=2,3,4$. Adjacent differences agree within 1%; $c_1=4$ across the three cases. The active profile has $a=2$ and the alternate $a=4$, so they differ by $\Delta c_2=6.27616\simeq2\pi$.
 
-At the solar limb $x=2.12\times10^{-6}$, the bending difference is $1.414\times10^{-11}$ rad, or $2.917\times10^{-6}$ arcsec. The second-order delay difference is $3.286\times10^{-11}$ s (33 ps) one way. The current limb observables therefore provide an extremely small branch difference at this order. A higher-depth path or independent local-duration response would amplify discrimination.
+At the solar limb $x=2.12\times10^{-6}$, the bending difference is $2.829\times10^{-11}$ rad, or $5.835\times10^{-6}$ arcsec. The second-order delay difference is $6.572\times10^{-11}$ s (66 ps) one way. The current limb observables therefore provide an extremely small branch difference at this order. A higher-depth path or independent local-duration response would amplify discrimination.
 
 ## 39.4 Input ledger and model contract
 
@@ -57,11 +57,11 @@ Build: `powershell -File Textbook_Showcase\tools\sb_run.ps1 -Stem ch39_lensing_a
 
 ## 39.7 Exercises with answers
 
-1. **What coefficient multiplies the first-order depth in $1/c_{\rm far}$?** Two, from the expansion of $(1-z)^{-2}$.
+1. **What coefficient multiplies the first-order depth in $1/c_{\rm far}$?** Two, from the expansion of $e^{2z}$.
 2. **What is the weak-depth bending coefficient?** $4\varpi/b$.
 3. **Why do two profiles share first-order bending?** Both have $n=1+2z+O(z^2)$.
-4. **What is $\Delta c_2$ for $a=3$ and $a=4$?** Approximately $\pi$.
-5. **How large is the second-order delay difference at the solar limb?** 33 ps one way.
+4. **What is $\Delta c_2$ for $a=2$ and $a=4$?** Approximately $2\pi$.
+5. **How large is the second-order delay difference at the solar limb?** 66 ps one way.
 
 ## 39.8 Results and connections
 

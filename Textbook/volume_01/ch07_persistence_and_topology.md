@@ -17,7 +17,7 @@ The condition constrains recurrence. It does not fix the shape of the route, the
 
 ## 7.3 Winding classes
 
-Law VI identifies a stable particle with a winding on a torus. A $(p,q)$ mode winds $p$ times one way round the torus and $q$ times the other. The identification in the engine is the electron as the $(1,1)$ mode, the proton as the $(2,3)$ trefoil, and the neutrino as an open winding. The winding number $W$ of Law VI is the $q$ of the mode: the proton has $q=3$ and the electron $q=1$ (`law_VI::topology::proton_q`, `electron_q`, `laws.hpp:2531–2532`).
+Law VI identifies a stable particle with a winding on a torus. A $(p,q)$ mode winds $p$ times one way round the torus and $q$ times the other. The identification in the engine is the electron as the $(1,1)$ mode, the proton as the $(2,3)$ trefoil, and the neutrino as an open winding. The winding number $W$ of Law VI is the $q$ of the mode: the proton has $q=3$ and the electron $q=1$ (`law_VI::topology::proton_q`, `electron_q`, `laws.hpp:2578–2579`).
 
 A $(p,q)$ torus curve is a knot when $\gcd(p,q)=1$ and a nontrivial knot when also $\min(p,q)\ge2$. Its type is invariant under any deformation that does not cross the curve through itself. The Alexander polynomial of the torus knot is
 
@@ -36,7 +36,7 @@ Table 7.1. Alexander polynomials, executed (tests T1, T2, V2).
 
 For all 34 coprime pairs $2\le p<q\le12$ the polynomial differs from 1, has degree $(p-1)(q-1)$ (twice the genus), has palindromic coefficients, equals 1 at $t=1$ after normalisation, and takes an odd value in absolute value at $t=-1$ (T3). For the proton's trefoil the genus is 1 and $|\Delta(-1)|=3$. Because $\Delta_{2,3}\neq1$ the $(2,3)$ mode is topologically distinct from the unknot, which is what the engine's classification claims.
 
-*A discrepancy in the engine's comment.* The header comment at `laws.hpp:2404` quotes, for the $(2,3)$ proton, the polynomial $t^{-2}-t^{-1}+1-t+t^2$. Normalised, that is $[1,-1,1,-1,1]$, the polynomial of the cinquefoil $T(2,5)$, and not of the trefoil (T2: equal to $\Delta_{2,5}$, different from $\Delta_{2,3}$). The conclusion drawn from it, that the proton mode is a nontrivial knot, holds equally for the correct polynomial $t^{-1}-1+t$. The comment is a text error and the canon is not edited here; the correction is proposed (residual R7.1).
+*A discrepancy in the engine's comment.* The header comment at `laws.hpp:2451` quotes, for the $(2,3)$ proton, the polynomial $t^{-2}-t^{-1}+1-t+t^2$. Normalised, that is $[1,-1,1,-1,1]$, the polynomial of the cinquefoil $T(2,5)$, and not of the trefoil (T2: equal to $\Delta_{2,5}$, different from $\Delta_{2,3}$). The conclusion drawn from it, that the proton mode is a nontrivial knot, holds equally for the correct polynomial $t^{-1}-1+t$. The comment is a text error and the canon is not edited here; the correction is proposed (residual R7.1).
 
 A diagram of an unknot and a trefoil establishes a topological distinction. It does not establish an ordering of any physical quantity, and the engine says so: the classification of PPT09 is validated as a classification only.
 
@@ -58,9 +58,9 @@ The engine states one local result. The restoring rate of a mode of the torus wi
 
 $$\omega^2_{m,n}=\Big(\frac{m\,v_T}{R}\Big)^2+\Big(\frac{n\,v_P}{a}\Big)^2, \tag{7.4}$$
 
-so higher harmonics are damped preferentially, in proportion to $n^2$ and $m^2$, and the smooth torus is the stable equilibrium (`confinement::harmonic_rate_sq`, `laws.hpp:2566`). For the proton's mode with $R/a=\sqrt{q/p}$ the ratios $\omega^2_{0,n}/\omega^2_{0,1}$ and $\omega^2_{m,0}/\omega^2_{1,0}$ equalled $n^2$ and $m^2$ to $2.2\times10^{-16}$ for $m,n=1\ldots6$, every $\omega^2_{m,n}$ with $(m,n)\ne(0,0)$ was positive, and $\omega^2_{0,0}=0$ (T6). The zero is the uniform mode, a symmetry direction.
+so higher harmonics are damped preferentially, in proportion to $n^2$ and $m^2$, and the smooth torus is the stable equilibrium (`confinement::harmonic_rate_sq`, `laws.hpp:2621`). For the proton's mode with $R/a=\sqrt{q/p}$ the ratios $\omega^2_{0,n}/\omega^2_{0,1}$ and $\omega^2_{m,0}/\omega^2_{1,0}$ equalled $n^2$ and $m^2$ to $2.2\times10^{-16}$ for $m,n=1\ldots6$, every $\omega^2_{m,n}$ with $(m,n)\ne(0,0)$ was positive, and $\omega^2_{0,0}=0$ (T6). The zero is the uniform mode, a symmetry direction.
 
-This is a statement about smoothing, about the decay of corrugations of a given torus. It is not a statement about which windings exist. The engine records that the first-order resistance integral of PPT09 puts the $W=2$ branch exactly level with two separated $W=1$ branches and determines no barrier, lifetime, reconnection direction or $W=\{1,3\}$ stability spectrum (`laws.hpp:2406–2409`; `Theory/03_Open_Problems.md`, problem 2). A proposed activated escape rate involves three separate tasks: the barrier in $\mathcal R$, the distribution of the disturbances that cross it, and the attempt rate. Neither topology nor the form of an exponential supplies any of the three. A deterministic instability would instead follow from the spectrum of the linearised evolution operator.
+This is a statement about smoothing, about the decay of corrugations of a given torus. It is not a statement about which windings exist. The engine records that the first-order resistance integral of PPT09 puts the $W=2$ branch exactly level with two separated $W=1$ branches and determines no barrier, lifetime, reconnection direction or $W=\{1,3\}$ stability spectrum (`laws.hpp:2453–2456`; `Theory/03_Open_Problems.md`, problem 2). A proposed activated escape rate involves three separate tasks: the barrier in $\mathcal R$, the distribution of the disturbances that cross it, and the attempt rate. Neither topology nor the form of an exponential supplies any of the three. A deterministic instability would instead follow from the spectrum of the linearised evolution operator.
 
 ## 7.6 Reconnection and conservation
 
@@ -85,7 +85,7 @@ A reconnection in a contact network must account for the circulation, the linear
 
 **Residuals.**
 
-* **R7.1 — the quoted polynomial.** The comment at `laws.hpp:2404` gives the polynomial of $T(2,5)$ for the $(2,3)$ mode. Proposed correction, pending approval: replace it by $t^{-1}-1+t$.
+* **R7.1 — the quoted polynomial.** The comment at `laws.hpp:2451` gives the polynomial of $T(2,5)$ for the $(2,3)$ mode. Proposed correction, pending approval: replace it by $t^{-1}-1+t$.
 * **R7.2 — the mode lock.** Why $v_T^2:v_P^2=p:q$, equivalently $R/a=\sqrt{q/p}$, is not derived. The open problem asks for a lattice calculation that solves the coupled mode equations and finds the discrete set of self-consistent $(R/a,\alpha)$ (`Theory/03_Open_Problems.md`, problem 1).
 * **R7.3 — the stability spectrum.** That only $W=1$ and $W=3$ are stable, and the lifetime of $W=2$, need a lattice reconnection calculation that supplies the resistance curve, the barrier and the dissipation law (open problem 2).
 * **R7.4 — the identification.** That the electron is $(1,1)$, the proton $(2,3)$ and the neutrino an open winding is the content of Law VI and is posited here.

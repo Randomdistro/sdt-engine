@@ -13,8 +13,8 @@ namespace M = sdt::laws::measured;
 namespace D = sdt::laws::depth_closure;
 
 double zA(double ze, double zo) { return D::z_spectral(ze, zo); }
-// Registered convention B in its cancellation-free form: z_B = (z_e - z_o)/(1 - z_e), identical to C_o/C_e - 1.
-double zB(double ze, double zo) { return (ze - zo) / D::clock_rate(ze); }
+// Convention B in its cancellation-free form: z_B = e^(z_e - z_o) - 1, identical to C_o/C_e - 1.
+double zB(double ze, double zo) { return D::spectral_shift(ze, zo); }
 // The product form, kept to report its loss of digits at shallow depth.
 double zB_product(double ze, double zo) { return (D::clock_rate(zo) / D::clock_rate(ze)) - 1.0; }
 
@@ -26,31 +26,29 @@ int main() {
 
     tb::heading("V1 known answers");
     tb::check("V1", "A(0.5, 0) = 0.5", zA(0.5, 0.0), 0.5, 1e-14);
-    tb::check("V1", "B(0.5, 0) = 1.0", zB(0.5, 0.0), 1.0, 1e-14);
+    tb::check("V1", "B(0.5, 0) = sqrt(e) - 1", zB(0.5, 0.0), 0.6487212707001281, 1e-14);
     tb::check("V1", "A(0.2, 0.1) = 0.1", zA(0.2, 0.1), 0.1, 1e-14);
-    tb::check("V1", "B(0.2, 0.1) = 0.125", zB(0.2, 0.1), 0.125, 1e-14);
+    tb::check("V1", "B(0.2, 0.1) = e^0.1 - 1", zB(0.2, 0.1), 0.10517091807564763, 1e-14);
     tb::check("V1", "A(0.3, 0.3) = 0", zA(0.3, 0.3), 0.0, 1e-14, false);
     tb::check("V1", "B(0.3, 0.3) = 0", zB(0.3, 0.3), 0.0, 1e-14, false);
-    tb::check("V1", "clock_rate(0.25) = 0.75", D::clock_rate(0.25), 0.75, 1e-14);
+    tb::check("V1", "clock_rate(0.25) = e^(-1/4)", D::clock_rate(0.25), 0.7788007830714049, 1e-14);
     tb::heading("T1 difference between the conventions");
     {
         double worst = 0.0;
         for (double ze : {1e-6, 1e-3, 0.1, 0.3, 0.9})
             for (double zo : {0.0, 0.5 * ze}) {
-                const double ratio = zB(ze, zo) / zA(ze, zo);
-                worst = std::fmax(worst, std::fabs(ratio * (1.0 - ze) - 1.0));
+                worst = std::fmax(worst, std::fabs(std::log1p(zB(ze, zo)) / zA(ze, zo) - 1.0));
             }
-        tb::check("T1", "z_B / z_A = 1/(1 - z_e) for every (z_e, z_o) in the grid (worst |ratio (1-z_e) - 1|)", worst, 0.0, 1e-12, false);
+        tb::check("T1", "ln(1 + z_B) = z_A for every (z_e, z_o) in the grid (worst relative)", worst, 0.0, 1e-12, false);
         const double zs = D::z_spectral_Sun;
         const double rel = zB(zs, 0.0) / zA(zs, 0.0) - 1.0;
         tb::note("solar surface: z_e = %.6e ; relative difference of the conventions %.6e ; absolute difference %.6e", zs, rel, zB(zs, 0.0) - zA(zs, 0.0));
-        tb::check("T1", "solar: z_B / z_A = 1/(1 - z_e), i.e. relative difference z_e/(1-z_e)", zB(zs, 0.0) / zA(zs, 0.0), 1.0 / (1.0 - zs), 1e-12);
-        tb::note("floating-point floors: subtraction form of the solar relative difference differs from z_e/(1-z_e) by %.3e (relative); product form (C_o/C_e - 1) differs from the difference form by %.3e (relative) at z_e = 1e-6",
-                 std::fabs(rel / (zs / (1.0 - zs)) - 1.0), std::fabs(zB_product(1e-6, 0.0) / zB(1e-6, 0.0) - 1.0));
-        tb::check_true("T1", "solar relative difference is below 2.2e-6", rel < 2.2e-6);
+        tb::check("T1", "solar: z_B / z_A = 1 + z_A/2 (next term z_A^2/6)", zB(zs, 0.0) / zA(zs, 0.0), 1.0 + 0.5 * zs, 1e-11);
+        tb::note("product form (C_o/C_e - 1) differs from the expm1 form by %.3e (relative) at z_e = 1e-6", std::fabs(zB_product(1e-6, 0.0) / zB(1e-6, 0.0) - 1.0));
+        tb::check_true("T1", "solar relative difference is below 1.1e-6", rel < 1.1e-6);
         const double rel3 = zB(0.3, 0.0) / zA(0.3, 0.0) - 1.0;
         tb::note("z_e = 0.3: relative difference %.4f", rel3);
-        tb::check_true("T1", "at z_e = 0.3 the relative difference exceeds 40 per cent", rel3 > 0.40);
+        tb::check_true("T1", "at z_e = 0.3 the relative difference is 16.6 per cent (e^0.3 - 1 over 0.3)", std::fabs(rel3 - 0.166196) < 1e-6);
     }
 
     tb::heading("T2 composition across an intermediate state");
@@ -76,7 +74,7 @@ int main() {
         for (double si : s) {
             const double ze = 0.1 * si, zo = 0.03 * si;
             rel.push_back(zB(ze, zo) / zA(ze, zo) - 1.0);
-            tb::check("T3", "z_B - z_A = (z_e - z_o) z_e/(1-z_e), tested as (z_B/z_A)(1-z_e) = 1", (zB(ze, zo) / zA(ze, zo)) * (1.0 - ze), 1.0, 1e-12);
+            tb::check("T3", "ln(1 + z_B) = z_e - z_o", std::log1p(zB(ze, zo)), ze - zo, 1e-12);
         }
         const double slope = std::log(rel[2] / rel[0]) / std::log(s[2] / s[0]);
         tb::note("relative difference at s = 1e-3, 1e-2, 1e-1: %.4e %.4e %.4e ; log-log slope %.5f", rel[0], rel[1], rel[2], slope);
@@ -98,7 +96,7 @@ int main() {
         const double vA = M::c * zA(ze, zo), vB = M::c * zB(ze, zo);
         tb::note("velocity-equivalent shifts: convention A %.6f m/s ; convention B %.6f m/s ; difference %.6e m/s", vA, vB, vB - vA);
         const double dv = vB - vA;
-        tb::check_true("T4", "the difference between conventions lies between 1.0e-3 and 2.0e-3 m/s", dv >= 1.0e-3 && dv <= 2.0e-3);
+        tb::check_true("T4", "the difference between conventions is c (z_e - z_o)^2 / 2 = 6.69e-4 m/s to 1 per cent", std::fabs(dv / (0.5 * M::c * (ze - zo) * (ze - zo)) - 1.0) < 1e-2);
         tb::note("for scale: the difference is %.3e of the shift", dv / vA);
     }
 
@@ -106,15 +104,15 @@ int main() {
     {
         bool bounded = true, increasing = true;
         double prev = -1.0;
-        for (double ze : {0.1, 0.5, 0.9, 0.99, 0.999}) {
-            bounded = bounded && zA(ze, 0.0) <= 1.0;
+        for (double ze : {0.1, 0.5, 1.0, 2.0, 5.0}) {
+            bounded = bounded && std::isfinite(zB(ze, 0.0)) && D::clock_rate(ze) > 0.0;
             const double zb = zB(ze, 0.0);
             increasing = increasing && zb > prev;
             prev = zb;
         }
-        tb::check_true("T5", "A stays at or below 1 for z_e <= 1 (z_o = 0)", bounded);
+        tb::check_true("T5", "the shift is finite and the tick rate positive at every depth, z_e = 0.1 to 5", bounded);
         tb::check_true("T5", "B increases monotonically with z_e", increasing);
-        tb::check("T5", "B(0.999, 0) = 999", zB(0.999, 0.0), 999.0, 1e-9);
+        tb::check("T5", "B(1, 0) = e - 1", zB(1.0, 0.0), 1.718281828459045, 1e-9);
     }
 
     return tb::finish();

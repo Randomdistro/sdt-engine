@@ -1,7 +1,7 @@
 # Chapter 29 — Many-Electron Organisation
 
 *Volume IV — Atomic Recurrence, Spectra and Material Organisation.*
-Draft of 10 November 2026. Notation: shell radii $r_g$ are in units of $a_0$ and energies in Rydberg units unless stated; $w_{ij}$ is a pair price; $g(i)$ is the shell group of seat $i$. Executable companion: `Textbook/examples/ch29_many_electron_organisation.cpp`; pre-registration and captured output in `Textbook/validation/`. The functional form is the engine's (`atomic::dodecardinal`, `laws.hpp:1565–2015`); this chapter checks the numerical state and its stability and compares with measurement under a registered window, and does not derive the form.
+Draft of 10 November 2026. Notation: shell radii $r_g$ are in units of $a_0$ and energies in Rydberg units unless stated; $w_{ij}$ is a pair price; $g(i)$ is the shell group of seat $i$. Executable companion: `Textbook/examples/ch29_many_electron_organisation.cpp`; pre-registration and captured output in `Textbook/validation/`. The functional form is the engine's (`atomic::dodecardinal`, `laws.hpp:1612–2062`); this chapter checks the numerical state and its stability and compares with measurement under a registered window, and does not derive the form.
 
 ## 29.1 The physical question
 

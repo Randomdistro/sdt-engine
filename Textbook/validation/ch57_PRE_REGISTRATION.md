@@ -38,3 +38,7 @@ Run 1 (`ch57_run1_output.txt`): every criterion was met except one. The register
 ## Record of run 3; repeat after the manuscript review (2026-11-16)
 
 Run 3 (`ch57_run3_output.txt`): instrument and criteria unchanged; every criterion met. The 14 header digests and line counts are identical to run 2. The citation count is 66 with 8 on the `l_P` line (run 2: 65 and 7). The difference has two parts: the text of Chapter 57 itself, written after run 2, contains two `laws.hpp:99` citations (+2); and the review of 2026-11-16 removed one `laws.hpp:99` citation from the Chapter 45 input ledger (−1), where the stored $\ell_P$ had been named as an input of `bridge::koppa_Sun`, which is $R_\odot/k_\odot^2$ and does not contain it. Run 3 is the run of record; runs 1 and 2 are kept.
+
+## Amendment, 2026-12-29: the closure $e^{-z}$
+
+The author replaced the closure $1-z$ by $e^{-z}$ on 2026-12-28 (`laws.hpp:2866–2871`), so the criteria that tested $1-z$ no longer describe the engine. The domain of `clock_rate` is $z\ge0$ with no upper limit, and the depth functions return NaN outside their domains; `g_interior` follows the uniform-density expression to the centre. Every other criterion is unchanged. The expected values are algebra of the new closure, fixed before the run was read as a result. Run 4 (`ch57_run4_output.txt`), compiled with GCC, met every criterion and is the run of record; the earlier runs are kept.

@@ -221,20 +221,12 @@ int main() {
     tb::heading("T4 engine contact_capacity against the exact maximum");
     {
         namespace Nu = sdt::laws::nuclear;
-        bool eq_ok = true, ne_ok = true;
-        int mismatches = 0;
+        bool eq_ok = true;
         for (int Z = 1; Z <= 12; ++Z)
-            for (int N = 1; N <= 12; ++N) {
-                const int eng = Nu::contact_capacity(Z, N), ex = exact_capacity(Z, N);
-                if (std::max(Z, N) >= 3) eq_ok = eq_ok && (eng == ex);
-                else {
-                    ne_ok = ne_ok && (eng > ex);
-                    ++mismatches;
-                    tb::note("(Z,N) = (%d,%d): engine %d ; exact %d", Z, N, eng, ex);
-                }
-            }
-        tb::check_true("T4", "engine equals exact whenever max(Z, N) >= 3", eq_ok);
-        tb::check_true("T4", "engine exceeds exact for exactly (1,1), (1,2), (2,1), (2,2)", ne_ok && mismatches == 4);
+            for (int N = 1; N <= 12; ++N) eq_ok = eq_ok && (Nu::contact_capacity(Z, N) == exact_capacity(Z, N));
+        for (const auto& [Z, N] : std::vector<std::pair<int, int>>{{1, 1}, {1, 2}, {2, 1}, {2, 2}})
+            tb::note("(Z,N) = (%d,%d): engine %d ; exact %d", Z, N, Nu::contact_capacity(Z, N), exact_capacity(Z, N));
+        tb::check_true("T4", "engine equals the exact maximum min(3Z, 3N, ZN) for every 1 <= Z, N <= 12", eq_ok);
     }
 
     return tb::finish();

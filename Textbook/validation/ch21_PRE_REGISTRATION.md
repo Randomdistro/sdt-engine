@@ -31,3 +31,7 @@ Every case above is computed in one run with the criteria fixed here. A criterio
 ## Build line
 
 `powershell -File Textbook\tools\tb_run.ps1 -Stem ch21_three_slot_contact_capacity`
+
+## Amendment, 2026-12-29
+
+The reason is that the engine's `contact_capacity` now returns $\min(3Z,3N,ZN)$, as proposed in R19.5. T4's first clause is replaced by: engine equals the exact maximum on all 1600 pairs. Run 2 (`ch21_run2_output.txt`) is the run of record; the earlier runs are kept.

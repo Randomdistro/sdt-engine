@@ -17,7 +17,7 @@ namespace {
 
 namespace D = sdt::dynamics;
 constexpr double kPi = std::numbers::pi;
-const std::string kDir = "C:/Users/Jimmi/OneDrive/Desktop/sdt-engine/Textbook/data/horizons/";
+const std::string kDir = "Textbook/data/horizons/";
 const char* kNames[9] = {"Sun", "Mercury", "Venus", "EMB", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"};
 
 struct Row { double jd; double x[3], v[3]; };

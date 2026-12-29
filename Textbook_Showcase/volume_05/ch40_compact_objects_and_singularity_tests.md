@@ -1,6 +1,6 @@
 # Chapter 40 — Compact Objects and Singularity Tests
 
-*Volume V — Bodies, Fields and Propagation.* Edition of 18 November 2026. $\mathrm{Om}$ is source length, $\delta=r-\mathrm{Om}$, $z=\mathrm{Om}/r$, $c_{\rm far}=c(1-z)^2$, and $C=1-z$ is the tick-rate ratio in the same closure. Executable companion: [`examples/ch40_compact_objects_and_singularity_tests.cpp`](../examples/ch40_compact_objects_and_singularity_tests.cpp). Output: [`validation/ch40_output.txt`](../validation/ch40_output.txt), 18 checks.
+*Volume V — Bodies, Fields and Propagation.* Edition of 18 November 2026. $\mathrm{Om}$ is source length, $z=\mathrm{Om}/r$, $c_{\rm far}=c\,e^{-2z}$, and $C=e^{-z}$ is the tick-rate ratio in the same closure. Executable companion: [`examples/ch40_compact_objects_and_singularity_tests.cpp`](../examples/ch40_compact_objects_and_singularity_tests.cpp). Output: [`validation/ch40_output.txt`](../validation/ch40_output.txt), 25 checks.
 
 ## 40.1 Circular boundary and a regular interior family
 
@@ -14,21 +14,30 @@ The acceleration is linear through the centre. RK4 integration over three period
 
 ## 40.2 Remote-coordinate approach and local duration
 
-For radial propagation $dr/dt=-c_{\rm far}$, substituting $r=\mathrm{Om}+\delta$ gives
+For radial propagation $dr/dt=-c_{\rm far}$,
 
-$$\dot\delta=-c\frac{\delta^2}{(\mathrm{Om}+\delta)^2}. \tag{40.2}$$
+$$\dot r=-c\,e^{-2\mathrm{Om}/r}. \tag{40.2}$$
 
 Integrating yields
 
-$$ct=\left[r+2\mathrm{Om}\ln\delta-\frac{\mathrm{Om}^2}{\delta}\right]_{r}^{r_0},\qquad \delta\sim\frac{\mathrm{Om}^2}{ct}\quad(t\to\infty). \tag{40.3}$$
+$$ct=\Big[r'e^{2\mathrm{Om}/r'}-2\,\mathrm{Om}\,\mathrm{Ei}(2\,\mathrm{Om}/r')\Big]_{r}^{r_0},\qquad ct\sim\frac{r^2}{2\,\mathrm{Om}}\,e^{2\mathrm{Om}/r}\quad(r\to0), \tag{40.3}$$
 
-The boundary is approached asymptotically under the stated radial profile. With $c=\mathrm{Om}=1$, RK4 reaches $\delta=10^{-3}$ at $ct/\mathrm{Om}=1010.928216$, matching (40.3) within $2.2\times10^{-10}$ relative. The late-time product $\delta ct/\mathrm{Om}^2$ at $ct/\mathrm{Om}=10^2,10^3,10^4$ is 1.06592, 1.01100, 1.00155.
+with $\mathrm{Ei}$ the exponential integral. The time is finite for every $r>0$. The circular-branch boundary $r=\mathrm{Om}$ is passed at $e^{-2}c=0.1353\,c$.
 
-The local duration uses $C=\delta/(\mathrm{Om}+\delta)$:
+The local duration uses $C=e^{-\mathrm{Om}/r}$, which is $0.3679$ at $r=\mathrm{Om}$:
 
-$$\tau=\int C\,dt=-\frac{\mathrm{Om}\ln\delta+\delta}{c}+\mathrm{constant}. \tag{40.4}$$
+$$c\tau=\int C\,c\,dt=\Big[r'e^{\mathrm{Om}/r'}-\mathrm{Om}\,\mathrm{Ei}(\mathrm{Om}/r')\Big]_{r}^{r_0}. \tag{40.4}$$
 
-The accumulated local duration to $\delta=10^{-3}\mathrm{Om}$ is $6.713608\,\mathrm{Om}/c$, with relative integral error $1.1\times10^{-9}$. The coordinate time grows as $1/\delta$; the local duration grows logarithmically, adding $\mathrm{Om}\ln 10/c$ per decade in $\delta$.
+With $c=\mathrm{Om}=1$ and $r_0=1.5$, direct integration matches both antiderivatives within $2\times10^{-14}$ relative:
+
+| $r/\mathrm{Om}$ | $ct/\mathrm{Om}$ | $c\tau/\mathrm{Om}$ |
+|---:|---:|---:|
+| 1 | 2.5782 | 1.1301 |
+| 0.5 | 12.0215 | 3.2130 |
+| 0.2 | 579.224 | 12.456 |
+| 0.1 | $2.71479\times10^{6}$ | 291.536 |
+
+Both durations grow exponentially in $\mathrm{Om}/r$, the local one with half the exponent, and diverge only at the centre of a point source. A source of finite radius $R$ has $z\le\mathrm{Om}/R$ at its surface and presents no divergence.
 
 ## 40.3 Angular-impulse scale
 
@@ -36,7 +45,7 @@ On the circular family, specific angular momentum is $h=c\sqrt{\mathrm{Om}r}$, h
 
 ## 40.4 Input ledger and model contract
 
-State: circular and radial trajectories in the active strong-depth profile. Equations: (40.1)–(40.4). Interior solver: RK4 harmonic motion under uniform-density enclosed-source scaling. Boundary solver: RK4 with step $h=\min(10^{-4}/\delta,0.05)$ and analytic integral checks. Ledgers: coordinate time, local duration and angular impulse. Domain: active profile and stated radial route; interior extension is conditional on its source distribution.
+State: circular and radial trajectories in the active strong-depth profile. Equations: (40.1)–(40.4). Interior solver: RK4 harmonic motion under uniform-density enclosed-source scaling. Boundary solver: Simpson integration in $\ln r$ and analytic integral checks. Ledgers: coordinate time, local duration and angular impulse. Domain: active profile and stated radial route; interior extension is conditional on its source distribution.
 
 | Quantity | Provenance |
 |---|---|
@@ -55,16 +64,16 @@ State: circular and radial trajectories in the active strong-depth profile. Equa
 
 ## 40.6 Implementation and verification
 
-Build: `powershell -File Textbook_Showcase\tools\sb_run.ps1 -Stem ch40_compact_objects_and_singularity_tests -Promote`. The relative-depth integration met all 18 registered checks and reproduced the stated antiderivatives.
+Build: `powershell -File Textbook_Showcase\tools\sb_run.ps1 -Stem ch40_compact_objects_and_singularity_tests -Promote`. The relative-depth integration met all 25 registered checks and reproduced the stated antiderivatives.
 
 ## 40.7 Exercises with answers
 
-1. **Verify (40.3).** Differentiate the bracket to obtain $r^2/(r-\mathrm{Om})^2$.
-2. **Derive (40.4).** Substitute (40.2) into $Cdt$ and integrate $-(\mathrm{Om}+\delta)d\delta/(c\delta)$ as the trajectory approaches decreasing $\delta$.
+1. **Verify (40.3).** Use $d\,\mathrm{Ei}(2\mathrm{Om}/r)/dr=-e^{2\mathrm{Om}/r}/r$; the bracket differentiates to $e^{2\mathrm{Om}/r}$.
+2. **Derive (40.4).** $C\,c\,dt=e^{-\mathrm{Om}/r}e^{2\mathrm{Om}/r}dr=e^{\mathrm{Om}/r}dr$, integrated as (40.3) with $2\mathrm{Om}$ replaced by $\mathrm{Om}$.
 3. **What is centre speed in the uniform-density family?** $\omega R=c\sqrt{\varpi/R}$.
-4. **How does coordinate time scale at late approach?** $t\sim\mathrm{Om}^2/(c\delta)$.
+4. **How does coordinate time scale at late approach?** $ct\sim(r^2/2\mathrm{Om})\,e^{2\mathrm{Om}/r}$ as $r\to0$; it is finite at every $r>0$.
 5. **What is the boundary angular-impulse scale?** $c\mathrm{Om}$.
 
 ## 40.8 Results and connections
 
-The chapter separates a circular-branch boundary, a conditional regular interior and a coordinate-time asymptote. Volume VI develops state variables and coupled pressure-history relations beyond isolated trajectories.
+The chapter separates a circular-branch boundary, a conditional regular interior and a coordinate time that is finite at every radius above zero. Volume VI develops state variables and coupled pressure-history relations beyond isolated trajectories.

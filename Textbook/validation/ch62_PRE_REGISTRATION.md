@@ -38,3 +38,7 @@ Run 2 (`ch62_run2_output.txt`), the first execution: V1, T2, T3 and T4 and the C
 ## Record of run 1; the instrument did not execute (2026-11-10)
 
 Run 1 (`ch62_run1_output.txt`) is a launcher failure, not an instrument run: the command was started from PowerShell, whose `bash` is WSL, where `python` is not installed (`python: command not found`, exit 127). No criterion was evaluated. The file is kept with its number. Run 2, started from Git Bash as in Chapter 42, is the first execution of the instrument.
+
+## Amendment, 2026-12-29
+
+The reason is that the manuscript has grown to 64 chapters. The first two T1 statements, once rejected, are asserted as met; the third stays rejected. Run 4 (`ch62_run4_output.txt`) is the run of record; the earlier runs are kept.

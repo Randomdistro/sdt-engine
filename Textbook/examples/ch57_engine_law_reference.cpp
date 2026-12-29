@@ -176,14 +176,12 @@ int main() {
         namespace B = sdt::laws::bridge;
         const double c = M::c;
         tb::note("clock_rate(1.5) = %g ; clock_rate(-0.1) = %g ; gamma(1.1c) = %g ; v_circ(1.2c) = %g", D::clock_rate(1.5), D::clock_rate(-0.1), V::gamma(1.1 * c), V::v_circ(1.2 * c));
-        tb::check_true("T3", "clock_rate(1.5) is negative (z > 1 is not rejected)", D::clock_rate(1.5) < 0.0);
-        tb::check_true("T3", "clock_rate(-0.1) exceeds 1 (z < 0 is not rejected)", D::clock_rate(-0.1) > 1.0);
+        tb::check("T3", "clock_rate(1.5) = e^(-3/2) (no upper limit on depth)", D::clock_rate(1.5), std::exp(-1.5), 1e-15);
+        tb::check_true("T3", "clock_rate(-0.1) is NaN (z < 0 is outside the domain)", std::isnan(D::clock_rate(-0.1)));
         tb::check_true("T3", "gamma(1.1 c) is NaN", std::isnan(V::gamma(1.1 * c)));
         tb::check_true("T3", "v_circ(1.2 c) is NaN", std::isnan(V::v_circ(1.2 * c)));
-        tb::note("RECORDED REJECTION (run 1 criterion kept): depth_from_c_far(1.5 c, c) = %g (finite, not NaN)", D::depth_from_c_far(1.5 * c, c));
-        tb::check_true("T3", "the registered statement (depth_from_c_far(1.5 c, c) is NaN) is rejected", !std::isnan(D::depth_from_c_far(1.5 * c, c)));
-        tb::check_true("T3", "POST-RUN clause: depth_from_c_far(1.5 c, c) is negative (a depth below zero, not rejected)", D::depth_from_c_far(1.5 * c, c) < 0.0);
-        tb::check_true("T3", "POST-RUN clause: depth_from_c_far(-0.1 c, c) is NaN", std::isnan(D::depth_from_c_far(-0.1 * c, c)));
+        tb::check_true("T3", "depth_from_c_far(1.5 c, c) is NaN (a far speed above c_inf is outside the domain)", std::isnan(D::depth_from_c_far(1.5 * c, c)));
+        tb::check_true("T3", "depth_from_c_far(-0.1 c, c) is NaN", std::isnan(D::depth_from_c_far(-0.1 * c, c)));
         tb::check_true("T3", "circular_speed_from_koppa(1, -1) is NaN", std::isnan(B::circular_speed_from_koppa(1.0, -1.0)));
         const double vE = B::v_Earth, RE = B::R_Earth;
         const double rin = 0.5, rout = 2.0;
@@ -191,9 +189,9 @@ int main() {
         const double g_out = B::g_interior(vE, RE, rout, std::pow(rout / RE, 3.0));
         const double g_exact_in = vE * vE * RE * std::pow(rin / RE, 3.0) / (rin * rin);
         tb::note("g_interior at 0.5 m = %g ; at 2 m = %g ; the uniform-density value at 0.5 m would be %g", g_in, g_out, g_exact_in);
-        tb::check_true("T3", "g_interior returns exactly 0 at r = 0.5 m (numerical cutoff below 1 m)", g_in == 0.0);
+        tb::check("T3", "g_interior at r = 0.5 m equals the uniform-density value v^2 R frac / r^2", g_in, g_exact_in, 1e-12);
         tb::check_true("T3", "g_interior is nonzero at r = 2 m for the same uniform-density fraction", g_out > 0.0);
-        tb::check_true("T3", "the value the cutoff replaces at 0.5 m is nonzero (an implementation choice, not an analytic limit)", g_exact_in > 0.0);
+        tb::check_true("T3", "g_interior at the centre is 0, and NaN for a radius below zero", B::g_interior(vE, RE, 0.0, 0.0) == 0.0 && std::isnan(B::g_interior(vE, RE, -1.0, 0.1)));
     }
 
     tb::heading("T4 inventory of laws.hpp");

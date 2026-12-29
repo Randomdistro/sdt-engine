@@ -75,14 +75,14 @@ Executed (test T4): advancing a place of radius 1 along the antipodal direction 
 
 | $\rho$ | radius short of the centre | relative error | radius past the centre | relative error |
 |---|---|---|---|---|
-| $10^{-2}$ | $1.000000000\times10^{-2}$ | $5.5\times10^{-14}$ | $1.000000000\times10^{-2}$ | $1.1\times10^{-12}$ |
-| $10^{-4}$ | $9.99999997\times10^{-5}$ | $3.0\times10^{-9}$ | $9.99999997\times10^{-5}$ | $3.0\times10^{-9}$ |
-| $10^{-6}$ | $9.999334\times10^{-7}$ | $6.7\times10^{-5}$ | $1.000044\times10^{-6}$ | $4.4\times10^{-5}$ |
-| $10^{-8}$ | $1.49\times10^{-8}$ | $0.49$ | $5\times10^{-13}$ (floor) | $1.0$ |
+| $10^{-2}$ | $1.000000000\times10^{-2}$ | $8.9\times10^{-16}$ | $1.000000000\times10^{-2}$ | $8.9\times10^{-16}$ |
+| $10^{-4}$ | $1.000000000\times10^{-4}$ | $1.1\times10^{-13}$ | $1.000000000\times10^{-4}$ | $1.1\times10^{-13}$ |
+| $10^{-6}$ | $1.000000000\times10^{-6}$ | $2.9\times10^{-11}$ | $9.999999999\times10^{-7}$ | $8.2\times10^{-11}$ |
+| $10^{-8}$ | $1.000000005\times10^{-8}$ | $5.0\times10^{-9}$ | $9.999999939\times10^{-9}$ | $6.1\times10^{-9}$ |
 
 Table 8.3. Accuracy of `step_locus` near the centre.
 
-The relative error follows the budget $8u/\rho^2$ with $u=1.11\times10^{-16}$ (the registered budget was met in all eight cases and the loss at $\rho=10^{-8}$ was observed), and the direction label was correct for $\rho\ge10^{-6}$ on both sides. The cause is the law-of-cosines form $r^2=r_0^2+d^2+2r_0d\cos\psi$, which cancels between nearly equal terms when the result is small. The same file's `add_scaled` uses the cancellation-free half-angle form $(r_0-d)^2+4r_0d\cos^2(\psi/2)$. Using it in `step_locus` is proposed, not applied (canon). At $d=1$ exactly the engine returned its floor, $5\times10^{-13}$, and the exact value is $0$. A floor of this kind is an implementation choice and not a continuation through the centre (Chapter 58).
+The relative error grows as $u/\rho$ with $u=1.11\times10^{-16}$: it is the rounding of $d$ itself against $r_0$, and the direction label was correct for $\rho\ge10^{-6}$ on both sides. `step_locus` uses the cancellation-free half-angle form $(r_0-d)^2+4r_0d\cos^2(\psi/2)$. The law-of-cosines form $r^2=r_0^2+d^2+2r_0d\cos\psi$ cancels between nearly equal terms when the result is small, and its error would grow as $8u/\rho^2$, losing the radius entirely at $\rho=10^{-8}$. At $d=1$ exactly the engine returned its floor, $5\times10^{-13}$, and the exact value is $0$. A floor of this kind is an implementation choice and not a continuation through the centre (Chapter 58).
 
 Convergence of a numerical evolution is reported for step size, angular integration and history interpolation separately (Chapter 60), and conservation defects with a reservoir ledger and a resolution study.
 
@@ -96,7 +96,7 @@ All executed values of this chapter are DERIVED (exact) or COMPUTED; no measured
 * **R8.2 — existence and uniqueness.** The engine's time-stepping routines come with no existence or uniqueness theorem. The relay-lock fraction is not Lipschitz at $r=0$ (Section 8.3).
 * **R8.3 — event rules.** Contact creation and change of winding class have no event rule that gives a unique continuation (Chapter 7, R7.3, R7.5).
 * **R8.4 — the arrest exponents.** No exponent $p$, $m_F$, $a$ or $b$ has been assigned to a physical state; (8.4) is a criterion and not a result (Chapter 53).
-* **R8.5 — `step_locus` near the centre.** The loss of accuracy of Table 8.3, and the proposed half-angle form.
+* **R8.5 — `step_locus` near the centre.** Closed: the half-angle form is in the engine, and Table 8.3 is its accuracy.
 
 ## 8.8 Implementation and verification
 
@@ -104,7 +104,7 @@ All executed values of this chapter are DERIVED (exact) or COMPUTED; no measured
 powershell -File Textbook\tools\tb_run.ps1 -Stem ch08_mathematical_well_posedness
 ```
 
-Criteria were registered in `Textbook/validation/ch08_PRE_REGISTRATION.md` before the instrument existed. Run 1 met every criterion except the double-precision conservation criterion of T1 for $f>\tfrac12$, which the instrument could not meet because the unstable update grows beyond the range where the sum is resolved; run 2 replaced it by an exact rational test and failed at one fraction because the instrument's overflow check tripped at $f=\tfrac{11}{20}$ (replaced by $\tfrac35$); run 3 (`ch08_run3_output.txt`) is the run of record and met every criterion. All three records are in the pre-registration file.
+Criteria were registered in `Textbook/validation/ch08_PRE_REGISTRATION.md` before the instrument existed. Run 1 met every criterion except the double-precision conservation criterion of T1 for $f>\tfrac12$, which the instrument could not meet because the unstable update grows beyond the range where the sum is resolved; run 2 replaced it by an exact rational test and failed at one fraction because the instrument's overflow check tripped at $f=\tfrac{11}{20}$ (replaced by $\tfrac35$); run 3 (`ch08_run3_output.txt`) met every criterion. All three records are in the pre-registration file. T4 was amended after the engine was corrected; run 4 (`ch08_run4_output.txt`) met every criterion and is the run of record.
 
 ## 8.9 Exercises and answers
 

@@ -78,7 +78,7 @@ A sphere of radius $a$ seen from a centre distance $d>a$ has $\sin\eta=a/d$; the
 
 ## 2.5 Dodecardinal sets
 
-**The source definition.** The term is defined in a Helix-side header (`hsml_cpp/core/dodecardinal_frame.hpp`): "the 1+12 cuboctahedral geometry: 12 cardinal direction points equidistant around 1 center point", the Vector Equilibrium. That frame is listed as superseded architecture in the Helix repository. The engine uses the word for a different arrangement, the seat geometry of the multi-electron closure (APS14, `laws.hpp:1565`). This edition takes the source definition and keeps the engine's arrangement under its own description.
+**The source definition.** The term is defined in a Helix-side header (`hsml_cpp/core/dodecardinal_frame.hpp`): "the 1+12 cuboctahedral geometry: 12 cardinal direction points equidistant around 1 center point", the Vector Equilibrium. That frame is listed as superseded architecture in the Helix repository. The engine uses the word for a different arrangement, the seat geometry of the multi-electron closure (APS14, `laws.hpp:1612`). This edition takes the source definition and keeps the engine's arrangement under its own description.
 
 **Definition.** The *dodecardinal set* is the set of twelve directions $(\pm1,\pm1,0)/\sqrt2$ and their permutations: the vertices of a cuboctahedron, which are also the nearest-neighbour directions of a face-centred cubic arrangement.
 
@@ -94,7 +94,7 @@ of the sphere of directions. The remaining $0.196152$ ($2.465$ sr) lies in fourt
 
 Both sets cover the same fraction of directions, because both are non-overlapping arrangements of the same twelve caps. They differ in contact and in symmetry. The cuboctahedral set touches and is the direction set of the face-centred cubic arrangement, whose relay front is anisotropic by $\sqrt2$ (Chapter 1, Table 1.2). The icosahedral set leaves the gap (1.5) of Chapter 1 and is the direction set from which an isotropic, space-occupying network is built (CONDENSA). The project's lattice fork between the two is recorded in Chapter 1; this chapter fixes only the geometry of each.
 
-**The engine's seat arrangement.** For ten electrons `atomic::dodecardinal::make_seats` returns ten seats on eight distinct directions: the two poles, each used by two shells, and a ring of six at $60^\circ$ spacing offset by $\pi/6$. The pairwise angles among the eight distinct directions are $60^\circ$ (6 pairs), $90^\circ$ (12), $120^\circ$ (6) and $180^\circ$ (4: the pole pair and three ring antipodes), and none other (test T7). These are the separations that the resistance table of that header prices (`laws.hpp:1565–1575`); Chapter 29 takes up what they do.
+**The engine's seat arrangement.** For ten electrons `atomic::dodecardinal::make_seats` returns ten seats on eight distinct directions: the two poles, each used by two shells, and a ring of six at $60^\circ$ spacing offset by $\pi/6$. The pairwise angles among the eight distinct directions are $60^\circ$ (6 pairs), $90^\circ$ (12), $120^\circ$ (6) and $180^\circ$ (4: the pole pair and three ring antipodes), and none other (test T7). These are the separations that the resistance table of that header prices (`laws.hpp:1612–1622`); Chapter 29 takes up what they do.
 
 ## 2.6 The axis, physical azimuthal motion and the circular branch
 

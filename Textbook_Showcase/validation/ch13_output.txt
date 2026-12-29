@@ -59,13 +59,13 @@
 
 == T6 depth budget compatibility (engine depth relations; the depth is the engine's) ==
        z = 0.00: clock 1.0000, far-speed factor 1.0000, required squared loading 0.0000; linear branch needs H_h = 1.000000
-       z = 0.01: clock 0.9900, far-speed factor 0.9801, required squared loading 0.0199; linear branch needs H_h = 1.000102
-       z = 0.10: clock 0.9000, far-speed factor 0.8100, required squared loading 0.1900; linear branch needs H_h = 1.012500
-       z = 0.25: clock 0.7500, far-speed factor 0.5625, required squared loading 0.4375; linear branch needs H_h = 1.125000
-       z = 0.50: clock 0.5000, far-speed factor 0.2500, required squared loading 0.7500
-       z = 0.90: clock 0.1000, far-speed factor 0.0100, required squared loading 0.9900
-[PASS] T6    (1-z)^2 + (2z - z^2) = 1, worst over 6 depths                                  value 0.000000000000e+00 expected 0.000000000000e+00 err 0.000e+00 (tol 1e-12)
-[PASS] T6    engine clock_rate and c_far match 1 - z and (1 - z)^2                          value 1.110223024625e-16 expected 0.000000000000e+00 err 1.110e-16 (tol 1e-15)
+       z = 0.01: clock 0.9900, far-speed factor 0.9802, required squared loading 0.0198; linear branch needs H_h = 1.000203
+       z = 0.10: clock 0.9048, far-speed factor 0.8187, required squared loading 0.1813; linear branch needs H_h = 1.023413
+       z = 0.25: clock 0.7788, far-speed factor 0.6065, required squared loading 0.3935; linear branch needs H_h = 1.213061
+       z = 0.50: clock 0.6065, far-speed factor 0.3679, required squared loading 0.6321
+       z = 0.90: clock 0.4066, far-speed factor 0.1653, required squared loading 0.8347
+[PASS] T6    e^(-2z) + (1 - e^(-2z)) = 1, worst over 6 depths                               value 0.000000000000e+00 expected 0.000000000000e+00 err 0.000e+00 (tol 1e-12)
+[PASS] T6    engine clock_rate and c_far match e^(-z) and e^(-2z)                           value 1.110223024625e-16 expected 0.000000000000e+00 err 1.110e-16 (tol 1e-15)
 
 == T7 variable c at fixed velocity ==
 [PASS] T7    d gamma/dt = -gamma^3 beta^2 (dc/dt)/c at fixed v, worst relative              value 5.495648380816e-10 expected 0.000000000000e+00 err 5.496e-10 (tol 1e-06)
@@ -75,7 +75,7 @@
 [PASS] T8    p c / E_* = beta at beta = 1 - 1e-8                                            value 9.999999900000e-01 expected 9.999999900000e-01 err 0.000e+00 (tol 1e-12)
 
 == T9 worked headings ==
-[PASS] T9    beta = 0.8: a_perp/a_par = gamma^2 = 25/9 at psi = 45 deg                      value 2.777777777778e+00 expected 2.777777777778e+00 err 1.599e-16 (tol 1e-14)
+[PASS] T9    beta = 0.8: a_perp/a_par = gamma^2 = 25/9 at psi = 45 deg                      value 2.777777777778e+00 expected 2.777777777778e+00 err 0.000e+00 (tol 1e-14)
 [PASS] T9    response heading (degrees) = 70.2 to the printed digit                         value 7.020000000000e+01 expected 7.020000000000e+01 err 0.000e+00 (tol 1e-12)
 [PASS] T9    beta = 0.6, equal components: tan(psi_a) = 0.8/0.512 = 1.5625                  value 1.562500000000e+00 expected 1.562500000000e+00 err 0.000e+00 (tol 1e-14)
        beta = 0.8: gamma = 1.6666666667 ; response heading 70.2011 deg

@@ -40,17 +40,17 @@ A header function can evaluate outside the physical domain unless the caller che
 
 | call | value | observation |
 |---|---|---|
-| `depth_closure::clock_rate(1.5)` | $-0.5$ | $z>1$ not rejected (domain $0\le z\le1$) |
-| `depth_closure::clock_rate(-0.1)` | $1.1$ | $z<0$ not rejected |
+| `depth_closure::clock_rate(1.5)` | $0.223130$ | inside the domain $z\ge0$; no upper limit on depth |
+| `depth_closure::clock_rate(-0.1)` | NaN | $z<0$ rejected |
 | `law_V::gamma(1.1c)` | NaN | $v>c$ |
 | `law_V::v_circ(1.2c)` | NaN | $v_{\rm trans}>c$ |
-| `depth_closure::depth_from_c_far(1.5c,c)` | $-0.224745$ | finite, negative; no rejection |
+| `depth_closure::depth_from_c_far(1.5c,c)` | NaN | a far speed above $c_\infty$ rejected |
 | `depth_closure::depth_from_c_far(-0.1c,c)` | NaN | negative $c_{\rm far}$ |
 | `bridge::circular_speed_from_koppa(1,-1)` | NaN | negative radius |
 
-The registered statement that `depth_from_c_far(1.5c,c)` would be NaN was **rejected** (the square root has a positive argument; recorded in the pre-registration, with the two marked post-run clauses). A caller must check the domain; a c-boundary ratio less than one cannot silently be interpreted as an admissible material translational speed.
+The depth functions guard their domains: an argument outside $z\ge0$ or $0\le c_{\rm far}\le c_\infty$ returns NaN. A c-boundary ratio less than one cannot silently be interpreted as an admissible material translational speed.
 
-`bridge::g_interior` includes a numerical cutoff below a stated radius. With the uniform-density enclosed fraction $(r/R)^3$ for the Earth ($v=7909$ m/s, $R=6.371\times10^6$ m) it returns exactly $0$ at $r=0.5$ m and $3.08218\times10^{-6}$ m s$^{-2}$ at $r=2$ m, while the uniform-density value at $0.5$ m is $7.70545\times10^{-7}$ m s$^{-2}$. The cutoff is an implementation choice and not an analytic central limit; the manuscript uses the finite-density limit explicitly when discussing centre regularity.
+`bridge::g_interior` follows the uniform-density expression down to the centre. With the enclosed fraction $(r/R)^3$ for the Earth ($v=7909$ m/s, $R=6.371\times10^6$ m) it returns $7.70545\times10^{-7}$ m s$^{-2}$ at $r=0.5$ m, equal to the expression, and $3.08218\times10^{-6}$ m s$^{-2}$ at $r=2$ m; it returns zero at the centre and NaN for a negative radius.
 
 ## 57.3 Reference ledger
 
@@ -63,14 +63,14 @@ Every displayed expression should carry a source symbol, premise, speed and tick
 | digests, line counts, revision | Section 57.1 | COMPUTED (source files) |
 | citation resolution | Section 57.1 | COMPUTED (66 citations) |
 | function-domain observations | Section 57.2 | COMPUTED (engine calls) |
-| $v_{\rm Earth}$, $R_{\rm Earth}$ in the cutoff example | `bridge` | stored values |
+| $v_{\rm Earth}$, $R_{\rm Earth}$ in the interior example | `bridge` | stored values |
 
 **Residuals.**
 
 * **R57.1 — untracked headers.** Two consumed headers are untracked; the revision does not identify them. A commit or a snapshot archive of the 14 files is for the author to decide (nothing was committed). Note of 17 November 2026: on the author's decision the two headers were committed unchanged (revision `aa776d9`; working-copy digests as listed in Section 57.1), so later revisions identify all 14; the statements above describe the tree at runs 1 to 3.
 * **R57.2 — symbol inventory.** No full symbol-and-domain inventory was generated; counts were text counts.
 * **R57.3 — citation meaning.** Resolution shows existence and non-blankness; agreement of each cited line with the statement citing it was not checked line by line.
-* **R57.4 — unguarded domains.** `clock_rate`, `depth_from_c_far` and the others in Section 57.2 do not check their domains (proposal to the author, canon untouched).
+* **R57.4 — domains outside the sample.** The functions sampled in Section 57.2 check their domains; the rest of the header has not been probed.
 * **R57.5 — manifests.** `Textbook/sources/SOURCE_MANIFEST.md` and `Textbook/equations/EQUATION_REGISTER.md` cover Chapter 9 only; the backfill for the other chapters is outstanding.
 
 ## 57.5 Implementation and verification
@@ -79,7 +79,7 @@ Every displayed expression should carry a source symbol, premise, speed and tick
 powershell -File Textbook\tools\tb_run.ps1 -Stem ch57_engine_law_reference
 ```
 
-Criteria were registered in `Textbook/validation/ch57_PRE_REGISTRATION.md` before the instrument existed. Run 1 (`ch57_run1_output.txt`) met every criterion except one registered statement (a registration error: the argument of the square root is positive), which is kept as a rejection. Run 2 (`ch57_run2_output.txt`) met every criterion, with the two post-run clauses marked. Run 3 (`ch57_run3_output.txt`, 16 November 2026) repeats it unchanged after the review of the finished manuscript and is the run of record: the header digests are identical to run 2, and the citation count is 66 with eight on the `l_P` line (run 2: 65 and seven; the difference is this chapter's own two citations, added after run 2, less one citation removed from the Chapter 45 ledger, where the stored $\ell_P$ had been named as an input of `koppa_Sun` although it does not enter it).
+Criteria were registered in `Textbook/validation/ch57_PRE_REGISTRATION.md` before the instrument existed. Run 1 (`ch57_run1_output.txt`) met every criterion except one registered statement (a registration error: the argument of the square root is positive), which is kept as a rejection. Run 2 (`ch57_run2_output.txt`) met every criterion, with the two post-run clauses marked. Run 3 (`ch57_run3_output.txt`, 16 November 2026) repeats it unchanged after the review of the finished manuscript and is the run of record: the header digests are identical to run 2, and the citation count is 66 with eight on the `l_P` line (run 2: 65 and seven; the difference is this chapter's own two citations, added after run 2, less one citation removed from the Chapter 45 ledger, where the stored $\ell_P$ had been named as an input of `koppa_Sun` although it does not enter it). The criteria that depend on the closure were amended for $e^{-z}$; run 4 (`ch57_run4_output.txt`) met every criterion and is the run of record.
 
 ## 57.6 Exercises and answers
 
@@ -87,17 +87,17 @@ Criteria were registered in `Textbook/validation/ch57_PRE_REGISTRATION.md` befor
 
 *Answer.* Uncommitted or untracked headers belong to no revision; here `occlusion_sphere.hpp` and `sphere_frame.hpp` are untracked.
 
-**Exercise 2.** What does `clock_rate(1.5)` return and why is it a problem?
+**Exercise 2.** What does `clock_rate(1.5)` return, and is it admissible?
 
-*Answer.* $-0.5$: a negative tick-rate ratio outside the domain $0\le z\le1$ that is not rejected.
+*Answer.* $e^{-1.5}=0.2231$: a positive tick-rate ratio. The domain is $z\ge0$, so it is admissible; a negative depth returns NaN.
 
 **Exercise 3.** What does a resolving citation establish?
 
 *Answer.* That the cited line exists and is not blank in the snapshot; it does not establish that the line says what the text states.
 
-**Exercise 4.** Why is the `g_interior` cutoff not a theorem?
+**Exercise 4.** What does `g_interior` return at 0.5 m for a uniform Earth?
 
-*Answer.* It returns $0$ below 1 m where the uniform-density value is $7.7\times10^{-7}$ m s$^{-2}$ at 0.5 m; the value is a cutoff, not a limit of the finite-density expression.
+*Answer.* $7.7\times10^{-7}$ m s$^{-2}$, the uniform-density value; the expression is linear in $r$ and tends to zero at the centre.
 
 **Exercise 5.** Compute SHA-256 of the empty string.
 
@@ -105,12 +105,12 @@ Criteria were registered in `Textbook/validation/ch57_PRE_REGISTRATION.md` befor
 
 **Exercise 6.** Which domain check would catch `depth_from_c_far(1.5c,c)`?
 
-*Answer.* A check that $0\le c_{\rm far}\le c_\infty$, matching the domain of the inverse relation $c_{\rm far}=c_\infty(1-z)^2$ with $0\le z\le1$.
+*Answer.* A check that $0\le c_{\rm far}\le c_\infty$, matching the domain of the inverse relation $c_{\rm far}=c_\infty e^{-2z}$ with $z\ge0$; the engine applies it and returns NaN.
 
 ## 57.7 Scope
 
-Established: the digests of the 14 headers, the revision and the untracked headers; that all 66 citations resolve and the eight `laws.hpp:99` citations are on the `l_P` line; the observed domain behaviour of the sampled functions and the `g_interior` cutoff.
+Established: the digests of the 14 headers, the revision and the untracked headers; that all 66 citations resolve and the eight `laws.hpp:99` citations are on the `l_P` line; the observed domain behaviour of the sampled functions and of `g_interior` at the centre.
 
-Not established: a full symbol inventory (R57.2), the agreement of each citation with its statement (R57.3), the unguarded domains' repair (R57.4) and the manifests of other chapters (R57.5).
+Not established: a full symbol inventory (R57.2), the agreement of each citation with its statement (R57.3), the domains outside the sample (R57.4) and the manifests of other chapters (R57.5).
 
 *Where it leads.* Chapter 58 treats the numerical mechanics of the spherical frame: stable differences and the resolution that a double-precision locus can carry.

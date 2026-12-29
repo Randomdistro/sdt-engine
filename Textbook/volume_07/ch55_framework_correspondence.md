@@ -24,13 +24,13 @@ Candidate distinctions include material-dependent transfer, nonlinear shielding,
 | circular period | $T=2\pi\sqrt{r^3/(c^2\mathrm{Om})}$, $\mathrm{Om}=R/k^2$ | $2\pi\sqrt{r^3/GM}$ | $\mathrm{Om}$ from the stored surface speed ratio, scaled from planetary orbital speeds (shared input) | point source, stationary central response | B | none known |
 | circular speed | $v=c\sqrt{\mathrm{Om}/r}=c\sqrt z$ | $\sqrt{GM/r}$ | same $\mathrm{Om}$ (shared input) | circular state | B | none known |
 | energy–momentum | movement budget; $\gamma$, $E=\gamma mc^2$ | special-relativistic kinematics | $c$ only (posited budget) | adopted response premises | A | none known |
-| shift between depths | $z_e-z_o$ (A) or $(z_e-z_o)/(1-z_e)$ (B) | weak-field shift to first order | depths $\mathrm{Om}/r$ (defined ratio) | transport convention not derived | A | candidate: $0.4286$ at $z_e=0.3$; $2.1231\times10^{-6}$ at the solar surface |
-| signal delay, second order | $c_{\rm far}=c(1-z)^2$ profile (Chapter 39) | first-order weak-field delay | $\mathrm{Om}_\odot$ (shared input) | second-order coefficient from the repaired profile | B | candidate (strong depth) |
+| shift between depths | $z_e-z_o$ (A) or $e^{z_e-z_o}-1$ (B) | weak-field shift to first order | depths $\mathrm{Om}/r$ (defined ratio) | transport convention not derived | A | candidate: $0.1662$ at $z_e=0.3$; $1.0616\times10^{-6}$ at the solar surface |
+| signal delay, second order | $c_{\rm far}=c\,e^{-2z}$ profile (Chapter 39) | first-order weak-field delay | $\mathrm{Om}_\odot$ (shared input) | second-order coefficient from the repaired profile | B | candidate (strong depth) |
 | composite source strength | additive in baryon count | mass-proportional source | baryon count; $B_\alpha$ stored (rounded) | binding not entering the source | A | candidate: $6.897\times10^{-3}$ (alpha vs four protons) |
 | plate-energy amplitude | mode price $a$ (Chapter 52) | ideal-plate value for $a=\tfrac12$ | $a$ calibrated | ideal plates, smooth cutoff | C | candidate (second observable with $a$ fixed) |
 | registration statistics | threshold detector, Fano $\le1/(4\mu)$ (Chapter 50) | Poisson counting, ideal steady source | none (stand-in rule) | deterministic accumulation | A | candidate (a factor $\sim87$ in Fano factor) |
 
-**Executed (T3).** The numbers in the candidate rows were computed here: the two redshift conventions differ by $0.428571$ at $z_e=0.3$ and by $2.12311\times10^{-6}$ at the solar surface (to $10^{-4}$ of the registered values); an alpha and four free protons differ in source strength by $6.8974\times10^{-3}$ between the baryon-count convention and a mass-proportional one. The eight rows populate all four combinations of provenance and discrimination: (A, none known) 1, (B, none known) 2, (A, candidate) 3, (B, candidate) 1 (the plate-energy row is class C). The first three rows are correspondences: same observable function, no discrimination. The candidate rows are where a measurement at the stated scale would separate the framework from its comparison expression; none was loaded here.
+**Executed (T3).** The numbers in the candidate rows were computed here: the two redshift conventions differ by $0.166196$ at $z_e=0.3$ and by $1.06155\times10^{-6}$ at the solar surface (to $10^{-4}$ of the registered values); an alpha and four free protons differ in source strength by $6.8974\times10^{-3}$ between the baryon-count convention and a mass-proportional one. The eight rows populate all four combinations of provenance and discrimination: (A, none known) 1, (B, none known) 2, (A, candidate) 3, (B, candidate) 1 (the plate-energy row is class C). The first three rows are correspondences: same observable function, no discrimination. The candidate rows are where a measurement at the stated scale would separate the framework from its comparison expression; none was loaded here.
 
 ## 55.4 Input ledger and residuals
 
@@ -56,7 +56,7 @@ Candidate distinctions include material-dependent transfer, nonlinear shielding,
 powershell -File Textbook\tools\tb_run.ps1 -Stem ch55_framework_correspondence
 ```
 
-Criteria were registered in `Textbook/validation/ch55_PRE_REGISTRATION.md` before the instrument existed. Run 1 (`ch55_run1_output.txt`) failed one criterion through a registration error (the energy–momentum tolerance ignored cancellation at high speed), recorded. Run 2 (`ch55_run2_output.txt`) is the run of record and met every criterion; the full table is in its output.
+Criteria were registered in `Textbook/validation/ch55_PRE_REGISTRATION.md` before the instrument existed. Run 1 (`ch55_run1_output.txt`) failed one criterion through a registration error (the energy–momentum tolerance ignored cancellation at high speed), recorded. Run 2 (`ch55_run2_output.txt`) met every criterion; the full table is in its output. The criteria that depend on the closure were amended for $e^{-z}$; run 3 (`ch55_run3_output.txt`) met every criterion and is the run of record.
 
 ## 55.6 Exercises and answers
 

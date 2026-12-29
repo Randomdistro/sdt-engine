@@ -25,3 +25,7 @@ ratio D2/D1 is an identity of the definitions. D2/D1 is reported as a value.
 Instrument validation: I_2 and I_3 are validated on known integrals before use. For b = 1 and l1 = l2 = 1:
 I_2 = pi/2 exactly (atan 1 + atan 1) and I_3 = sqrt2 (each l/r = 1/sqrt2), checked against the Gauss-Legendre quadrature of
 the integrands 1/(l^2+1) and 1/(l^2+1)^(3/2) over [-1, 1] to 1e-12.
+
+## Amendment, 2026-12-29: the closure $e^{-z}$
+
+The author replaced the closure $1-z$ by $e^{-z}$ on 2026-12-28 (`laws.hpp:2866–2871`), so the criteria that tested $1-z$ no longer describe the engine. V2, T2, T3 and the inverse use $e^{-z}$: series of $e^{2z}$; T2 becomes $\ln(1+z_{\rm spec})=z_e-z_o$ and $1+z_{\rm spec}=C_o/C_e$ at the same five depths, to $10^{-14}$. Every other criterion is unchanged. The expected values are algebra of the new closure, fixed before the run was read as a result. Run 7 (`ch03_run7_output.txt`), compiled with GCC, met every criterion and is the run of record; the earlier runs are kept.

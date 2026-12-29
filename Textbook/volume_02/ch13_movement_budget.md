@@ -336,22 +336,22 @@ Table 13.1. The saturated budget, executed (T1, T4). The last column is the ener
 The current depth implementation uses
 
 $$
-C_{\mathrm{depth}}(z)=1-z,\qquad
+C_{\mathrm{depth}}(z)=e^{-z},\qquad
 z=\mathrm{Om}/r. \tag{13.37}
 $$
-**Status of the depth.** Equation (13.37) takes the depth to be $z=\mathrm{Om}/r$, as the engine's depth-closure block does. The author's ruling of 2026-11-03 is that the relay slowing is not koppa over radius and must come out of the model (Chapter 3, R3.6). The relations of this section are therefore reported as relations among the engine's clock factor, its far-frame speed and the squared loading they require, with the engine's values of $z$ taken as the engine's. Whether $\Lambda_{\rm depth}$ names a physical loading is not claimed. Executed (T6): $(1-z)^2+(2z-z^2)=1$ exactly at $z=0,0.01,0.1,0.25,0.5,0.9$, and the engine's `clock_rate` and `c_far` equal $1-z$ and $c(1-z)^2$ to $1.1\times10^{-16}$. The linear branch $c(1-2z)$ would need the local duration factor $H_h=(1-z)^2/(1-2z)$ of (13.44): $1.000102$ at $z=0.01$, $1.0125$ at $0.1$ and $1.125$ at $0.25$.
+**Status of the depth.** Equation (13.37) takes the depth to be $z=\mathrm{Om}/r$, as the engine's depth-closure block does. The author's ruling of 2026-11-03 is that the relay slowing is not koppa over radius and must come out of the model (Chapter 3, R3.6). The relations of this section are therefore reported as relations among the engine's clock factor, its far-frame speed and the squared loading they require, with the engine's values of $z$ taken as the engine's. Whether $\Lambda_{\rm depth}$ names a physical loading is not claimed. Executed (T6): the persistence share $e^{-2z}$ and the loading $1-e^{-2z}$ sum to 1 at $z=0,0.01,0.1,0.25,0.5,0.9$, and the engine's `clock_rate` and `c_far` equal $e^{-z}$ and $c\,e^{-2z}$ to $1.1\times10^{-16}$. The linear branch $c(1-2z)$ would need the local duration factor $H_h=e^{-2z}/(1-2z)$ of (13.44): $1.000203$ at $z=0.01$, $1.023413$ at $0.1$ and $1.213061$ at $0.25$.
 
 An earlier movement-budget text assigns a single depth-cost fraction z directly to a squared-speed budget, producing sqrt(1−z). The two expressions represent different allocations. The earlier expression and current implementation must not be interchanged within a calculation.
 
 If a normalised squared persistence budget is required to reproduce the current clock factor under unchanged recurrence path length, the remaining squared circulation is
 
 $$
-\chi_{\mathrm{depth}}^2=(1-z)^2. \tag{13.38}
+\chi_{\mathrm{depth}}^2=e^{-2z}. \tag{13.38}
 $$
 The complementary squared loading must consequently be
 
 $$
-\boxed{\Lambda_{\mathrm{depth}}=1-(1-z)^2=2z-z^2.} \tag{13.39}
+\boxed{\Lambda_{\mathrm{depth}}=1-e^{-2z}=2z-2z^2+\tfrac43z^3-\cdots.} \tag{13.39}
 $$
 Equation (13.39) is an algebraic compatibility requirement, not an independently derived physical flow speed. A material transport velocity must not be manufactured by relabelling sqrt(Lambda_depth)c. The contact mechanism must explain how pressure-depth loading creates the required persistence cost.
 
@@ -359,7 +359,7 @@ The first-order distinction is explicit:
 
 $$
 \sqrt{1-z}=1-\frac z2-\frac{z^2}{8}+O(z^3),
-\qquad C_{\mathrm{depth}}=1-z. \tag{13.40}
+\qquad C_{\mathrm{depth}}=e^{-z}=1-z+\frac{z^2}{2}+O(z^3). \tag{13.40}
 $$
 The source header records a solar-redshift motivation for the change. Independent measurement comparison belongs to the dedicated spectral chapter; the present chapter establishes the required budget distinction.
 
@@ -383,12 +383,12 @@ $$
 \frac{c_{\mathrm{far}}}{c_\infty}
 =\frac{L_h C_{\mathrm{depth}}}{H_h}. \tag{13.43}
 $$
-The active square branch follows from L_h=C_depth=1−z and H_h=1. Applying another clock-slowing factor afterwards would count the same transformation twice.
+The active branch, c_far/c_infty=e^(−2z), follows from L_h=C_depth=e^(−z) and H_h=1. Applying another clock-slowing factor afterwards would count the same transformation twice.
 
 For the same L_h and C_depth, an exact linear branch c_far/c_infty=1−2z would require
 
 $$
-H_h=\frac{(1-z)^2}{1-2z},\qquad z<\frac12. \tag{13.44}
+H_h=\frac{e^{-2z}}{1-2z},\qquad z<\frac12. \tag{13.44}
 $$
 Thus the branch distinction can be expressed as a local-duration response question. Equation (13.44) is the duration required by the candidate branch, not evidence for the candidate. The clock transformation determines bookkeeping; contact mechanics determines the constitutive functions.
 
@@ -522,7 +522,7 @@ All executed values are COMPUTED from the engine's relations or DERIVED (exact a
 powershell -File Textbook\tools\tb_run.ps1 -Stem ch13_movement_budget
 ```
 
-Criteria were registered in `Textbook/validation/ch13_PRE_REGISTRATION.md` before the instrument existed. Run 1 met every criterion except the series clause of T3, whose registered tolerance ($10^{-14}$) was below the truncation error of a three-term series; the clause was replaced by one that compares the difference with the next term and tests the four-term series, and the record is in the pre-registration. Run 2 (`ch13_run2_output.txt`) is the run of record and met every criterion.
+Criteria were registered in `Textbook/validation/ch13_PRE_REGISTRATION.md` before the instrument existed. Run 1 met every criterion except the series clause of T3, whose registered tolerance ($10^{-14}$) was below the truncation error of a three-term series; the clause was replaced by one that compares the difference with the next term and tests the four-term series, and the record is in the pre-registration. Run 2 (`ch13_run2_output.txt`) met every criterion. The criteria that depend on the closure were amended for $e^{-z}$; run 3 (`ch13_run3_output.txt`) met every criterion and is the run of record.
 
 ### 13.22 Scope
 

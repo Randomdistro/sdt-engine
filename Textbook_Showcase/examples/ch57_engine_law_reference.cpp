@@ -176,15 +176,15 @@ int main() {
         namespace B = sdt::laws::bridge;
         const double c = M::c;
         tb::note("clock_rate(1.5) = %g ; clock_rate(-0.1) = %g ; gamma(1.1c) = %g ; v_circ(1.2c) = %g", D::clock_rate(1.5), D::clock_rate(-0.1), V::gamma(1.1 * c), V::v_circ(1.2 * c));
-        tb::check_true("T3", "clock_rate(1.5) is NaN (z > 1 is outside the domain)", std::isnan(D::clock_rate(1.5)));
+        tb::check("T3", "clock_rate(1.5) = e^(-3/2) (no upper limit on depth)", D::clock_rate(1.5), std::exp(-1.5), 1e-15);
         tb::check_true("T3", "clock_rate(-0.1) is NaN (z < 0 is outside the domain)", std::isnan(D::clock_rate(-0.1)));
-        tb::check("T3", "clock_rate(0.25) = 0.75 inside the domain", D::clock_rate(0.25), 0.75, 1e-15);
+        tb::check("T3", "clock_rate(0.25) = e^(-1/4)", D::clock_rate(0.25), std::exp(-0.25), 1e-15);
         tb::check_true("T3", "gamma(1.1 c) is NaN", std::isnan(V::gamma(1.1 * c)));
         tb::check_true("T3", "v_circ(1.2 c) is NaN", std::isnan(V::v_circ(1.2 * c)));
         tb::note("depth_from_c_far(1.5 c, c) = %g ; depth_from_c_far(-0.1 c, c) = %g", D::depth_from_c_far(1.5 * c, c), D::depth_from_c_far(-0.1 * c, c));
         tb::check_true("T3", "depth_from_c_far(1.5 c, c) is NaN (a far speed above c_inf is outside the domain)", std::isnan(D::depth_from_c_far(1.5 * c, c)));
         tb::check_true("T3", "depth_from_c_far(-0.1 c, c) is NaN", std::isnan(D::depth_from_c_far(-0.1 * c, c)));
-        tb::check_true("T3", "z_spectral(1.5, 0) is NaN (a depth above 1 is outside the domain)", std::isnan(D::z_spectral(1.5, 0.0)));
+        tb::check_true("T3", "z_spectral(-0.1, 0) is NaN (a negative depth is outside the domain)", std::isnan(D::z_spectral(-0.1, 0.0)));
         tb::check_true("T3", "circular_speed_from_koppa(1, -1) is NaN", std::isnan(B::circular_speed_from_koppa(1.0, -1.0)));
         const double vE = B::v_Earth, RE = B::R_Earth;
         const double rin = 0.5, rout = 2.0;

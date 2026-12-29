@@ -42,3 +42,7 @@ Every case above is computed in one run with the criteria fixed here. A criterio
 ## Record of run 1 and repair of T3 (2026-11-09)
 
 Run 1 (`ch13_run1_output.txt`) met every criterion except the series clause of T3: the three-term series $\beta^2/2+3\beta^4/8+5\beta^6/16$ differs from $K/E_0$ at $\beta=0.01$ by a relative $5.5\times10^{-13}$, against the registered $10^{-14}$. The registered tolerance was below the truncation error of a three-term series: the next term, $35\beta^8/128$, is a relative $\tfrac{35}{64}\beta^6=5.5\times10^{-13}$ of the leading term, which is the observed difference. This is a flaw of the registration, not of the engine. The clause is replaced by two that cannot be met by an error: (a) the difference between the three-term series and $K/E_0$ equals the next term $35\beta^8/128$ to 1% of itself; (b) the four-term series equals $K/E_0$ to $10^{-14}$ relative. All other criteria of run 1 were met. Run 2 is the run of record.
+
+## Amendment, 2026-12-29: the closure $e^{-z}$
+
+The author replaced the closure $1-z$ by $e^{-z}$ on 2026-12-28 (`laws.hpp:2866–2871`), so the criteria that tested $1-z$ no longer describe the engine. T6 compares the engine with $e^{-z}$ and $e^{-2z}$, and the loading is $1-e^{-2z}$; tolerances unchanged. Every other criterion is unchanged. The expected values are algebra of the new closure, fixed before the run was read as a result. Run 3 (`ch13_run3_output.txt`), compiled with GCC, met every criterion and is the run of record; the earlier runs are kept.

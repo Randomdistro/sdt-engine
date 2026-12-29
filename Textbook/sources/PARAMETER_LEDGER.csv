@@ -11,7 +11,7 @@ ch03,2,$c$,unit bridge,MEASURED-INPUT (SI exact),MEASURED-INPUT,no
 ch03,3,"$a_0$, $\alpha$, $r_e$",hydrogen scales,MEASURED-INPUT (CODATA),MEASURED-INPUT,no
 ch03,4,"$R_\odot$, 1 AU",lengths,"MEASURED-INPUT (IAU 2015, IAU 2012)",MEASURED-INPUT,no
 ch03,5,$k_\odot=686.404$,speed ratio of the Sun,"CONSTRUCTION with respect to $c$: contaminating input: the anomalous advance $\delta\phi$ of Mercury, a residual of ephemeris fits whose force model uses $c$, entering through `bridge::k_Sun_from_precession`; $\mathrm{Om}_\odot$ in T3 and Table 3.3 uses the engine's `bridge::koppa_Sun` with $k_\odot=686.3$",CONSTRUCTION,no
-ch03,6,closures (1) and (3) of (3.4),posited relations,"the exponent of $1-z$ was set by GOM22 so that the first-order redshift and Shapiro coefficient agree with measured values: contaminating input: measured solar spectral shift and first-order Shapiro coefficient, entering at `laws.hpp:2855–2857`",,no
+ch03,6,closures (1) and (3) of (3.4),posited relations,"the first-order coefficient, 1 in the exponent of $e^{-z}$, was set by GOM22 so that the redshift and Shapiro coefficient agree with measured values; the exponential form follows from the composition rule: contaminating input: measured solar spectral shift and first-order Shapiro coefficient, entering at `laws.hpp:2866–2871`",,no
 ch03,7,"hop counts, recurrence counts",tables,COMPUTED,COMPUTED,no
 ch04,1,$\ell_P$,cell edge,"`measured::l_P`, stored numeric. The exact koppa–wake closure of $\ell_P$ is recorded in FLM06; the stored number is the reference used by the engine.",stored,no
 ch04,2,$T_{\rm CMB}$,sets $u_{\rm CMB}$ and so $\varepsilon$,"measured (FIRAS), 2.7255 K",,no
@@ -183,12 +183,12 @@ ch38,3,$\varpi_{\rm bar}=M_{\rm bar}\varpi_\odot$,$7.636328\times10^{13}$ m,COMP
 ch38,4,"(38.1), Table 38.1, T3 ratios","Sections 38.1, 38.3",DERIVED (exact formula) and COMPUTED,DERIVED,no
 ch38,5,twin-regime exponents and radii,`galactic.hpp`,CALIBRATED (fitted inputs; not used),CALIBRATED,no
 ch39,1,"profile (39.1), alternative profile",engine's,"the engine's profile (repaired, GOM22); the alternative is a branch of the fork",,no
-ch39,2,$\varpi_\odot$,`bridge::koppa_Sun`,"MEASURED-INPUT (derived from the orbits, Chapter 33; no $G$ or mass)",DERIVED,no
+ch39,2,$\varpi_\odot=1477.046$ m,`bridge::koppa_Sun`,"MEASURED-INPUT (stored: $R_\odot/k_\odot^2$ with the four-digit speed ratio $k_\odot=686.3$ of $c$ to the surface circular speed, itself scaled from planetary orbital speeds; no $G$ or mass enters; $2.8\times10^{-4}$ above the six-planet value of Chapter 33)",MEASURED-INPUT,no
 ch39,3,"(39.2), (39.3) and the fitted coefficients",Sections 39.1–39.3,DERIVED (exact) and COMPUTED,DERIVED,no
 ch39,4,"geometry (Earth–Mars grazing), $R_\odot$, AU",as stated,CONSTRUCTION / unit bridge,CONSTRUCTION,no
 ch40,1,"$v=c\sqrt{\mathrm{Om}/r}$, $c_{\rm far}$, $C$",`depth_closure`,"the engine's relations (repaired, GOM22)",,no
 ch40,2,"(40.1), $\tau$, interior oscillation",Sections 40.1–40.2,"DERIVED (exact), checked by integration",DERIVED,no
-ch40,3,"$\mathrm{Om}_\odot$, $\varpi_{\rm bar}$","`bridge::koppa_Sun`, `milky_way::koppa_mw_m`",MEASURED-INPUT (derived from orbits; Chapter 33) / the engine's stored total,DERIVED,no
+ch40,3,"$\mathrm{Om}_\odot$, $\varpi_{\rm bar}$","`bridge::koppa_Sun`, `milky_way::koppa_mw_m`","MEASURED-INPUT (stored $R_\odot/k_\odot^2$, $k_\odot=686.3$; Chapter 39 ledger) / the engine's stored total",MEASURED-INPUT,no
 ch40,4,"$c\,\mathrm{Om}$ values",Section 40.3,COMPUTED,COMPUTED,no
 ch41,1,(41.1) and the companion relations,Section 41.3,"DERIVED (exact), checked on test functions",DERIVED,no
 ch41,2,invariance and spacing statements,Section 41.2,DERIVED (exact),DERIVED,no
@@ -208,9 +208,9 @@ ch44,5,"octave origin $D=760\,\mathrm{nm}\cdot2^{44}$",Section 44.2,CALIBRATED (
 ch44,6,$R_{\rm Earth}$,`bridge`,OBSERVED (stored),OBSERVED,no
 ch44,7,mixture components and weights,Section 44.3,CONSTRUCTION (no measured input),CONSTRUCTION,no
 ch45,1,"depths $z_e$, $z_o$",defined ratios $\mathrm{Om}/r$,CONSTRUCTION (defined geometric ratio),CONSTRUCTION,no
-ch45,2,$\varpi_\odot$ (`koppa_Sun`),`bridge`,stored; the engine's value carries $GM_\odot$ read as a source strength through the ephemeris (named contaminating input; CALIBRATED (1) through the stored $\ell_P$ at `laws.hpp:99`),CALIBRATED,no
+ch45,2,$\varpi_\odot$ (`koppa_Sun`),`bridge`,"MEASURED-INPUT (stored: $R_\odot/k_\odot^2$ with the four-digit speed ratio $k_\odot=686.3$, scaled from planetary orbital speeds; neither $G$, a mass nor the stored $\ell_P$ enters; Chapter 39 ledger)",MEASURED-INPUT,no
 ch45,3,"$R_\odot$, AU",`measured`,IAU values,,no
-ch45,4,$C=1-z$,`clock_rate`,the engine's tick-rate ratio (GOM22),,no
+ch45,4,$C=e^{-z}$,`clock_rate`,"the engine's tick-rate ratio (first-order coefficient GOM22; exponential form from the composition rule, Chapter 3)",,no
 ch45,5,(45.1) and the two shifts,Section 45.2,COMPUTED,COMPUTED,no
 ch46,1,"$\hbar,c,m_e,m_p,a_0$",`measured`,"CODATA 2022; $\{\hbar,m_e,m_p\}$ one mass/action seat",,yes
 ch46,2,$\alpha$,`measured`,hydrogen rung $k_H=1/\alpha$,,yes
@@ -265,7 +265,7 @@ ch54,5,$z_{\rm release}=1089$,`measured`,OBSERVED (FIRAS frame),OBSERVED,no
 ch54,6,`age_SDT_Gyr` $=48$,`cosmology::age`,stored value (provenance: standard comoving distance reinterpreted),stored,no
 ch54,7,"standing scale, durations",Chapter 48,COMPUTED; compatibility values (class X),COMPUTED,no
 ch55,1,"$c$, $R_\odot$, AU",`measured`,exact SI; IAU,,no
-ch55,2,"$k_\odot=686.3$, $\mathrm{Om}_\odot$",`bridge`,"stored, four digits; surface speed from ephemeris-fitted source strength (named shared input); $\mathrm{Om}$ COMPUTED (class B)",COMPUTED,no
+ch55,2,"$k_\odot=686.3$, $\mathrm{Om}_\odot$",`bridge`,"stored, four digits; surface speed scaled from planetary orbital speeds (named shared input); $\mathrm{Om}$ COMPUTED (class B)",COMPUTED,no
 ch55,3,sidereal year 365.256363 d,IAU,"OBSERVED, read after the native period",OBSERVED,no
 ch55,4,"$\gamma$, $E$, $p$ relations",`law_V`,posited movement budget; identities COMPUTED,COMPUTED,no
 ch55,5,candidate-row numbers,Section 55.3,COMPUTED,COMPUTED,no
@@ -275,9 +275,9 @@ ch56,3,"kernel moments $\tfrac38$, $\tfrac5{16}$, $\tfrac{75}{64}$, $\tfrac67$",
 ch56,4,"$\eta,\kappa,D$, $\sigma_{\rm coll}$",Section 56.1,COMPUTED (no measured transport value),COMPUTED,no
 ch56,5,outflow and thermal numbers,Sections 56.2–56.3,CONSTRUCTION (TOY stand-ins),CONSTRUCTION,no
 ch57,1,"digests, line counts, revision",Section 57.1,COMPUTED (source files),COMPUTED,no
-ch57,2,citation resolution,Section 57.1,COMPUTED (65 citations),COMPUTED,no
+ch57,2,citation resolution,Section 57.1,COMPUTED (66 citations),COMPUTED,no
 ch57,3,function-domain observations,Section 57.2,COMPUTED (engine calls),COMPUTED,no
-ch57,4,"$v_{\rm Earth}$, $R_{\rm Earth}$ in the cutoff example",`bridge`,stored values,stored,no
+ch57,4,"$v_{\rm Earth}$, $R_{\rm Earth}$ in the interior example",`bridge`,stored values,stored,no
 ch58,1,"radii, angles, offsets",Sections 58.1–58.3,CONSTRUCTION (constructed geometries; no measured input),CONSTRUCTION,no
 ch58,2,"distances, errors, ranges",Sections 58.1–58.3,COMPUTED,COMPUTED,no
 ch58,3,"$\epsilon$, ulp",double precision,property of the representation,,no
@@ -291,3 +291,15 @@ ch60,3,"estimates, errors, spreads, fractions",Sections 60.1–60.3,COMPUTED,COM
 ch61,1,"$I,\gamma,\kappa$, $Q=50$, noise, rates, turns",Sections 61.1–61.3,CONSTRUCTION (no measured input),CONSTRUCTION,yes
 ch61,2,"amplitudes, lags, projections, covariances, hashes",Sections 61.1–61.3,COMPUTED,COMPUTED,yes
 ch61,3,folder names,repository,read as text (existence),,yes
+ch62,1,ledger statistics,Section 62.1,COMPUTED (text extraction of the manuscript),COMPUTED,yes
+ch62,2,"$C_y$, variances, correlation",Section 62.2,DERIVED (exact) and COMPUTED (Monte Carlo),DERIVED,yes
+ch62,3,"probability masses, truncated mean, standard deviations",Section 62.3,DERIVED (exact) and COMPUTED,DERIVED,yes
+ch62,4,fits and RMSE,Section 62.4,"CONSTRUCTION (synthetic data, fixed seed)",CONSTRUCTION,yes
+ch63,1,"run-output counts, failed-run counts, class counts",Section 63.1,COMPUTED (text extraction of `Textbook/validation/`),COMPUTED,no
+ch63,2,digests,`FAILED_RUN_MANIFEST.csv`,COMPUTED (SHA-256 of the output files),COMPUTED,no
+ch63,3,classification of records,Section 63.1,COMPUTED by keyword; the records' own wording,COMPUTED,no
+ch63,4,spherical-history numbers,"Chapters 58, 59",quoted from those chapters and the registration,,no
+ch64,1,"residual counts, task counts, nature counts",Sections 64.2–64.3,COMPUTED (text extraction of the manuscript; keyword mapping),COMPUTED,yes
+ch64,2,"`RESIDUAL_LEDGER.csv`, `ENGINE_PROPOSALS.csv`",`Textbook/sources/`,COMPUTED (330 and 11 rows),COMPUTED,yes
+ch64,3,dependency order,Section 64.3,COMPUTED (topological sort of the stated graph),COMPUTED,yes
+ch64,4,closure tasks and determining outputs,Section 64.1,stated calculations (no solved theorem is claimed),,yes

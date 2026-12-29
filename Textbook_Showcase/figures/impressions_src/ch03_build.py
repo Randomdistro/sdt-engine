@@ -43,26 +43,26 @@ def save(cv, name):
 rows = []
 for k in range(0, 51):
     z = k / 100.0
-    rows.append((z, (1 - z) ** 2, 1 - 2 * z))
-assert abs(rows[10][1] - 0.81) < 1e-12 and abs(rows[10][2] - 0.8) < 1e-12
-# expansions of 1/c_far - 1/c: (2z + 3z^2 + ...) and (2z + 4z^2 + ...): agree at first order, differ by z/2 at second
+    rows.append((z, math.exp(-2 * z), 1 - 2 * z))
+assert abs(rows[10][1] - 0.818730753) < 1e-9 and abs(rows[10][2] - 0.8) < 1e-12
+# expansions of 1/c_far - 1/c: (2z + 2z^2 + ...) and (2z + 4z^2 + ...): agree at first order, differ by z at second
 z = 1e-3
-d1 = 1 / (1 - z) ** 2 - 1
+d1 = math.expm1(2 * z)
 d2 = 1 / (1 - 2 * z) - 1
-assert abs((d2 - d1) / d1 - z / 2) < 1e-5
-write_csv("ch03_fig2.csv", ["z", "closure_squared", "shared_form"], rows)
+assert abs((d2 - d1) / d1 - z) < 1e-5
+write_csv("ch03_fig2.csv", ["z", "closure_form", "shared_form"], rows)
 write_json("ch03_fig2.json", {
     "csv": "figures/data/ch03_fig2.csv", "out": "figures/ch03_fig2.svg", "kind": "line", "x": "z",
-    "series": [{"y": "closure_squared", "label": "c(1 - z)^2   (3.5)"}, {"y": "shared_form", "label": "c(1 - 2z)   shared form"}],
+    "series": [{"y": "closure_form", "label": "c exp(-2z)   (3.5)"}, {"y": "shared_form", "label": "c(1 - 2z)   shared form"}],
     "xlabel": "depth z = Om / r", "ylabel": "far-frame relay speed / c",
-    "marks": [{"x": 0.1, "y": 0.81, "text": "z = 0.1: 0.81 and 0.80", "offset": [14, 12]}],
+    "marks": [{"x": 0.1, "y": 0.8187, "text": "z = 0.1: 0.819 and 0.800", "offset": [14, 12]}],
     "legend": "upper right"})
 
 # ---------------------------------------------------------------- Figure 3.4: orders of the grazing delay (output of record)
 out = open(os.path.join(ROOT, "validation", "ch03_output.txt"), encoding="utf-8-sig").read()
 m = re.search(r"D1 = (\S+) s .*?D2 = (\S+) s .*?D3 = (\S+) s", out)
 D1, D2, D3 = (float(x) for x in m.groups())
-assert abs(D2 / D1 - 7.9531e-7) < 1e-10 and abs(D3 / D1 - 1.4368e-12) < 1e-15
+assert abs(D2 / D1 - 5.3021e-7) < 1e-10 and abs(D3 / D1 - 4.789e-13) < 1e-15
 write_csv("ch03_fig4.csv", ["order", "relative_to_first"], [(1, 1.0), (2, D2 / D1), (3, D3 / D1)])
 write_json("ch03_fig4.json", {
     "csv": "figures/data/ch03_fig4.csv", "out": "figures/ch03_fig4.svg", "kind": "bar", "x": "order", "logy": True,
@@ -78,12 +78,12 @@ write_json("ch03_fig1.json", {
         {"id": "six", "text": "Table 3.0 six speed roles\nTable 3.1 hop counts Λ/ℓ_P", "rank": 1, "col": 0, "kind": "equation"},
         {"id": "rec", "text": "(3.2) recurrence counts\nn_orb = 2πk r/ℓ_P  (T4)", "rank": 1, "col": 1.4, "kind": "equation"},
         {"id": "gam", "text": "(3.3) boundary circulation\nΓ = 2π c_b Om", "rank": 1, "col": 2.6, "kind": "equation"},
-        {"id": "set", "text": "(3.4)–(3.5) depth set\nc_far = c (1 − z)²  (T1, E4)", "rank": 2, "col": 1, "kind": "equation"},
-        {"id": "spec", "text": "(3.6) two spectral forms\nT2: exact rational identity", "rank": 3, "col": 0, "kind": "check"},
+        {"id": "set", "text": "(3.4)–(3.5) depth set\nc_far = c e^(−2z)  (T1, E4)", "rank": 2, "col": 1, "kind": "equation"},
+        {"id": "spec", "text": "(3.6) two spectral forms\nT2: exact logarithm", "rank": 3, "col": 0, "kind": "check"},
         {"id": "sun", "text": "Table 3.3 depths\nSun 2.123108e−6, H at a₀ α²", "rank": 3, "col": 2, "kind": "result"},
         {"id": "def", "text": "(3.7)–(3.9) integrated deficit\norders Δ₁, Δ₂, Δ₃  (V2, V3)", "rank": 4, "col": 1, "kind": "equation"},
         {"id": "tab", "text": "Table 3.4 grazing delay 123.655 μs\nT3, E1, E2: orders sum to exact", "rank": 5, "col": 1, "kind": "result"},
-        {"id": "chk", "text": "35 checks, all met", "rank": 6, "col": 1, "kind": "check"}],
+        {"id": "chk", "text": "40 checks, all met", "rank": 6, "col": 1, "kind": "check"}],
     "edges": [{"from": "osc", "to": "six"}, {"from": "osc", "to": "rec"}, {"from": "osc", "to": "gam"}, {"from": "six", "to": "set"},
               {"from": "rec", "to": "set"}, {"from": "gam", "to": "set"}, {"from": "set", "to": "spec"}, {"from": "set", "to": "sun"},
               {"from": "spec", "to": "def"}, {"from": "sun", "to": "def"}, {"from": "def", "to": "tab"}, {"from": "tab", "to": "chk"}]})
@@ -122,7 +122,7 @@ def impression_3_1():
     W, H = 800, 480
     cv = M.Canvas(W, H, bg="#101c2c", title="A row of contacts whose hop length shrinks toward a solid body")
     cv.text(24, 34, "Near a solid body the hops are shorter and the local count runs slower", size=14, color="#ffffff", weight="bold")
-    cv.text(24, 54, "Hop length l(1 − z): the row of spations narrows toward the body, where the depth z is largest.", size=11, color="#c9d3dd")
+    cv.text(24, 54, "Hop length l·e^(−z): the row of spations narrows toward the body, where the depth z is largest.", size=11, color="#c9d3dd")
     cy = 250
     cv.glow(110, cy, 180, "#E69F00", 0.30)
     cv.sphere(110, cy, 82, light="#fff3cc", dark="#e0a030", rim="#f0c060")

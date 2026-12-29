@@ -38,3 +38,7 @@ Run 1 (`ch39_run1_output.txt`) met every criterion of T2 and T3, the delay claus
 2. **T1, series.** The registered bound $\lvert(1-z)^{-2}-(1+2z+3z^2+4z^3)\rvert\le5z^4$ at $z=10^{-2}$ is violated by the next terms, since the remainder is $5z^4+6z^5+\ldots=5z^4(1+1.2z+\ldots)$; the bound should have been $5z^4(1+2z)$. Corrected to $5.1z^4$.
 
 The rest of run 1 is recorded as results: the round-trip first-order delay for $r_1=1$ AU, $r_2=1.524$ AU, $b=R_\odot$ is $247.314\ \mu$s (the engine's header comment states $247.24\ \mu$s, a difference of $0.03\%$, not examined); the exact integrand minus the first-order term equals the second-order term to $6\times10^{-5}$ relative; the fitted deflection coefficients are $c_1=4.0000038$ and $c_2=15.7019$ (active profile) and, for $n=1+2z+az^2$, $c_2=12.5642,\ 15.7042,\ 18.8398$ for $a=2,3,4$ (equal to $\pi(a+2)$ within $10^{-3}$ relative). Run 2 is the run of record.
+
+## Amendment, 2026-12-29: the closure $e^{-z}$
+
+The author replaced the closure $1-z$ by $e^{-z}$ on 2026-12-28 (`laws.hpp:2866–2871`), so the criteria that tested $1-z$ no longer describe the engine. T1 uses the series of $e^{2z}$ (limit $0.7z^4$) and the second-order term $2\varpi^2/c$; T2 and T3 use the index $e^{2\varpi/r}$; tolerances unchanged. Every other criterion is unchanged. The expected values are algebra of the new closure, fixed before the run was read as a result. Run 3 (`ch39_run3_output.txt`), compiled with GCC, met every criterion and is the run of record; the earlier runs are kept.

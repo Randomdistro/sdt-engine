@@ -11,3 +11,7 @@ Registered 18 November 2026 before the Showcase run. Object: inverse-speed serie
 | T3 | Quadratic profile coefficient dependence | Linear increments within 1%; active and alternate branches differ |
 
 Build line: `powershell -File Textbook_Showcase\tools\sb_run.ps1 -Stem ch39_lensing_and_propagation_delay -Promote`
+
+## Amendment, 2026-12-29: the closure $e^{-z}$
+
+The author replaced the closure $1-z$ by $e^{-z}$ on 2026-12-28 (`laws.hpp:2866–2871`), so the criteria that tested $1-z$ no longer describe the engine. T1 uses the series of $e^{2z}$ (limit $0.7z^4$) and the second-order term $2\varpi^2/c$; T2 and T3 use the index $e^{2\varpi/r}$; tolerances unchanged. Every other criterion is unchanged. The expected values are algebra of the new closure, fixed before the run was read as a result. Run 6 (`ch39_run6_output.txt`), compiled with GCC, met every criterion and is the run of record; the earlier runs are kept.

@@ -5,7 +5,7 @@ Draft of 10 November 2026. Notation: this chapter uses none of the circulation-b
 
 ## 21.1 The physical question
 
-The contact rule of the nuclear construction states that a contact joins an unlike pair (proton–neutron) at the contact distance, like pairs never touch, and no unit holds more than three contacts (`nuclear::contact_slots`, `laws.hpp:2137`). The rule fixes a capacity, not a count. Three questions follow. What is the exact capacity of a nucleus with $Z$ protons and $N$ neutrons? Does the module composition of Chapter 20 fit inside it? And what does a graph that satisfies the degree cap still leave undetermined about the spatial embedding of touching solid spheres?
+The contact rule of the nuclear construction states that a contact joins an unlike pair (proton–neutron) at the contact distance, like pairs never touch, and no unit holds more than three contacts (`nuclear::contact_slots`, `laws.hpp:2184`). The rule fixes a capacity, not a count. Three questions follow. What is the exact capacity of a nucleus with $Z$ protons and $N$ neutrons? Does the module composition of Chapter 20 fit inside it? And what does a graph that satisfies the degree cap still leave undetermined about the spatial embedding of touching solid spheres?
 
 ## 21.2 The exact capacity
 
@@ -17,7 +17,7 @@ $$E_{\max}(Z,N)=\min(3Z,\,3N,\,ZN). \tag{21.1}$$
 
 The closed form $3\min(Z,N)$ is equal to (21.1) if and only if $\max(Z,N)\ge3$: the bound $ZN$ lies below $3\min(Z,N)$ exactly when $ZN<3\min(Z,N)$, i.e. $\max(Z,N)<3$.
 
-**Executed (V1, T1).** The solver reproduced $K_{3,3}=9$, $(1,5)\to3$, $(2,2)\to4$, $(4,1)\to3$, $(2,7)\to6$ (V1). For all $1600$ pairs $1\le Z,N\le40$ the max-flow equalled (21.1), and in every case the graph read back from the flow had all degrees at most 3, only proton–neutron edges, no repeated edge and exactly that many edges: no mismatch. The engine's `contact_capacity(Z,N)=3\min(Z,N)` equalled (21.1) on exactly the pairs with $\max(Z,N)\ge3$ and exceeded it on the four pairs $(1,1),(1,2),(2,1),(2,2)$ (T4; Chapter 19, residual R19.5).
+**Executed (V1, T1).** The solver reproduced $K_{3,3}=9$, $(1,5)\to3$, $(2,2)\to4$, $(4,1)\to3$, $(2,7)\to6$ (V1). For all $1600$ pairs $1\le Z,N\le40$ the max-flow equalled (21.1), and in every case the graph read back from the flow had all degrees at most 3, only proton–neutron edges, no repeated edge and exactly that many edges: no mismatch. The engine's `contact_capacity(Z,N)` equalled (21.1) on all 1600 pairs (T4).
 
 ## 21.3 Module composition inside the capacity
 
@@ -73,7 +73,7 @@ A nuclear ledger carries four columns that must not be merged: the capacity (21.
 * **R21.1 — the rule's origin.** The cap of three, and the exclusion of like contacts, are stated rules. The four-neighbour star shows the cap does not follow from equal-sphere packing.
 * **R21.2 — realised contacts.** How many of the slack contacts a given nucleus fills is not fixed by capacity.
 * **R21.3 — orientation.** The checker tests distances only; orientation compatibility, loop-length constraints and circulation are not tested.
-* **R21.4 — the engine's capacity function.** `contact_capacity` equals (21.1) except for $(1,1),(1,2),(2,1),(2,2)$ (R19.5; proposal, not applied).
+* **R21.4 — the engine's capacity function.** Closed: `contact_capacity` equals (21.1).
 * **R21.5 — rigidity.** Solid spheres are assumed; deformable boundaries (Chapter 22) change the geometry checks.
 
 ## 21.7 Implementation and verification
@@ -82,7 +82,7 @@ A nuclear ledger carries four columns that must not be merged: the capacity (21.
 powershell -File Textbook\tools\tb_run.ps1 -Stem ch21_three_slot_contact_capacity
 ```
 
-Criteria were registered in `Textbook/validation/ch21_PRE_REGISTRATION.md` before the instrument existed. Run 1 (`ch21_run1_output.txt`) is the run of record and met every criterion.
+Criteria were registered in `Textbook/validation/ch21_PRE_REGISTRATION.md` before the instrument existed. Run 1 (`ch21_run1_output.txt`) met every criterion. T4 was amended after the engine was corrected; run 2 (`ch21_run2_output.txt`) met every criterion and is the run of record.
 
 ## 21.8 Exercises and answers
 

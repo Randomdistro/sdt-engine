@@ -1,0 +1,49 @@
+
+== V0 helper validation (known answers) ==
+[PASS] V0    integrate sin over [0, pi] = 2                                                 value 2.000000000000e+00 expected 2.000000000000e+00 err 3.331e-16 (tol 1e-13)
+[PASS] V0    integrate x^7 over [0, 1] = 1/8                                                value 1.250000000000e-01 expected 1.250000000000e-01 err 2.220e-15 (tol 1e-14)
+[PASS] V0    integrate exp over [-1, 1] = e - 1/e                                           value 2.350402387288e+00 expected 2.350402387288e+00 err 5.668e-16 (tol 1e-13)
+[PASS] V0    root of cos x - x = 0.739085133215161                                          value 7.390851332152e-01 expected 7.390851332152e-01 err 2.253e-15 (tol 1e-13)
+[PASS] V0    root of x^2 - 2 on [1, 2] = sqrt 2                                             value 1.414213562373e+00 expected 1.414213562373e+00 err 2.983e-15 (tol 1e-13)
+[PASS] V0    compensated sum 1 + 10^6 x 1e-16 = 1 + 1e-10                                   value 1.000000000100e+00 expected 1.000000000100e+00 err 0.000e+00 (tol 1e-15)
+       [SYNTHETIC] uniform-density interior and radial propagation initial conditions
+
+== V1 antiderivatives ==
+[PASS] V1    d/dr [r e^(2/r) - 2 Ei(2/r)] = e^(2/r), worst relative                         value 5.557754478858e-09 expected 0.000000000000e+00 err 5.558e-09 (tol 1e-07)
+[PASS] V1    d/dr [r e^(1/r) - Ei(1/r)] = e^(1/r), worst relative                           value 1.612160849263e-09 expected 0.000000000000e+00 err 1.612e-09 (tol 1e-07)
+
+== T1 the circular branch reaches c at r = Om ==
+[PASS] T1    v/c = 1 at r = Om and 2 at r = Om/4, worst deviation                           value 0.000000000000e+00 expected 0.000000000000e+00 err 0.000e+00 (tol 1e-14)
+[PASS] T1    v/c exceeds 1 for r/Om = 0.9, 0.5, 0.1, 0.01
+[PASS] T1    v_bound equals c sqrt(Om/r), worst relative                                    value 2.220446049250e-16 expected 0.000000000000e+00 err 2.220e-16 (tol 1e-14)
+
+== T2 uniform-density interior is regular ==
+[PASS] T2    oscillation period through the centre equals 2 pi/omega                        value 6.283185307189e+00 expected 6.283185307180e+00 err 1.568e-12 (tol 1e-09)
+[PASS] T2    speed at the centre equals omega R                                             value 1.000000000000e+00 expected 1.000000000000e+00 err 9.215e-15 (tol 1e-09)
+[PASS] T2    uniform sphere acceleration at r = 0.01 R over the point-source value = 1e-6   value 1.000000000000e-06 expected 1.000000000000e-06 err 0.000e+00 (tol 1e-12)
+       crossings of the centre in 3 periods: 3 ; the acceleration is finite (zero) at the centre, while the point-source value diverges as 1/r^2
+
+== T3 radial approach: coordinate time and local duration ==
+[PASS] T3    relay speed at r = Om is e^(-2) c                                              value 1.353352832366e-01 expected 1.353352832366e-01 err 0.000e+00 (tol 1e-15)
+[PASS] T3    tick-rate ratio at r = Om is e^(-1)                                            value 3.678794411714e-01 expected 3.678794411714e-01 err 0.000e+00 (tol 1e-15)
+[PASS] T3    coordinate time equals F(1.5) - F(r) at r/Om = 1.000000                        value 2.578201569952e+00 expected 2.578201569952e+00 err 6.890e-15 (tol 1e-09)
+[PASS] T3    local duration equals G(1.5) - G(r) at r/Om = 1.000000                         value 1.130148607163e+00 expected 1.130148607163e+00 err 1.179e-15 (tol 1e-09)
+       r/Om = 1.0: coordinate time 2.5782 Om/c ; local duration 1.13015 Om/c
+[PASS] T3    coordinate time equals F(1.5) - F(r) at r/Om = 0.500000                        value 1.202146288042e+01 expected 1.202146288042e+01 err 1.625e-15 (tol 1e-09)
+[PASS] T3    local duration equals G(1.5) - G(r) at r/Om = 0.500000                         value 3.213018925803e+00 expected 3.213018925803e+00 err 8.293e-16 (tol 1e-09)
+       r/Om = 0.5: coordinate time 12.0215 Om/c ; local duration 3.21302 Om/c
+[PASS] T3    coordinate time equals F(1.5) - F(r) at r/Om = 0.200000                        value 5.792235824793e+02 expected 5.792235824793e+02 err 5.692e-15 (tol 1e-09)
+[PASS] T3    local duration equals G(1.5) - G(r) at r/Om = 0.200000                         value 1.245595615455e+01 expected 1.245595615455e+01 err 2.282e-15 (tol 1e-09)
+       r/Om = 0.2: coordinate time 579.224 Om/c ; local duration 12.456 Om/c
+[PASS] T3    coordinate time equals F(1.5) - F(r) at r/Om = 0.100000                        value 2.714785845923e+06 expected 2.714785845923e+06 err 1.355e-14 (tol 1e-09)
+[PASS] T3    local duration equals G(1.5) - G(r) at r/Om = 0.100000                         value 2.915357093805e+02 expected 2.915357093805e+02 err 6.239e-15 (tol 1e-09)
+       r/Om = 0.1: coordinate time 2.71479e+06 Om/c ; local duration 291.536 Om/c
+       r/Om = 0.10: -F(r) / [(r^2/2) e^(2/r)] = 1.11912 ; -G(r) / [r^2 e^(1/r)] = 1.31470
+       r/Om = 0.05: -F(r) / [(r^2/2) e^(2/r)] = 1.05418 ; -G(r) / [r^2 e^(1/r)] = 1.11912
+       r/Om = 0.02: -F(r) / [(r^2/2) e^(2/r)] = 1.02063 ; -G(r) / [r^2 e^(1/r)] = 1.04261
+[PASS] T3    the coordinate time approaches (r^2/2 Om c) e^(2 Om/r) as r falls
+
+== T4 angular-impulse ledger scale (printed) ==
+       h = c Om at r = Om: Sun 4.4281e+11 m^2/s ; Milky Way baryonic total 2.2893e+22 m^2/s (specific angular momentum the continuation would have to transfer)
+
+ALL CRITERIA MET (25 checks)

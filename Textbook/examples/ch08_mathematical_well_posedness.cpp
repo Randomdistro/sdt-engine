@@ -153,7 +153,7 @@ int main() {
         const S::Locus anti = S::antipode(S::unit(from));
         bool labels_ok = true;
         bool budget_ok = true;
-        double err_at_1e8 = 0.0;
+        double worst_1e8 = 0.0;
         for (double rho : {1e-2, 1e-4, 1e-6, 1e-8}) {
             for (int side : {-1, 1}) {
                 const double d = 1.0 + side * rho;  // side -1: short of the centre; +1: past it
@@ -163,13 +163,13 @@ int main() {
                 const bool dir_ok = got.angular_distance(want_dir) < 1e-3;
                 if (rho >= 1e-6) labels_ok = labels_ok && dir_ok;
                 budget_ok = budget_ok && (rel <= 8.0 * kU / (rho * rho) + 1e-15);
-                if (rho == 1e-8 && side < 0) err_at_1e8 = rel;
+                if (rho == 1e-8) worst_1e8 = std::fmax(worst_1e8, rel);
                 tb::note("rho = %.0e, %s the centre: radius %.9e (exact %.0e), relative error %.2e, budget 8u/rho^2 = %.2e, direction %s", rho,
                          side < 0 ? "short of" : "past", got.radius(), rho, rel, 8.0 * kU / (rho * rho), dir_ok ? "correct" : "not recovered");
             }
         }
         tb::check_true("T4", "relative error of the radius <= 8u/rho^2 in all 8 cases", budget_ok);
-        tb::check_true("T4", "relative error of the radius at rho = 1e-8 exceeds 0.1", err_at_1e8 > 0.1);
+        tb::check_true("T4", "relative error of the radius at rho = 1e-8 is below 1e-7 on both sides", worst_1e8 < 1e-7);
         tb::check_true("T4", "direction label correct for rho >= 1e-6 on both sides of the centre", labels_ok);
         const S::Locus at_centre = S::step_locus(from, anti, 1.0);
         tb::check("T4", "at d = 1 exactly the radius is the floor 0.5e-12", at_centre.radius(), 0.5e-12, 1e-15);

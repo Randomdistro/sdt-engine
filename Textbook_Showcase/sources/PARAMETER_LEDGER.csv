@@ -7,7 +7,7 @@ ch01,5,$R_p$,proton boundary radius,"MEASURED-INPUT (muonic hydrogen, 2019)",MEA
 ch01,6,"$T_{\rm CMB}$, $R_{\rm CMB}$",set $\varepsilon$ and $N$,MEASURED-INPUT (FIRAS; measured Clearing distance),MEASURED-INPUT,no
 ch01,7,"cell counts, $V_{\rm disp}$, $R_{\rm excl}$",volumes of Table 1.4,"COMPUTED, carrying the measured inputs above",COMPUTED,no
 ch02,1,"separation, chord, bearing, (2.1)–(2.3)",geometric primitives,DERIVED (exact),DERIVED,no
-ch02,2,error laws of Table 2.2,conditioning of the three forms,DERIVED (leading order),DERIVED,no
+ch02,2,error laws of Table 2.1,conditioning of the three forms,DERIVED (leading order),DERIVED,no
 ch02,3,"Tables 2.1 and 2.3, $2.22\times10^{-16}$ rad, 40-triangle and 200-pair agreements",executed accuracy,COMPUTED,COMPUTED,no
 ch02,4,"cap (2.5)–(2.7), pair-angle censuses, cell areas, Euler counts",direction-set geometry,DERIVED (exact) and COMPUTED,DERIVED,no
 ch03,1,$\ell_P$,cell edge,"CALIBRATED(1) as a stored number: the CODATA Planck length, whose definition carries $G$ numerically (`laws.hpp:111–119`)",CALIBRATED,no
@@ -15,13 +15,13 @@ ch03,2,$c$,unit bridge,MEASURED-INPUT (SI exact),MEASURED-INPUT,no
 ch03,3,"$a_0$, $\alpha$, $r_e$",hydrogen scales,MEASURED-INPUT (CODATA),MEASURED-INPUT,no
 ch03,4,"$R_\odot$, 1 AU",lengths,"MEASURED-INPUT (IAU 2015, IAU 2012)",MEASURED-INPUT,no
 ch03,5,$k_\odot=686.404$,speed ratio of the Sun,"CONSTRUCTION with respect to $c$; contaminating input: the anomalous advance $\delta\phi$ of Mercury, a discrepancy of ephemeris fits whose force model uses $c$, entering through `bridge::k_Sun_from_precession`; $\mathrm{Om}_\odot$ in Tables 3.3 and 3.4 uses the engine's `bridge::koppa_Sun` with $k_\odot=686.3$",CONSTRUCTION,no
-ch03,6,closures (1) and (3) of (3.4),relations of the depth-closure set,CALIBRATED(1): the exponent of $1-z$ is fixed by the measured solar spectral shift and the first-order Shapiro coefficient (GOM22; contaminating input entering at `laws.hpp:2855–2857`),CALIBRATED,no
+ch03,6,closures (1) and (3) of (3.4),relations of the depth-closure set,CALIBRATED(1): the coefficient 1 in the exponent of $e^{-z}$ is fixed by the measured solar spectral shift and the first-order Shapiro coefficient (GOM22; contaminating input entering at `laws.hpp:2866–2871`),CALIBRATED,no
 ch03,7,"hop counts, recurrence counts",tables,COMPUTED,COMPUTED,no
 ch03,8,"(3.1)–(3.3), (3.5)–(3.9), the series and the fork coefficients",exact identities and closed forms,DERIVED (exact),DERIVED,no
 ch03,9,Table 3.4,order-by-order delay,COMPUTED (engine depth $z=\mathrm{Om}/r$),COMPUTED,no
 ch04,1,$\ell_P$,cell edge,"CALIBRATED (1): stored CODATA Planck length, whose definition carries $G$ numerically (`laws.hpp:111–119`); the kappa–wake closure of $\ell_P$ is FLM06",CALIBRATED,no
 ch04,2,$T_{\rm CMB}$,sets $u_{\rm CMB}$ and so $\varepsilon$,"MEASURED-INPUT (FIRAS), 2.7255 K",MEASURED-INPUT,no
-ch04,3,$a$,radiation constant,"unit bridge, stored as $7.5657\times10^{-16}$ J m$^{-3}$ K$^{-4}$",stored,no
+ch04,3,$a$,radiation constant,"unit bridge, $8\pi^5k_B^4/(15h^3c^3)=7.565733\times10^{-16}$ J m$^{-3}$ K$^{-4}$ from the SI constants",unit bridge,no
 ch04,4,$R_{\rm CMB}$,sets $N$,"MEASURED-INPUT (measured clearing distance, `measured::R_CMB`); the magnitudes of $N$, $\Phi$ and $P_{\rm conv}$ inherit it (`laws.hpp:282–283`)",MEASURED-INPUT,no
 ch04,5,$\kappa$,"interception constant, $\sigma/\ell^2$",CONSTRUCTION: set to 1 by the engine's definition $\varepsilon = u_{\rm CMB}\ell^3$,CONSTRUCTION,no
 ch04,6,$\delta$,per-pass relay loss,DERIVED bound (4.18) from premise P4 and $N$,DERIVED,no

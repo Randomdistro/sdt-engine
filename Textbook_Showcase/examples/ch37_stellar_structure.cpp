@@ -106,7 +106,7 @@ int main() {
         // Sun's source strength from the ephemeris constants (Horizons object data), km^3/s^2 -> m
         double GMsun = 0.0;
         {
-            std::ifstream f("C:/Users/Jimmi/OneDrive/Desktop/sdt-engine/Textbook/data/horizons/gm.csv");
+            std::ifstream f("Textbook/data/horizons/gm.csv");
             std::string line;
             std::getline(f, line);
             while (std::getline(f, line)) if (line.rfind("Sun,", 0) == 0) GMsun = std::stod(line.substr(4));
@@ -156,7 +156,7 @@ int main() {
         tb::check("T4", "solar::flux_1AU = nu_rate/(4 pi AU^2)", S::flux_1AU, S::nu_rate / (4.0 * kPi * M::AU * M::AU), 1e-12);
         double GMsun = 0.0;
         {
-            std::ifstream f("C:/Users/Jimmi/OneDrive/Desktop/sdt-engine/Textbook/data/horizons/gm.csv");
+            std::ifstream f("Textbook/data/horizons/gm.csv");
             std::string line;
             std::getline(f, line);
             while (std::getline(f, line)) if (line.rfind("Sun,", 0) == 0) GMsun = std::stod(line.substr(4));

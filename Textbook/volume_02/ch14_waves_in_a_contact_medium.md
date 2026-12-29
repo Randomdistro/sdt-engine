@@ -85,7 +85,7 @@ so a bent path follows the native relay-speed gradient, and $c_{\rm ref}$ must b
 
 The engine's release-acoustic relation gives the sound speed of the relay medium loaded by baryons,
 
-$$\frac{c_s}{c}=\frac1{\sqrt{3\,(1+R_{\rm load})}}\qquad(\texttt{release\_acoustics::sound\_speed},\ \texttt{laws.hpp:1209}). \tag{14.9}$$
+$$\frac{c_s}{c}=\frac1{\sqrt{3\,(1+R_{\rm load})}}\qquad(\texttt{release\_acoustics::sound\_speed},\ \texttt{laws.hpp:1220}). \tag{14.9}$$
 
 Executed (T7): $0.577350$ at $R_{\rm load}=0$, the ceiling $c/\sqrt3$; $0.4564354646$ at $0.6$; and $0.436436$ at $3/4$, the loading at equality of baryon and radiation density. The function falls strictly with loading. The numerator $c$ may be the present measured speed or an epoch speed (Chapters 41–47 keep the two branches apart). When electromagnetic and acoustic propagation share one numerator, $c_s/c_{\rm EM}<1$ for nonnegative loading, and an overtake would need a differential response of the two.
 

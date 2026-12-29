@@ -230,16 +230,12 @@ int main() {
 
     tb::heading("T4 the engine's contact_capacity on 1 <= Z, N <= 40");
     {
-        bool eq_iff = true;
         int unequal = 0;
         for (int Z = 1; Z <= 40; ++Z)
-            for (int N = 1; N <= 40; ++N) {
-                const bool equal = NL::contact_capacity(Z, N) == exact_capacity(Z, N);
-                if (equal != (std::max(Z, N) >= 3)) eq_iff = false;
-                if (!equal) ++unequal;
-            }
+            for (int N = 1; N <= 40; ++N)
+                if (NL::contact_capacity(Z, N) != exact_capacity(Z, N)) ++unequal;
         tb::note("unequal cases: %d", unequal);
-        tb::check_true("T4", "engine equals exact if and only if max(Z, N) >= 3", eq_iff && unequal == 4);
+        tb::check_true("T4", "engine equals the exact maximum min(3Z, 3N, ZN) on all 1600 cases", unequal == 0);
         tb::check_true("T4", "contact_slots is 3 and a twelve-around-one shell exceeds the cap", NL::contact_slots == 3 && NL::kissing_exceeds_cap(12));
     }
 

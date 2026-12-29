@@ -34,3 +34,7 @@ Run 1 (`ch64_run1_output.txt`): V1, all of T1 (63 of 63 chapters with residual i
 ## Build line
 
 `bash Textbook/tools/py_run.sh ch64_open_derivations_and_research_frontier`
+
+## Amendment, 2026-12-29
+
+The reason is that five of the listed engine proposals are closed. T3's count of at least 10 proposals is replaced by: every open proposal is written to the file. Run 3 (`ch64_run3_output.txt`) is the run of record; the earlier runs are kept.

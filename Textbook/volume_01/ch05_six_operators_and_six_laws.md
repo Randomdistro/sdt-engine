@@ -90,7 +90,7 @@ Four discrepancies follow, and the supersession ledger carries each.
 1. **Occlusion force.** The Complete Laws call it Theorem 4 and number isotropy Theorem 3; the Ruleset and the engine call it T3. The engine's comment at `F_occlusion` records that the label was corrected on 2026-10-16 to match the Ruleset. This book writes the Ruleset number and, where a Complete Laws passage is cited, writes "Complete Laws, Theorem 4".
 2. **T7 to T9.** The numbers 7, 8 and 9 name different statements in the Ruleset and the Complete Laws paper. The book cites by name, and by the Ruleset number only where the engine does.
 3. **T18.** The engine carries a theorem T18 (Law VI). The Ruleset's table stops at T17 (criterion C4: T18 appears in `laws.hpp` and is absent from the Ruleset table).
-4. **T16.** The Ruleset states gravitational dilation as $d\tau/dt=\sqrt{1-zR/r}$. The engine defines no function of that name any longer and defines `depth_closure::clock_rate` $=1-z$ (criterion C6), after the repair recorded in Chapter 3 (R3.2). The Ruleset text has not been updated.
+4. **T16.** The Ruleset states gravitational dilation as $d\tau/dt=\sqrt{1-zR/r}$. The engine defines no function of that name any longer and defines `depth_closure::clock_rate` $=e^{-z}$ (criterion C6), after the repair recorded in Chapter 3 (R3.2). The Ruleset text has not been updated.
 
 The axioms carry a smaller discrepancy, noted in Chapter 4: the Ruleset numbers shell structure R4, omnidirectional release R5 and shell cancellation R6, while Section 4 of the Complete Laws cites isotropic release as R4 and fidelity as R5.
 
@@ -124,7 +124,7 @@ This chapter reports no physical measurement; its executed values are structural
 
 **Residuals.**
 
-* **R5.1 — Ruleset currency.** The Ruleset's table lacks T18 and states the superseded T16. Proposed correction, pending approval: add the T18 row (Law VI, vortex topology quantisation) and replace the T16 expression by $d\tau/dt=1-z$ with its domain, citing the repair.
+* **R5.1 — Ruleset currency.** The Ruleset's table lacks T18 and states the superseded T16. Proposed correction, pending approval: add the T18 row (Law VI, vortex topology quantisation) and replace the T16 expression by $d\tau/dt=e^{-z}$, $z=\mathrm{Om}/r\ge0$, citing the repair.
 * **R5.2 — the numbering of T7–T9.** The Ruleset and the Complete Laws paper assign different statements to 7, 8 and 9. A single numbering has not been chosen.
 * **R5.3 — the boundary event.** Operator (2) needs an accounting basis (energy, momentum, or both with signs); the engine implements no routine for the partition $\varepsilon\to(\varepsilon_d,\varepsilon_t,\varepsilon_a)$ as such, and Chapter 15 sets up the ledger.
 * **R5.4 — wake formation.** Operator (4) is carried by two laws, and the multipole assignment ($\ell=1$ electric, $\ell=2$ magnetic, $\ell\ge3$ structure) is stated without a derivation in the Ruleset.

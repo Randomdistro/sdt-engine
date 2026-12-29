@@ -32,7 +32,7 @@ The condition constrains recurrence. It fixes neither the shape of the route nor
 
 ## 7.3 Winding classes
 
-Law VI identifies a stable particle with a winding on a torus. A $(p,q)$ mode winds $p$ times one way round the torus and $q$ times the other. The identification in the engine is the electron as the $(1,1)$ mode, the proton as the $(2,3)$ trefoil, and the neutrino as an open winding. The winding number $W$ of Law VI is the $q$ of the mode: the proton has $q=3$ and the electron $q=1$ (`law_VI::topology::proton_q`, `electron_q`, `laws.hpp:2531–2532`).
+Law VI identifies a stable particle with a winding on a torus. A $(p,q)$ mode winds $p$ times one way round the torus and $q$ times the other. The identification in the engine is the electron as the $(1,1)$ mode, the proton as the $(2,3)$ trefoil, and the neutrino as an open winding. The winding number $W$ of Law VI is the $q$ of the mode: the proton has $q=3$ and the electron $q=1$ (`law_VI::topology::proton_q`, `electron_q`, `laws.hpp:2578–2579`).
 
 A $(p,q)$ torus curve is a knot when $\gcd(p,q)=1$ and a nontrivial knot when also $\min(p,q)\ge2$. Its type is invariant under any deformation that does not cross the curve through itself. The Alexander polynomial of the torus knot is
 
@@ -84,7 +84,7 @@ The engine states one local result. The restoring rate of a mode of the torus wi
 
 $$\omega^2_{m,n}=\Big(\frac{m\,v_T}{R}\Big)^2+\Big(\frac{n\,v_P}{a}\Big)^2=\varpi^2\big(p^2m^2+q^2n^2\big), \tag{7.5}$$
 
-where the second form follows from Proposition 7.1 with $v_T/R=p\varpi$ and $v_P/a=q\varpi$. Higher harmonics are damped preferentially, in proportion to $n^2$ and $m^2$, and the smooth torus is the stable equilibrium (`confinement::harmonic_rate_sq`, `laws.hpp:2566`). For the proton's mode with $R/a=\sqrt{q/p}$ the ratios $\omega^2_{0,n}/\omega^2_{0,1}$ and $\omega^2_{m,0}/\omega^2_{1,0}$ equalled $n^2$ and $m^2$ to $2.2\times10^{-16}$ for $m,n=1\ldots6$, every $\omega^2_{m,n}$ with $(m,n)\ne(0,0)$ was positive, and $\omega^2_{0,0}=0$ (T6). The zero is the uniform mode, a symmetry direction. Over all 144 modes and $m,n\le6$ the engine's rates equalled $\varpi^2(p^2m^2+q^2n^2)$ to $8.9\times10^{-16}$ (E3).
+where the second form follows from Proposition 7.1 with $v_T/R=p\varpi$ and $v_P/a=q\varpi$. Higher harmonics are damped preferentially, in proportion to $n^2$ and $m^2$, and the smooth torus is the stable equilibrium (`confinement::harmonic_rate_sq`, `laws.hpp:2621`). For the proton's mode with $R/a=\sqrt{q/p}$ the ratios $\omega^2_{0,n}/\omega^2_{0,1}$ and $\omega^2_{m,0}/\omega^2_{1,0}$ equalled $n^2$ and $m^2$ to $2.2\times10^{-16}$ for $m,n=1\ldots6$, every $\omega^2_{m,n}$ with $(m,n)\ne(0,0)$ was positive, and $\omega^2_{0,0}=0$ (T6). The zero is the uniform mode, a symmetry direction. Over all 144 modes and $m,n\le6$ the engine's rates equalled $\varpi^2(p^2m^2+q^2n^2)$ to $8.9\times10^{-16}$ (E3).
 
 ![Figure 7.3: smoothing rates of the (2,3) torus against the toroidal harmonic number](../figures/ch07_fig3.svg)
 

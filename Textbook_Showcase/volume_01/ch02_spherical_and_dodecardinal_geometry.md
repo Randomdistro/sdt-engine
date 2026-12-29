@@ -126,7 +126,7 @@ At $a/d=1/10$ the four terms of (2.6) give $0.031494861506$ against the exact $0
 
 ## 2.5 Dodecardinal sets
 
-**The source definition.** A Helix-side header (`hsml_cpp/core/dodecardinal_frame.hpp`) defines the term as "the 1+12 cuboctahedral geometry: 12 cardinal direction points equidistant around 1 center point", the Vector Equilibrium. The engine's seat arrangement for multi-electron closure (APS14, `laws.hpp:1565`) is described separately below.
+**The source definition.** A Helix-side header (`hsml_cpp/core/dodecardinal_frame.hpp`) defines the term as "the 1+12 cuboctahedral geometry: 12 cardinal direction points equidistant around 1 center point", the Vector Equilibrium. The engine's seat arrangement for multi-electron closure (APS14, `laws.hpp:1612`) is described separately below.
 
 **Definition.** The *dodecardinal set* is the set of twelve directions $(\pm1,\pm1,0)/\sqrt2$ and their permutations: the vertices of a cuboctahedron, which are also the nearest-neighbour directions of a face-centred cubic arrangement.
 
@@ -169,7 +169,7 @@ Both sets cover the same fraction of directions, because both are non-overlappin
 
 Table 2.4. Comparison of the two symmetric twelve-direction sets, with the executed values of the tests named in the last row.
 
-**The engine's seat arrangement.** For ten electrons `atomic::dodecardinal::make_seats` returns ten seats on eight distinct directions: the two poles, each used by two shells, and a ring of six at $60^\circ$ spacing offset by $\pi/6$. The pairwise angles among the eight distinct directions are $60^\circ$ (6 pairs), $90^\circ$ (12), $120^\circ$ (6) and $180^\circ$ (4: the pole pair and three ring antipodes), and none other (test T7). These are the separations that the resistance table of that header prices (`laws.hpp:1565–1575`); Chapter 29 takes up what they do.
+**The engine's seat arrangement.** For ten electrons `atomic::dodecardinal::make_seats` returns ten seats on eight distinct directions: the two poles, each used by two shells, and a ring of six at $60^\circ$ spacing offset by $\pi/6$. The pairwise angles among the eight distinct directions are $60^\circ$ (6 pairs), $90^\circ$ (12), $120^\circ$ (6) and $180^\circ$ (4: the pole pair and three ring antipodes), and none other (test T7). These are the separations that the resistance table of that header prices (`laws.hpp:1612–1622`); Chapter 29 takes up what they do.
 
 ## 2.6 The axis, physical azimuthal motion and the circular branch
 

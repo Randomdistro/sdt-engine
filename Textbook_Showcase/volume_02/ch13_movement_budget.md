@@ -135,11 +135,11 @@ The instrument evaluates spherical-locus responses over four speeds and five inp
 
 ## 13.6 Engine depth and relay-duration relations
 
-The engine's depth closure uses $z_{\rm depth}=\mathrm{Om}/r$ and oscillator factor $C_{\rm depth}=1-z_{\rm depth}$. A compatible squared allocation is
+The engine's depth closure uses $z_{\rm depth}=\mathrm{Om}/r$ and oscillator factor $C_{\rm depth}=e^{-z_{\rm depth}}$. A compatible squared allocation is
 
-$$\chi_{\rm depth}^2=(1-z_{\rm depth})^2,\qquad \Lambda_{\rm depth}=1-\chi_{\rm depth}^2=2z_{\rm depth}-z_{\rm depth}^2. \tag{13.20}$$
+$$\chi_{\rm depth}^2=e^{-2z_{\rm depth}},\qquad \Lambda_{\rm depth}=1-\chi_{\rm depth}^2=1-e^{-2z_{\rm depth}}. \tag{13.20}$$
 
-Here $\chi_{\rm depth}=1-z$ is the engine oscillator factor, so $\chi_{\rm depth}^2=(1-z)^2$ and the complementary loading is $\Lambda_{\rm depth}=1-\chi_{\rm depth}^2$. This $\chi_{\rm depth}$ is distinct from the persistence share $v_{\rm circ}/c=\sqrt{1-z}$ in (13.25); the latter satisfies $v_{\rm circ}^2/c^2=1-z$. The contact transport law for the complementary loading remains a derivation target. At depths $0,0.01,0.1,0.25,0.5,0.9$, the instrument evaluates $(1-z)^2+(2z-z^2)=1$ exactly to printed precision. It also reproduces the engine's oscillator factor $1-z$ and far-speed factor $(1-z)^2$ to $1.1\times10^{-16}$.
+Here $\chi_{\rm depth}=e^{-z}$ is the engine oscillator factor, so $\chi_{\rm depth}^2=e^{-2z}$ and the complementary loading is $\Lambda_{\rm depth}=1-\chi_{\rm depth}^2$. This $\chi_{\rm depth}$ is distinct from the persistence share $v_{\rm circ}/c=\sqrt{1-z}$ in (13.25); the latter satisfies $v_{\rm circ}^2/c^2=1-z$. The contact transport law for the complementary loading remains a derivation target. At depths $0,0.01,0.1,0.25,0.5,0.9$, the instrument evaluates the share $e^{-2z}$ plus the loading $1-e^{-2z}$ as 1 to printed precision. It also reproduces the engine's oscillator factor $e^{-z}$ and far-speed factor $e^{-2z}$ to $1.1\times10^{-16}$.
 
 Let $P_l(z)$ be hop length, $\Delta\tau_{\rm hop}$ local hop duration, and $C_{\rm depth}=d\tau/dt$. Reference duration is $\Delta t_{\rm hop}=\Delta\tau_{\rm hop}/C_{\rm depth}$, so
 
@@ -149,9 +149,9 @@ For normalised hop-length factor $L_h=P_l/P_{l,\infty}$ and duration factor $H_h
 
 $$\frac{c_{\rm far}}{c_\infty}=\frac{L_hC_{\rm depth}}{H_h}. \tag{13.22}$$
 
-The engine branch uses $L_h=C_{\rm depth}=1-z$ and $H_h=1$. A candidate linear far-speed branch $c_{\rm far}/c_\infty=1-2z$ would require
+The engine branch uses $L_h=C_{\rm depth}=e^{-z}$ and $H_h=1$. A candidate linear far-speed branch $c_{\rm far}/c_\infty=1-2z$ would require
 
-$$H_h=\frac{(1-z)^2}{1-2z},\qquad z<\frac12. \tag{13.23}$$
+$$H_h=\frac{e^{-2z}}{1-2z},\qquad z<\frac12. \tag{13.23}$$
 
 Equation (13.23) specifies the local duration response implied by that branch. It separates the measurement transformation from the constitutive response selecting a physical duration.
 

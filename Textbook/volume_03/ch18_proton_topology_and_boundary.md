@@ -15,7 +15,7 @@ $$\rho_t=\sqrt{3/2}-1=0.224745,\qquad \rho_o=\sqrt2-1=0.414214. \tag{18.1}$$
 
 The engine's lock premise (FLM07, Law IV's minimum engaged resistance) prices a void of coordination $q$ by $q\,\rho^3$, the count of contacts times the cube of the void ratio. The prices are $4\rho_t^3=0.045408$ for the tetrahedral void and $6\rho_o^3=0.426407$ for the octahedral, a ratio of $9.39$. The lower price selects coordination $q=4$ (`lock_geometry::trefoil_lock_coordination`, `laws.hpp:352`), before any radius is compared.
 
-**Executed (V1, T1).** The routine was first checked on the simple-cubic cell (eight spheres at the corners of a cube of edge 2), where it returned $\sqrt3-1$ to round-off. Then the tetrahedral and octahedral arrangements were built from coordinates, the nearest-neighbour distance was confirmed to be the sphere diameter in both, and the void ratios were computed as centre-to-vertex distance minus one: they equalled the engine's `tetrahedral_void_radius_ratio` and `octahedral_void_radius_ratio` to $10^{-14}$, and so did the two prices. The coordination chosen by the lower price is $4$, and the engine asserts at compile time that it equals $W_{\rm proton}+1$ with $W_{\rm proton}=3$ (`laws.hpp:2428`). The two integers have different origins, a pricing of voids and a winding number of a knot, and their equality is a convergence of two separate constructions, not a definition of one by the other. The price law itself, $q\rho^3$, is a premise of the engine (residual R18.1); the chapter verifies the geometry that enters it.
+**Executed (V1, T1).** The routine was first checked on the simple-cubic cell (eight spheres at the corners of a cube of edge 2), where it returned $\sqrt3-1$ to round-off. Then the tetrahedral and octahedral arrangements were built from coordinates, the nearest-neighbour distance was confirmed to be the sphere diameter in both, and the void ratios were computed as centre-to-vertex distance minus one: they equalled the engine's `tetrahedral_void_radius_ratio` and `octahedral_void_radius_ratio` to $10^{-14}$, and so did the two prices. The coordination chosen by the lower price is $4$, and the engine asserts at compile time that it equals $W_{\rm proton}+1$ with $W_{\rm proton}=3$ (`laws.hpp:2475`). The two integers have different origins, a pricing of voids and a winding number of a knot, and their equality is a convergence of two separate constructions, not a definition of one by the other. The price law itself, $q\rho^3$, is a premise of the engine (residual R18.1); the chapter verifies the geometry that enters it.
 
 ## 18.3 The directional fingerprint of the four channels
 
@@ -45,7 +45,7 @@ and does not set $C_g=1$ in advance. Both are COMPUTED from the stored $R_p$ (T3
 
 ## 18.5 The wake closure
 
-The engine closes the baryon koppa length through $\ell_P^2=\varpi_b\,\bar\lambda_p$ with the wake length $\bar\lambda_p=R_p/(W+1)=R_p/4$ (`bridge::proton_wake`, `laws.hpp:1119`), giving
+The engine closes the baryon koppa length through $\ell_P^2=\varpi_b\,\bar\lambda_p$ with the wake length $\bar\lambda_p=R_p/(W+1)=R_p/4$ (`bridge::proton_wake`, `laws.hpp:1130`), giving
 
 $$\varpi_b=\frac{\ell_P^2}{R_p/4}=1.241873176\times10^{-54}\ \text{m}\qquad(\texttt{bridge::koppa\_per\_baryon}). \tag{18.5}$$
 
@@ -59,7 +59,7 @@ The interaction volume of the proton–electron pair is the cylinder of cross-se
 
 ## 18.7 What the lock does not fix
 
-A topological lock sets which configurations are admissible. Stability, scattering and excitation of the proton need the response law: the microscopic contact stiffness, the cross-section of the route and the outgoing redistribution. None is computed here (residual R18.4). The engine's classification of the winding number rests on the Alexander polynomial of the $(2,3)$ torus knot; the engine's comment at `laws.hpp:2404` gives the polynomial of the $(2,5)$ knot for it (recorded in Chapter 7, residual R7.1), and the engine itself states that its validation of the classification gives no barrier, lifetime or stability spectrum.
+A topological lock sets which configurations are admissible. Stability, scattering and excitation of the proton need the response law: the microscopic contact stiffness, the cross-section of the route and the outgoing redistribution. None is computed here (residual R18.4). The engine's classification of the winding number rests on the Alexander polynomial of the $(2,3)$ torus knot; the engine's comment at `laws.hpp:2451` gives the polynomial of the $(2,5)$ knot for it (recorded in Chapter 7, residual R7.1), and the engine itself states that its validation of the classification gives no barrier, lifetime or stability spectrum.
 
 ### 18.7.1 The trefoil as an engine on the throughput
 

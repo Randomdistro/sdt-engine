@@ -73,8 +73,8 @@ int main() {
     tb::heading("T1 series and delay");
     {
         const double z = 1e-2;
-        const double ex = std::pow(1.0 - z, -2.0), ser = 1.0 + 2 * z + 3 * z * z + 4 * z * z * z;
-        tb::check_true("T1", "(1-z)^-2 differs from 1 + 2z + 3z^2 + 4z^3 by at most 5.1 z^4 (corrected bound)", std::fabs(ex - ser) <= 5.1 * std::pow(z, 4));
+        const double ex = std::exp(2.0 * z), ser = 1.0 + 2 * z + 2 * z * z + 4 * z * z * z / 3;
+        tb::check_true("T1", "e^(2z) differs from 1 + 2z + 2z^2 + 4z^3/3 by at most 0.7 z^4", std::fabs(ex - ser) <= 0.7 * std::pow(z, 4));
         const double r1 = AU, r2 = 1.524 * AU, b = Rsun;
         const double eng = DC::shapiro_delay(varpi, r1, r2, b);
         tb::check("T1", "shapiro_delay equals (2 varpi/c) ln(4 r1 r2/b^2)", eng, 2.0 * varpi / c * std::log(4.0 * r1 * r2 / (b * b)), 1e-13);
@@ -82,16 +82,16 @@ int main() {
         const double first = 2.0 * varpi / c * (std::asinh(s1 / b) + std::asinh(s2 / b));
         tb::check("T1", "first-order delay with exact endpoints vs far-endpoint form", first, eng, 1e-6);
         // exact integrand, numerically (log-spaced panels in s)
-        auto integrand = [&](double s) { const double z2 = varpi / std::sqrt(b * b + s * s); return (1.0 / ((1.0 - z2) * (1.0 - z2)) - 1.0) / c; };
+        auto integrand = [&](double s) { const double z2 = varpi / std::sqrt(b * b + s * s); return std::expm1(2.0 * z2) / c; };
         auto I = [&](double sa, double sb) {
             // integrate in t = asinh(s/b) to resolve the b scale
             return gl([&](double t) { const double s = b * std::sinh(t); return integrand(s) * b * std::cosh(t); }, std::asinh(sa / b), std::asinh(sb / b), 400);
         };
         const double exact = I(0.0, s1) + I(0.0, s2);
-        const double second = 3.0 * varpi * varpi / c * (std::atan(s1 / b) + std::atan(s2 / b)) / b;
+        const double second = 2.0 * varpi * varpi / c * (std::atan(s1 / b) + std::atan(s2 / b)) / b;
         const double third_and_up = exact - first - second;
         tb::note("one-way delay: exact integrand %.9e s ; first order %.9e s ; second-order term %.4e s ; remainder %.3e s ; round trip (first order) %.3f microseconds", exact, first, second, third_and_up, 2.0 * first * 1e6);
-        tb::check("T1", "(exact - first order) equals the second-order term 3 varpi^2/c int ds/(b^2+s^2) to 1%", exact - first, second, 1e-2);
+        tb::check("T1", "(exact - first order) equals the second-order term 2 varpi^2/c int ds/(b^2+s^2) to 1%", exact - first, second, 1e-2);
     }
 
     auto fit = [&](const std::function<double(double, double)>& nfun, double& c1, double& c2, double& c3) {
@@ -127,11 +127,11 @@ int main() {
         c1 = sol[0]; c2 = sol[1]; c3 = sol[2];
     };
 
-    tb::heading("T2 bending in the active profile c_far = c (1 - z)^2");
+    tb::heading("T2 bending in the active profile c_far = c e^(-2z)");
     double c2_active = 0.0;
     {
         double c1, c2, c3;
-        fit([](double r, double w) { const double z = w / r; return 1.0 / ((1.0 - z) * (1.0 - z)); }, c1, c2, c3);
+        fit([](double r, double w) { const double z = w / r; return std::exp(2.0 * z); }, c1, c2, c3);
         c2_active = c2;
         tb::note("alpha = c1 x + c2 x^2 + c3 x^3 with x = varpi/b : c1 = %.7f ; c2 = %.5f ; c3 = %.3f", c1, c2, c3);
         tb::note("solar limb: 4 varpi_sun/R_sun = %.4e rad = %.5f arcsec", 4.0 * varpi / Rsun, 4.0 * varpi / Rsun * 180.0 / kPi * 3600.0);
@@ -145,7 +145,7 @@ int main() {
         fit([](double r, double w) { const double z = w / r; return 1.0 + 2.0 * z + 2.0 * z * z; }, c1a, c2a, c3a);               // a = 2
         fit([](double r, double w) { const double z = w / r; return 1.0 + 2.0 * z + 3.0 * z * z; }, c1c, c2c, c3c);               // a = 3
         tb::note("c1: a=2: %.6f ; a=3: %.6f ; a=4 (alternative profile): %.6f", c1a, c1c, c1b);
-        tb::note("c2: a=2: %.5f ; a=3: %.5f ; a=4: %.5f ; active profile (1-z)^-2: %.5f", c2a, c2c, c2b, c2_active);
+        tb::note("c2: a=2: %.5f ; a=3: %.5f ; a=4: %.5f ; active profile e^(2z): %.5f", c2a, c2c, c2b, c2_active);
         tb::check_true("T3", "c1 = 4 for the alternative profile to 4e-5", std::fabs(c1b - 4.0) <= 4e-5);
         const double d1 = c2c - c2a, d2 = c2b - c2c;
         tb::check_true("T3", "c2 is linear in the coefficient a of z^2: (c2(3)-c2(2)) = (c2(4)-c2(3)) to 1%", std::fabs(d1 / d2 - 1.0) < 1e-2);
@@ -153,7 +153,7 @@ int main() {
         tb::check_true("T3", "c2 differs between the active and the alternative branch", std::fabs(dc2) > 0.5);
         const double x = varpi / Rsun;
         tb::note("delta c2 = %.5f ; deflection difference at the solar limb = %.3e rad = %.3e arcsec", dc2, dc2 * x * x, dc2 * x * x * 180.0 / kPi * 3600.0);
-        tb::note("second-order delay difference pi varpi^2/(b c) at the solar limb = %.3e s one way", kPi * varpi * varpi / (Rsun * c));
+        tb::note("second-order delay difference 2 pi varpi^2/(b c) at the solar limb = %.3e s one way", 2.0 * kPi * varpi * varpi / (Rsun * c));
     }
 
     return tb::finish();

@@ -174,14 +174,14 @@ int main() {
     {
         double w_id = 0.0, w_clock = 0.0;
         for (double z : {0.0, 0.01, 0.1, 0.25, 0.5, 0.9}) {
-            w_id = std::fmax(w_id, std::fabs((1.0 - z) * (1.0 - z) + (2.0 * z - z * z) - 1.0));
-            w_clock = std::fmax(w_clock, std::fabs(DC::clock_rate(z) - (1.0 - z)) + std::fabs(DC::c_far(c, z) / c - (1.0 - z) * (1.0 - z)));
-            const double Hh = z < 0.5 ? (1.0 - z) * (1.0 - z) / (1.0 - 2.0 * z) : 0.0;
-            tb::note("z = %.2f: clock %.4f, far-speed factor %.4f, required squared loading %.4f%s", z, DC::clock_rate(z), (1.0 - z) * (1.0 - z), 2 * z - z * z,
+            w_id = std::fmax(w_id, std::fabs(std::exp(-2.0 * z) - std::expm1(-2.0 * z) - 1.0));
+            w_clock = std::fmax(w_clock, std::fabs(DC::clock_rate(z) - std::exp(-z)) + std::fabs(DC::c_far(c, z) / c - std::exp(-2.0 * z)));
+            const double Hh = z < 0.5 ? std::exp(-2.0 * z) / (1.0 - 2.0 * z) : 0.0;
+            tb::note("z = %.2f: clock %.4f, far-speed factor %.4f, required squared loading %.4f%s", z, DC::clock_rate(z), std::exp(-2.0 * z), -std::expm1(-2.0 * z),
                      z < 0.5 ? ("; linear branch needs H_h = " + std::to_string(Hh)).c_str() : "");
         }
-        tb::check("T6", "(1-z)^2 + (2z - z^2) = 1, worst over 6 depths", w_id, 0.0, 1e-12, false);
-        tb::check("T6", "engine clock_rate and c_far match 1 - z and (1 - z)^2", w_clock, 0.0, 1e-15, false);
+        tb::check("T6", "e^(-2z) + (1 - e^(-2z)) = 1, worst over 6 depths", w_id, 0.0, 1e-12, false);
+        tb::check("T6", "engine clock_rate and c_far match e^(-z) and e^(-2z)", w_clock, 0.0, 1e-15, false);
     }
 
     tb::heading("T7 variable c at fixed velocity");

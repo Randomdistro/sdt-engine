@@ -1,5 +1,6 @@
 // Chapter 40 — compact objects and singularity tests: worked-example instrument.
 // Pre-registration: Textbook_Showcase_Record/preregistration/ch40_SHOWCASE_PRE_REGISTRATION.md.
+#include <string>
 #include <sdt/laws.hpp>
 #include <sdt/galactic.hpp>
 
@@ -9,8 +10,9 @@
 
 namespace {
 constexpr double kPi = std::numbers::pi;
-double F(double r) { return r + 2.0 * std::log(r - 1.0) - 1.0 / (r - 1.0); }   // Om = 1, c = 1: c t = F(r_start) - F(r)
-double G(double d) { return std::log(d) + d; }
+// c = Om = 1. Coordinate time inward from r0 to r: F(r0) - F(r); local duration: G(r0) - G(r). Ei is the exponential integral.
+double F(double r) { return r * std::exp(2.0 / r) - 2.0 * std::expint(2.0 / r); }
+double G(double r) { return r * std::exp(1.0 / r) - std::expint(1.0 / r); }
 }  // namespace
 
 int main() {
@@ -22,19 +24,14 @@ int main() {
 
     tb::heading("V1 antiderivatives");
     {
-        double w = 0.0;
-        for (double r : {1.01, 1.5, 3.0, 10.0}) {
-            const double h = 1e-4 * (r - 1.0);  // step scaled with the distance to the singularity
-            const double d = (F(r + h) - F(r - h)) / (2.0 * h);
-            w = std::fmax(w, std::fabs(d / (r * r / ((r - 1.0) * (r - 1.0))) - 1.0));
+        double w = 0.0, w2 = 0.0;
+        for (double r : {0.2, 0.5, 1.0, 3.0, 10.0}) {
+            const double h = 1e-4 * r * r / (1.0 + r);  // step scaled with the steepness of e^(2/r)
+            w = std::fmax(w, std::fabs((F(r + h) - F(r - h)) / (2.0 * h) / std::exp(2.0 / r) - 1.0));
+            w2 = std::fmax(w2, std::fabs((G(r + h) - G(r - h)) / (2.0 * h) / std::exp(1.0 / r) - 1.0));
         }
-        tb::check("V1", "d/dr [r + 2 ln(r-1) - 1/(r-1)] = r^2/(r-1)^2, worst relative", w, 0.0, 1e-7, false);
-        double w2 = 0.0;
-        for (double dl : {0.01, 0.1, 1.0}) {
-            const double h = 1e-6 * dl;
-            w2 = std::fmax(w2, std::fabs((G(dl + h) - G(dl - h)) / (2.0 * h) / ((1.0 + dl) / dl) - 1.0));
-        }
-        tb::check("V1", "d/d delta [ln delta + delta] = (1 + delta)/delta, worst relative", w2, 0.0, 1e-7, false);
+        tb::check("V1", "d/dr [r e^(2/r) - 2 Ei(2/r)] = e^(2/r), worst relative", w, 0.0, 1e-7, false);
+        tb::check("V1", "d/dr [r e^(1/r) - Ei(1/r)] = e^(1/r), worst relative", w2, 0.0, 1e-7, false);
     }
 
     tb::heading("T1 the circular branch reaches c at r = Om");
@@ -81,43 +78,37 @@ int main() {
         tb::note("crossings of the centre in 3 periods: %d ; the acceleration is finite (zero) at the centre, while the point-source value diverges as 1/r^2", crossings);
     }
 
-    tb::heading("T3 coordinate arrest and local duration");
+    tb::heading("T3 radial approach: coordinate time and local duration");
     {
-        // delta' = -(delta/(1+delta))^2  (c = Om = 1)
-        auto rhs = [](double d) { const double q = d / (1.0 + d); return -q * q; };
-        double d = 0.5, t = 0.0;
-        const double d0 = 0.5, dstop = 1e-3;
-        // adaptive step: h = 1e-3 * (1+d)^2 / d^... choose small relative step
-        double tau = 0.0;  // local duration by integrating C dt, C = delta/(1+delta)
-        double t_stop = -1.0, tau_stop = -1.0;
-        double late[3] = {0, 0, 0};
-        const double marks[3] = {1e2, 1e3, 1e4};
-        int mi = 0;
-        while (t < 1.0e4 + 1.0) {
-            const double h = std::fmin(1e-4 / d, 0.05);
-            const double k1 = rhs(d), k2 = rhs(d + 0.5 * h * k1), k3 = rhs(d + 0.5 * h * k2), k4 = rhs(d + h * k3);
-            const double dn = d + h / 6.0 * (k1 + 2 * k2 + 2 * k3 + k4);
-            const double C = d / (1.0 + d), Cn = dn / (1.0 + dn);
-            const double dtau = 0.5 * h * (C + Cn);
-            if (t_stop < 0.0 && dn <= dstop) {
-                const double f = (d - dstop) / (d - dn);
-                t_stop = t + f * h;
-                tau_stop = tau + f * dtau;
+        namespace D = sdt::laws::depth_closure;
+        tb::check("T3", "relay speed at r = Om is e^(-2) c", D::c_far(1.0, D::depth(1.0, 1.0)), std::exp(-2.0), 1e-15);
+        tb::check("T3", "tick-rate ratio at r = Om is e^(-1)", D::clock_rate(D::depth(1.0, 1.0)), std::exp(-1.0), 1e-15);
+        // dr/dt = -e^(-2/r), d tau/dt = e^(-1/r) (c = Om = 1), Simpson in ln r from r = 1.5
+        const double marks[4] = {1.0, 0.5, 0.2, 0.1};
+        double r = 1.5, t = 0.0, tau = 0.0;
+        for (double mark : marks) {
+            const int steps = 20000;
+            const double u0 = std::log(r), du = (std::log(mark) - u0) / steps;  // equal steps in ln r
+            for (int i = 0; i < steps; ++i) {
+                const double a = std::exp(u0 + i * du), m = std::exp(u0 + (i + 0.5) * du), b = std::exp(u0 + (i + 1) * du);
+                t -= du / 6.0 * (a * std::exp(2.0 / a) + 4.0 * m * std::exp(2.0 / m) + b * std::exp(2.0 / b));
+                tau -= du / 6.0 * (a * std::exp(1.0 / a) + 4.0 * m * std::exp(1.0 / m) + b * std::exp(1.0 / b));
             }
-            tau += dtau;
-            t += h;
-            d = dn;
-            while (mi < 3 && t >= marks[mi]) { late[mi] = d * marks[mi]; ++mi; }
+            r = mark;
+            const std::string at = " at r/Om = " + std::to_string(mark);
+            tb::check("T3", ("coordinate time equals F(1.5) - F(r)" + at).c_str(), t, F(1.5) - F(r), 1e-9);
+            tb::check("T3", ("local duration equals G(1.5) - G(r)" + at).c_str(), tau, G(1.5) - G(r), 1e-9);
+            tb::note("r/Om = %.1f: coordinate time %.6g Om/c ; local duration %.6g Om/c", mark, t, tau);
         }
-        const double t_exact = F(1.0 + d0) - F(1.0 + dstop);
-        tb::check("T3", "time to reach delta = 1e-3 equals F(1 + d0) - F(1 + 1e-3)", t_stop, t_exact, 1e-6);
-        tb::note("delta c t/Om^2 at c t/Om = 1e2, 1e3, 1e4: %.5f %.5f %.5f", late[0], late[1], late[2]);
-        tb::check_true("T3", "delta c t/Om^2 within 5e-3 of 1 at c t/Om = 1e4", std::fabs(late[2] - 1.0) <= 5e-3);
-        const double tau_exact = G(d0) - G(dstop);
-        tb::check("T3", "local duration to delta = 1e-3 equals G(d0) - G(1e-3)", tau_stop, tau_exact, 1e-6);
-        const double dec = G(1e-4) - G(1e-5);
-        tb::check("T3", "increment of G per decade of delta at small delta = ln 10", dec, std::log(10.0), 1e-2);
-        tb::note("local duration to delta = 1e-3: %.6f Om/c ; coordinate time %.4f Om/c ; the coordinate time to delta = 1e-6 would be %.4e Om/c", tau_stop, t_stop, F(1.5) - F(1.0 + 1e-6));
+        double prev = 1e9;
+        bool falls = true;
+        for (double q : {0.1, 0.05, 0.02}) {
+            const double ratio = -F(q) / (0.5 * q * q * std::exp(2.0 / q)), ratio2 = -G(q) / (q * q * std::exp(1.0 / q));
+            tb::note("r/Om = %.2f: -F(r) / [(r^2/2) e^(2/r)] = %.5f ; -G(r) / [r^2 e^(1/r)] = %.5f", q, ratio, ratio2);
+            falls = falls && std::fabs(ratio - 1.0) < prev;
+            prev = std::fabs(ratio - 1.0);
+        }
+        tb::check_true("T3", "the coordinate time approaches (r^2/2 Om c) e^(2 Om/r) as r falls", falls && prev < 0.03);
     }
 
     tb::heading("T4 angular-impulse ledger scale (printed)");

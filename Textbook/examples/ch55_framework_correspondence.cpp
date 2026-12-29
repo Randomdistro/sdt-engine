@@ -75,20 +75,20 @@ int main() {
     tb::heading("T3 the correspondence table");
     {
         const double zs = B::koppa_Sun / M::R_Sun;
-        const double rel03 = 0.3 / (1.0 - 0.3), rel_sun = zs / (1.0 - zs);
+        const double rel03 = std::expm1(0.3) / 0.3 - 1.0, rel_sun = 0.5 * zs;
         const double m_alpha = 2.0 * M::m_p + 2.0 * M::m_n - M::B_alpha * MeV_J / (M::c * M::c);
         const double src = (4.0 * M::m_p - m_alpha) / m_alpha;
         tb::note("convention difference at z_e = 0.3: %.4f ; at the solar surface: %.4e ; source-strength difference (alpha vs 4 protons): %.4e", rel03, rel_sun, src);
-        tb::check("T3", "relative difference of the redshift conventions at z_e = 0.3", rel03, 0.4286, 1e-4);
-        tb::check("T3", "relative difference of the conventions at the solar surface", rel_sun, 2.1231e-6, 1e-4);
+        tb::check("T3", "relative difference of the redshift conventions at z_e = 0.3", rel03, 0.166196, 1e-5);
+        tb::check("T3", "relative difference of the conventions at the solar surface", rel_sun, 1.06155e-6, 1e-4);
         tb::check("T3", "source-strength difference (alpha vs four protons)", src, 6.897e-3, 1e-3);
 
         const std::vector<Row> rows = {
             {"circular orbit period", "T = 2 pi sqrt(r^3/(c^2 Om)), Om = R/k^2", "T = 2 pi sqrt(r^3/GM)", "Om from surface speed; the source strength is read from ephemeris fits (named shared input)", "point source, stationary central response", 'B', "none"},
             {"circular speed", "v = c sqrt(Om/r) = c sqrt(z)", "v = sqrt(GM/r)", "same Om (shared input)", "circular state", 'B', "none"},
             {"energy-momentum", "movement budget v_circ^2 + v^2 = c^2 -> gamma, E = gamma m c^2", "special-relativistic kinematics", "none beyond c (posited budget)", "adopted response premises", 'A', "none"},
-            {"spectral shift between depths", "z_spec = z_e - z_o (A) or (z_e - z_o)/(1 - z_e) (B)", "weak-field redshift (first order)", "depths Om/r (defined geometric ratio)", "convention of the transport not derived", 'A', "candidate"},
-            {"signal delay, second order", "c_far = c(1-z)^2 profile; delay coefficients", "weak-field delay to first order", "Om_Sun (shared input)", "second-order coefficient from the repaired profile", 'B', "candidate"},
+            {"spectral shift between depths", "z_spec = z_e - z_o (A) or e^(z_e - z_o) - 1 (B)", "weak-field redshift (first order)", "depths Om/r (defined geometric ratio)", "convention of the transport not derived", 'A', "candidate"},
+            {"signal delay, second order", "c_far = c e^(-2z) profile; delay coefficients", "weak-field delay to first order", "Om_Sun (shared input)", "second-order coefficient from the repaired profile", 'B', "candidate"},
             {"composite source strength", "koppa additive in baryon count", "mass-proportional source", "baryon count; B_alpha stored (rounded)", "binding not entering the source", 'A', "candidate"},
             {"plate energy amplitude", "mode price a (counting fixes the coefficient per a)", "ideal-plate coefficient for a = 1/2", "a calibrated", "ideal plates, smooth cutoff", 'C', "candidate"},
             {"registration statistics", "threshold accumulate-and-fire: Fano <= 1/(4 mu)", "Poisson counting for an ideal steady source", "none (stand-in rule)", "deterministic accumulation", 'A', "candidate"},

@@ -9,51 +9,6 @@
 #include <cmath>
 #include <cstdlib>
 
-namespace {
-
-// Exact rational arithmetic on 64-bit integers; `ok` turns false on overflow.
-struct Fr {
-    long long n, d;
-};
-long long gcdll(long long a, long long b) {
-    while (b) {
-        const long long t = a % b;
-        a = b;
-        b = t;
-    }
-    return a;
-}
-Fr fr_norm(Fr f) {
-    if (f.d < 0) {
-        f.n = -f.n;
-        f.d = -f.d;
-    }
-    const long long g = gcdll(std::llabs(f.n), f.d);
-    if (g > 1) {
-        f.n /= g;
-        f.d /= g;
-    }
-    return f;
-}
-bool mul_ok(long long a, long long b) { return a == 0 || b == 0 || std::llabs(a) <= LLONG_MAX / std::llabs(b); }
-Fr fr_mul(Fr a, Fr b, bool& ok) {
-    ok = ok && mul_ok(a.n, b.n) && mul_ok(a.d, b.d);
-    return ok ? fr_norm({a.n * b.n, a.d * b.d}) : Fr{0, 1};
-}
-Fr fr_add(Fr a, Fr b, bool& ok) {
-    ok = ok && mul_ok(a.n, b.d) && mul_ok(b.n, a.d) && mul_ok(a.d, b.d);
-    return ok ? fr_norm({a.n * b.d + b.n * a.d, a.d * b.d}) : Fr{0, 1};
-}
-Fr fr_neg(Fr a) { return {-a.n, a.d}; }
-Fr fr_inv(Fr a) { return fr_norm({a.d, a.n}); }
-bool fr_eq(Fr a, Fr b) {
-    a = fr_norm(a);
-    b = fr_norm(b);
-    return a.n == b.n && a.d == b.d;
-}
-
-}  // namespace
-
 int main() {
     namespace L = sdt::laws;
     namespace M = sdt::laws::measured;
@@ -74,9 +29,9 @@ int main() {
     tb::heading("V2 series of the relay-speed deficit");
     {
         const double z = 1e-3;
-        const double direct = (1.0 / ((1.0 - z) * (1.0 - z)) - 1.0) / (2.0 * z);
-        const double series = 1.0 + 1.5 * z + 2.0 * z * z + 2.5 * z * z * z;
-        tb::check("V2", "[(1-z)^-2 - 1]/(2z) = 1 + 3z/2 + 2z^2 + 5z^3/2 + ... at z = 1e-3", direct, series, 1e-11);
+        const double direct = std::expm1(2.0 * z) / (2.0 * z);
+        const double series = 1.0 + z + 2.0 * z * z / 3.0 + z * z * z / 3.0;
+        tb::check("V2", "[e^(2z) - 1]/(2z) = 1 + z + 2z^2/3 + z^3/3 + ... at z = 1e-3", direct, series, 1e-11);
     }
 
     tb::heading("T1 factorisation of the far-frame relay speed");
@@ -94,27 +49,14 @@ int main() {
         tb::check("T1", "depth_from_c_far(c_far(c, z), c) = z (worst relative, z = 0.1..0.9)", worst_i, 0.0, 1e-14, false);
     }
 
-    tb::heading("T2 the two spectral forms (exact rational arithmetic)");
+    tb::heading("T2 the spectral shift and the depth difference");
     {
-        const long long ze_n[] = {3, 1, 1, 1, 1};
-        const long long ze_d[] = {10, 10, 100, 10000, 1000000};
-        for (int i = 0; i < 5; ++i) {
-            bool ok = true;
-            const Fr ze{ze_n[i], ze_d[i]}, zo{ze_n[i], 3 * ze_d[i]};
-            const Fr one{1, 1};
-            const Fr lhs = fr_add(fr_add(fr_mul(fr_add(one, fr_neg(zo), ok), fr_inv(fr_add(one, fr_neg(ze), ok)), ok),
-                                         fr_neg(one), ok),
-                                  fr_neg(fr_add(ze, fr_neg(zo), ok)), ok);
-            const Fr rhs = fr_mul(fr_mul(ze, fr_add(ze, fr_neg(zo), ok), ok), fr_inv(fr_add(one, fr_neg(ze), ok)), ok);
-            const bool same = ok && fr_eq(lhs, rhs);
-            const double engine = DC::z_spectral(double(ze.n) / double(ze.d), double(zo.n) / double(zo.d));
-            const double zed = double(ze.n) / double(ze.d);
-            tb::check_true("T2", ("exact identity: ratio form - engine form = z_e (z_e - z_o)/(1 - z_e), z_e = " +
-                                  std::to_string(ze.n) + "/" + std::to_string(ze.d))
-                                     .c_str(),
-                           same);
-            tb::note("z_e = %.0e: engine z_spec = %.6e ; difference / z_e^2 = %.6f (from the exact form %.6f/%.6f)", zed,
-                     engine, double(rhs.n) / double(rhs.d) / (zed * zed), double(lhs.n) / double(lhs.d), double(rhs.n) / double(rhs.d));
+        for (double ze : {0.3, 0.1, 0.01, 1e-4, 1e-6}) {
+            const double zo = ze / 3.0, dz = DC::z_spectral(ze, zo), shift = DC::spectral_shift(ze, zo);
+            const std::string at = ", z_e = " + std::to_string(ze);
+            tb::check("T2", ("ln(1 + z_spec) = z_e - z_o" + at).c_str(), std::log1p(shift), dz, 1e-14);
+            tb::check("T2", ("1 + z_spec = C_o / C_e" + at).c_str(), 1.0 + shift, DC::clock_rate(zo) / DC::clock_rate(ze), 1e-14);
+            tb::note("z_e = %.0e: z_e - z_o = %.6e ; z_spec = %.6e ; difference / z_e^2 = %.6f", ze, dz, shift, (shift - dz) / (ze * ze));
         }
     }
 
@@ -128,8 +70,8 @@ int main() {
         auto integrand = [&](double u) {  // l = b sinh(u): dl = b cosh(u) du, r = b cosh(u)
             const double r = b * std::cosh(u);
             const double z = Om / r;
-            // 1/c_far - 1/c = z (2 - z) / (c (1 - z)^2), written without cancellation
-            return (z * (2.0 - z) / (M::c * (1.0 - z) * (1.0 - z))) * b * std::cosh(u);
+            // 1/c_far - 1/c = (e^(2z) - 1) / c, written without cancellation
+            return std::expm1(2.0 * z) / M::c * b * std::cosh(u);
         };
         const double u1 = std::asinh(l1 / b), u2 = std::asinh(l2 / b);
         const double exact = tb::integrate(integrand, -u1, u2, 48, 16);
@@ -199,7 +141,7 @@ int main() {
         tb::note("Sun at 1 AU (Om_Sun / AU)              z = %.6e", zS_AU);
         tb::note("z_spec, emitter Sun surface, observer 1 AU = z_e - z_o = %.6e", DC::z_spectral(zS, zS_AU));
         tb::note("hydrogen at a0 (Om_H / a0 = alpha^2)   z = %.6e", L::bridge::koppa_hydrogen / M::a_0);
-        tb::note("hydrogen at r = Om_H = r_e             z = 1 (c-boundary; clock rate 1 - z = 0)");
+        tb::note("hydrogen at r = Om_H = r_e             z = 1 (c-boundary; clock rate e^-1 = 0.3679)");
     }
 
     return tb::finish();
