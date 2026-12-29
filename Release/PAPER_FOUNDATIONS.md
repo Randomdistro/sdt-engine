@@ -68,7 +68,7 @@ three dimensions. It is geometry, not tuning.
 |---|---|---|---|---|
 | koppa | ϟ(r) (or k) | c / v, the ratio of the relay speed to the circular-orbit speed at any distance r; the surface value is the body's own koppa | pure number | 686.4 at the surface |
 | Om | Ѻ | v²r/c² = r/ϟ(r)²: the same at every distance about the body | length | 1476.6 m |
-| depth | z | Ѻ / r = 1/ϟ(r)² | pure number | 4.7 × 10⁻⁶ at the surface |
+| depth | z | Ѻ / r = 1/ϟ(r)² | pure number | 2.12 × 10⁻⁶ at the surface |
 
 - Orbits obey v²r = c²Ѻ, and the surface obeys zϟ² = 1. At r = Ѻ the orbital speed is exactly c,
   so the Om is also the c-boundary radius (the Ruleset's T17). GM = c²Ѻ is an output. G and M are

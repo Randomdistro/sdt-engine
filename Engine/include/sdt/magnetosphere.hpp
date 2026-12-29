@@ -26,6 +26,7 @@
 
 #include "state28d.hpp"
 #include "laws.hpp"
+#include <cstdio>
 #include <cmath>
 #include <numbers>
 

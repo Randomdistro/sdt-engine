@@ -6,14 +6,19 @@
  * Organized into 7 hierarchical levels extending Euclidean geometry
  * to dynamic toroidal physics.
  * 
- * Reference: DE_RERUM_TODO_EXISTENS_COMPLETE.md, Chapter Addendum
+ * Level k carries k aspects, so the count is the triangular number T(7) = 28.
+ * Each level is built on the earlier ones, anchored at position 1 (existence).
+ *
+ * Reference: Audits/ONTOLOGY_RECONCILIATION_2026-08-01.md, section 0
  */
 
 #ifndef SDT_STATE_28D_HPP
 #define SDT_STATE_28D_HPP
 
 #include <cmath>
+#include <algorithm>
 #include <array>
+#include "laws.hpp"
 
 // M_PI not guaranteed in C++ standard, define if needed
 #ifndef M_PI
@@ -118,9 +123,10 @@ struct State28D {
     // SUPERSEDED FLAG (interchange sweep 2026-07-07) — ontological claim
     // withdrawn per above; its four bookkeeping details are NOT withdrawn and
     // stand as open items:
-    //   - Nothing here enforces the Law V budget (v_circ² + v² = c²)
-    //     between the eps slots and the velocity coordinates they
-    //     re-express; the two can silently disagree.
+    //   - The Law V budget (v_circ² + v² = c²) between eps_1 and xi_11 is
+    //     measured by budget_residual() below. It is a check, not a
+    //     constraint: a caller that never asks can still hold a state whose
+    //     slots disagree.
     //   - eps_0 (gravitational/positional PE) is POSITIONAL — it has no
     //     local address on one locus and does not belong in a per-locus
     //     state vector.
@@ -162,9 +168,9 @@ struct State28D {
         
         if (separation < 1e-30) return 0.0;  // Avoid division by zero
         
-        // Mutual occlusion: solid angles
-        double solid_angle_self = (self_radius_eff * self_radius_eff) / (separation * separation);
-        double solid_angle_other = (other_radius_eff * other_radius_eff) / (separation * separation);
+        // Mutual occlusion: projected solid angles πR²/r² (Law III)
+        double solid_angle_self = laws::law_III::solid_angle_occluded(self_radius_eff, separation);
+        double solid_angle_other = laws::law_III::solid_angle_occluded(other_radius_eff, separation);
         
         // Eclipse fraction: Ω/(4π)
         double E_mutual = (solid_angle_self + solid_angle_other) / (4.0 * M_PI);
@@ -222,6 +228,24 @@ struct State28D {
         return log_accessible;
     }
     
+    /// Circulation speed left by the Law V budget at this translation speed [m/s]
+    double circulation_speed() const {
+        return laws::law_V::v_circ(xi_11);
+    }
+
+    /**
+     * @brief Mismatch between eps_1 and the kinetic energy Law V gives for xi_11 [J]
+     *
+     * Law V: E = γE₀ and v_circ = c/γ, so the bulk-motion energy is E₀(γ − 1).
+     * Zero when the two slots agree. The state carries no rest energy, so the
+     * caller supplies it.
+     */
+    double budget_residual(double rest_energy) const {
+        const double beta2 = (xi_11 / laws::measured::c) * (xi_11 / laws::measured::c);
+        const double root = std::sqrt(1.0 - beta2);
+        return eps_1 - rest_energy * beta2 / (root * (1.0 + root));  // γ − 1 without cancellation
+    }
+
     /**
      * @brief Get all 28 components as array (for numerical integration)
      */

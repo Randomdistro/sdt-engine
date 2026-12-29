@@ -398,3 +398,16 @@ one-electron uranium, z = 0.45: it gives 132.3 keV against 131.8 measured, while
 Paper 06's orbit rule leaves that electron unbound. The Textbook chapters still teach 1 - z. Checks in ch03 (Showcase),
 ch13, ch45 and ch57 (both copies where present) fail against the new rule, as does
 one GOM25 audit check that expects zero light speed at z = 1.
+
+## 2026-12-29 repairs: solar depth, koppa definition, 28D occlusion
+
+The shared foundations block gave the Sun's surface depth as 4.7 x 10^-6. It is
+2.12 x 10^-6, which is 1/686.4^2 and the value in Paper 06, Table 2. Corrected in
+`PAPER_FOUNDATIONS.md` and written into all 25 papers. Paper 06 now defines koppa
+at any distance, as the foundations do.
+
+`state28d.hpp`: the occlusion fraction was R^2/(4 pi r^2); Law III gives
+R^2/(4 r^2). It now calls `law_III::solid_angle_occluded`, so every value rises by
+pi, and FLM03 prints E(a0) = 0.000527 in place of 0.000168. `budget_residual()`
+measures the disagreement between eps_1 and xi_11 under Law V. The reference now
+points at a document that exists. The scales 1e10 Pa/m and 1e-20 J stay underived.
