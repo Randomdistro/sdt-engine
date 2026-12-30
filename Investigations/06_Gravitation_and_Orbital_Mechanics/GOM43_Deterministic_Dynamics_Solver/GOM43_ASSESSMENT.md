@@ -171,3 +171,9 @@ investigation/release boundary.
 ## Update 2026-10-16 (flyby endpoint vectors)
 
 The equal-radius heliocentric position vectors named above as missing were retrieved (JPL Horizons, `Datasets/external_audit_2026-10-16/raw/horizons_gom44/`, 20 Earth encounters) and the registered endpoint formula was executed in `GOM44_Flyby_Endpoint_Depth_Controls`. Result: inconsistent within the registered tolerance (anomalous class 4/4 and null class 9/9 outside tolerance; Spearman ρ = 0.375). The six literature rows above keep `NOT-EXECUTED` in the shipped Release dataset (mirror parity preserved); the executed record is GOM44. The endpoint branch stays `PENDING` and non-driving.
+
+---
+
+## Correction 2026-12-30 (GOM45)
+
+Three faults of the celestial instrument against measurement: (1) total third-body shielding is excluded by eclipse gravimetry and lunar ranging; (2) `resistance_ratios` divides every pull by 1 + depth, 10.1% weak at a LAGEOS orbit when run; (3) `shield()` and `probe_acceleration()` do not test which body is nearer, so a farther body can hide a nearer one. The instrument is not to be cited for real orbits until these are removed. Code unchanged.

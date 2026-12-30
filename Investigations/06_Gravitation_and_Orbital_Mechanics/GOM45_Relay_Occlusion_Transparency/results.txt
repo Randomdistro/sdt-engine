@@ -1,0 +1,47 @@
+GOM45 output, tests 0-7, 2026-12-30. Rules: A ray absorbing, B ray redirecting, C relay scrambling, D relay faithful.
+
+V0  instrument validation (rule D)
+  loaded lattice drift 0.0e+00   lossless box |dE/E| 2.0e-15   PASS
+  relay speed (hops per tick): axis 0.5735  diagonal 0.5752  expected 0.5774   PASS
+
+T1  inverse square, one drawing site
+  rule D: exponent -2.0707   J*4*pi*r^2/draw at r=10: 1.0168   level change at r=10: -2.24e-05   FAIL
+          amended: flux through cubes 3..20 hops / draw = 0.999974 to 1.000008; direction-averaged exponent -1.9997  PASS
+  rule C: exponent -2.0527   J*4*pi*r^2/draw at r=10: 1.0199   level change at r=10: -4.91e-03   FAIL
+          amended: flux through cubes 3..20 hops / draw = 0.999845 to 0.999999; direction-averaged exponent -1.9996  PASS
+
+T2  foam test: draw per site in a solid 5x5x5 clump / draw of a lone site
+  rule D:  L=21 0.97711  L=31 0.98936  L=41 0.99390  -> open space 0.99995  PASS
+  rule C:  L=21 0.29903  L=31 0.28162  L=41 0.27331  -> open space 0.26222  shades, as registered
+
+T3  eclipse: source S at -12, 5x5x5 clump M at 0, probe P at +12; and M moved 12 aside
+  rule D: S's flow at P, M in line 0.85758 of clear, M aside 0.97663   FAIL
+  rule C: S's flow at P, M in line 0.34096 of clear, M aside 0.83764   
+  amended, rule D, M in line, larger boxes:  L=33 loss 0.1069  L=45 loss 0.0729  L=61 loss 0.0466
+    loss x L^2: 116 148 173   open space loss +0.0152  FAIL
+  open-space walls, rule D:  L=33 flow behind M / clear 0.999956 (level uniform to 3e-07)  L=45 flow behind M / clear 0.999997 (level uniform to 2e-08)  PASS
+  rule A (rays), opaque M covering S: 0.00000 by geometry
+
+T4  rays: push on sphere B (radius 1) from sphere A (radius 1) 4 away, isotropic influx, unit energy density
+  A returns 0.0, B returns 0.0: push towards A +0.04914 +- 0.00089  
+  A returns 0.5, B returns 0.0: push towards A +0.02625 +- 0.00089  
+  A returns 0.9, B returns 0.0: push towards A +0.00525 +- 0.00090  
+  A returns 1.0, B returns 0.0: push towards A +0.00095 +- 0.00091  PASS
+  A returns 1.0, B returns 1.0: push towards A -0.00069 +- 0.00128  PASS
+  Law III for opaque A and B, (pi/4) R1^2 R2^2/r^2 = 0.04909: its P is the energy density of the influx, three times the pressure
+
+T5  aberration: a source moving at 0.4 of the relay speed, seen from a point abreast (18 hops)
+  direction of the flow, degrees from abreast: 1.12   present position -0.59   light-delayed position -24.17   PASS
+
+T6  heat and drag
+  protons' discs (radius R_p) on a line through the Earth: 9.3e+07  -> the gaps between nuclei do not make the Earth transparent
+  measured heat of the Earth 7.9e-12 W/kg
+  rule A at the lunar-ranging floor 4.96e+36 Pa: heat 1.9e+22 W/kg, drag 2.9e+05 per s
+  rule A needs P < 8.2e-31 Pa for the heat and P > 5.0e+36 Pa for transparency: no pressure does both (67 orders apart)
+  rule D: any power p taken per kg brings drag p/c^2; the Earth's whole heat allows at most 2.8e-21 per year (bound 1e-12)  PASS
+
+T7  second order: three bodies at rest, one energy function, clock factor e^(-z)
+  scale 1e-03: second-order coefficient 0.498815 (Einstein-Infeld-Hoffmann 0.5)
+  scale 1e-04: second-order coefficient 0.499881 (Einstein-Infeld-Hoffmann 0.5)
+  PASS: equal and opposite pushes require the draw to fall as e^(-z)
+  control, draw independent of depth: unbalanced push = 1.0000 x m1 m2 (m1-m2)/r^3, i.e. zeta_2 = 1.00 against a bound of 4e-5: ruled out

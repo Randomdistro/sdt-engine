@@ -68,3 +68,9 @@ step; SDT does not reach it.
 
 *SAR01 · direct 2026-07-26 · absorption→redirection premise enforced; f kept as a pressure ratio;
 no fabricated recharge.*
+
+---
+
+## Correction 2026-12-30 (GOM45)
+
+For rays, redirection with nothing removed gives no push: an isotropic influx stays isotropic (GOM45 T4, +0.0010 ± 0.0009 against 0.0491 when absorbed). The premise above is withdrawn. The conclusion that the push needs no heat is recovered by the faithful relay (GOM45 T1–T3).
