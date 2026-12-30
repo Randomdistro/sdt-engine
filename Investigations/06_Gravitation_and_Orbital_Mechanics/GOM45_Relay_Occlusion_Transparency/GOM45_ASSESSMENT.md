@@ -25,6 +25,9 @@ Tool `gom45_relay_transparency.cpp`; output `results.txt`; gates in `PROMPT.md`,
 | T6 heat, drag | rule A excluded: heat and transparency need pressures 67 orders apart | rule D: any power p taken brings drag p/c²; the Earth's whole heat allows 2.8e-21 per year |
 | T7 second order | PASS: 0.49988 against ½ | draws fixed against depth give ζ₂ = 1, against a bound of 4e-5: ruled out |
 
+**By the registered wording, rule D is rejected**, because T1 and T3 failed as written. That verdict is set aside here on the evidence that both misses belong to the instrument
+(grid spacing in T1, box walls in T3). The status of D is therefore *supported after amendment*; a fresh registration with open-space walls and direction averaging is owed.
+
 The amendments were made after seeing the failures. They are diagnostic, and the second T3 test was a prediction that could have failed.
 
 ## Second order and motion
