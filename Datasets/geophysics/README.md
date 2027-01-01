@@ -17,3 +17,15 @@ coefficients.
 `Investigations/06_Gravitation_and_Orbital_Mechanics/GOM09_Earth_Core_Seismic_Speed`. Its density and
 velocity columns are comparison data only, and nothing in an SDT chain takes them as input. Mass
 enters SDT only as baryon count and spatial resistance.
+
+## `ak135_obspy.tvel`
+
+| | |
+|---|---|
+| Content | The ak135 travel-time model: depth (km), P velocity (km/s), S velocity (km/s), density (g/cm³) |
+| Reference | B. L. N. Kennett, E. R. Engdahl, R. Buland, *Geophys. J. Int.* **122**, 108 (1995) |
+| Retrieved | 2027-01-01, from the ObsPy 1.5.2 wheel on PyPI (`obspy/taup/data/ak135.tvel`) |
+| Size, hash | 6414 bytes; SHA-256 begins `6f49b58a7c34` |
+
+**Use.** GOM46 reads the two velocity columns, which come from travel times. The density column was
+built with gravity-derived constraints. GOM46 uses it only to validate its own integrator.
