@@ -411,3 +411,10 @@ R^2/(4 r^2). It now calls `law_III::solid_angle_occluded`, so every value rises 
 pi, and FLM03 prints E(a0) = 0.000527 in place of 0.000168. `budget_residual()`
 measures the disagreement between eps_1 and xi_11 under Law V. The reference now
 points at a document that exists. The scales 1e10 Pa/m and 1e-20 J stay underived.
+
+## 2027-01-01 Paper 06: matter counted without gravity
+
+Section 5.8 and Table 4 added from GOM46; the general-relativity comparison is now Table 5. Section 7 gains the
+binding result: the push follows mass with binding taken off, and a bare nucleon count is excluded.
+IceCube's 10.7-year count agrees with the orbital Earth-Moon ratio at 95% and not at 68%. The travel-time route
+misses at 95% and is printed as a miss.

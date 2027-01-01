@@ -1,0 +1,37 @@
+VALIDATION
+  V1 ak135 density column: 5.9717e+24 kg (0.03% from 5.97e24)  PASS
+  V2 inversion round trip: worst 7.9e-12  PASS
+  V3 uniform sphere: 0.0e+00  PASS
+
+LABORATORY LINE  rho = 1.305 + 0.2431 Vp  (g/cm3, km/s), scatter 0.067, 15 rocks  CALIBRATED(2) on rock samples
+
+E3 EARTH FROM TRAVEL TIMES AND LABORATORY CURVES  COMPUTED   (last column: gravity-based density model, comparison only)
+  surface-660 km     1.0398e+24 kg   1.0794e+24
+  660 km-core        3.0005e+24 kg   2.9539e+24
+  core, pure iron    2.1826e+24 kg   1.9384e+24
+  total, main value  6.2229e+24 kg   5.9717e+24   difference +4.2%
+
+MATTER COUNTED WITHOUT GRAVITY  COMPUTED
+  Moon (1e22 kg)                        6.992   68% [   6.852,    7.133]   95% [   6.738,    7.248]
+  T1  E1 IceCube 10.7 yr                7.325   68% [   6.355,    8.344]   95% [   5.433,    9.357]
+  T2  E2 Donini et al. 1 yr             6.191   68% [   4.804,    7.691]   95% [   3.517,    9.196]
+  T3  E3 travel times + laboratory      6.010   68% [   5.916,    6.104]   95% [   5.842,    6.180]
+
+RATIO N1/N2 against the orbital 81.30
+  T1  E1 IceCube 10.7 yr              104.775   68% [  90.787,  119.523]   95% [  77.541,  134.223]
+      consistent within 95%; outside 68%
+  T2  E2 Donini et al. 1 yr            88.547   68% [  68.644,  110.090]   95% [  50.226,  131.803]
+      consistent within 95%; inside 68%
+  T3  E3 travel times + laboratory     85.952   68% [  83.862,   88.104]   95% [  82.037,   90.104]
+      INCONSISTENT within 95%; outside 68%
+
+CROSSING POINTS, km from the Moon's centre (central, 68% range)
+  orbits                             equal thickness  38376                    equal depth  4671
+  T1  E1 IceCube 10.7 yr             equal thickness  34212 ( 32214 to  36511)   equal depth  3634 ( 3189 to  4188)
+  T2  E2 Donini et al. 1 yr          equal thickness  36926 ( 33448 to  41399)   equal depth  4293 ( 3460 to  5519)
+  T3  E3 travel times + laboratory   equal thickness  37426 ( 37010 to  37844)   equal depth  4421 ( 4314 to  4530)
+
+T4 BINDING: does the push count baryons (beta = 1) or inertial mass (beta = 0)?
+  received push, Ti-Pt: expected at beta=1 7.90e-04, limit 7.0e-15  -> beta = (-1.9 +- 3.5)e-12; 1.1e+11 times over the limit
+  exerted push, Al-Fe:  expected at beta=1 4.76e-04, limit 3.9e-14 -> |beta| < 8.2e-11; 1.2e+10 times over the limit
+  beta = 1 EXCLUDED on both sides
